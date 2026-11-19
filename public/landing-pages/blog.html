@@ -246,7 +246,7 @@
   function renderBlogGrid(){
     if (typeof PFX_BLOG_POSTS === "undefined") return;
     grid.innerHTML = PFX_BLOG_POSTS.map(function(p){
-      return '<article class="blog-card" id="' + p.slug + '">' +
+      return '<article class="blog-card" id="' + escapeHtml(p.slug) + '">' +
         (p.image ? '<div class="blog-thumb"><img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.image_alt || p.title || "Blog post image") + '" loading="lazy" decoding="async"></div>' : '') +
         '<div class="blog-date">' + formatDate(p.date) + '</div>' +
         '<h3><a class="blog-card-link" href="/posts/' + encodeURIComponent(p.slug) + '">' + escapeHtml(p.title) + '</a></h3>' +

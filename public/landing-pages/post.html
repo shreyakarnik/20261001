@@ -278,6 +278,40 @@
         return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
       });
     }
+    /* post bodies keep normal formatting only: no scripts, embeds, styles, event
+       handlers or javascript: links (same rules as clean_body() in scripts/blog.py) */
+    var OK_TAGS = 'p br h2 h3 h4 b strong i em u s sub sup ul ol li a img blockquote figure figcaption hr code pre table thead tbody tr th td'.split(' ');
+    var OK_ATTRS = { a: ['href', 'title'], img: ['src', 'alt', 'width', 'height', 'title'], th: ['colspan', 'rowspan'], td: ['colspan', 'rowspan'] };
+    var DROP = 'script style iframe object embed template svg math noscript textarea select head title'.split(' ');
+    function safeUrl(u, img){
+      u = String(u || '').replace(/[\x00-\x20\x7f]/g, '');
+      var m = /^([a-z][a-z0-9+.-]*):/i.exec(u);
+      if (!u || (m && (img ? ['http', 'https'] : ['http', 'https', 'mailto', 'tel']).indexOf(m[1].toLowerCase()) < 0)) return null;
+      return u;
+    }
+    function cleanBody(raw){
+      var doc = new DOMParser().parseFromString('<body>' + (raw || ''), 'text/html');   // inert: nothing runs or loads
+      function walk(node){
+        var out = '';
+        node.childNodes.forEach(function(n){
+          if (n.nodeType === 3) { out += esc(n.nodeValue).replace(/ /g, '&nbsp;'); return; }
+          if (n.nodeType !== 1) return;
+          var tag = n.tagName.toLowerCase();
+          if (DROP.indexOf(tag) >= 0) return;
+          if (OK_TAGS.indexOf(tag) < 0) { out += walk(n); return; }
+          var attrs = '';
+          (OK_ATTRS[tag] || []).forEach(function(a){
+            if (!n.hasAttribute(a)) return;
+            var v = n.getAttribute(a);
+            if ((a === 'href' || a === 'src') && (v = safeUrl(v, a === 'src')) === null) return;
+            attrs += ' ' + a + '="' + esc(v) + '"';
+          });
+          out += '<' + tag + attrs + '>' + (/^(br|img|hr)$/.test(tag) ? '' : walk(n) + '</' + tag + '>');
+        });
+        return out;
+      }
+      return walk(doc.body);
+    }
     function formatDate(iso){
       if(!iso) return '';
       var d = new Date(iso + "T00:00:00");
@@ -319,10 +353,10 @@
           (tags ? '<div class="bp-tags">' + tags + '</div>' : '') + '</div>' +
         '<div><h1>' + esc(post.title) + '</h1>' + (post.excerpt ? '<p class="bp-lede">' + esc(post.excerpt) + '</p>' : '') + '</div>' +
       '</header>' +
-      (post.image ? '<figure class="bp-hero"><img src="' + esc(post.image) + '" alt="' + esc(post.image_alt || post.title) + '"></figure>' : '') +
+      (post.image && safeUrl(post.image, true) ? '<figure class="bp-hero"><img src="' + esc(post.image) + '" alt="' + esc(post.image_alt || post.title) + '"></figure>' : '') +
       '<div class="bp-body"><article class="bp-article">' +
         (preview ? '<p class="bp-note">Draft preview: only you can see this until it&rsquo;s published.</p>' : '') +
-        (post.body || '<p>' + esc(post.excerpt) + '</p>') +
+        (cleanBody(post.body) || '<p>' + esc(post.excerpt) + '</p>') +
       '</article></div>';
     var others = posts.filter(function(p){ return p.slug !== post.slug; }).slice(0, 3);
     if (others.length) {

@@ -12,6 +12,7 @@ If Supabase can't be reached the deploy stops and the current site stays up.
   python3 scripts/blog.py <dir> --posts file.json    (test with local posts)
 """
 import html
+import html.parser
 import json
 import re
 import shutil
@@ -29,6 +30,87 @@ SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 def esc(value):
     return html.escape(str(value or ""), quote=True)
+
+
+# ---- post bodies are HTML typed into the internal tool. Only normal formatting
+# survives; scripts, embeds, styles, event handlers and javascript: links are
+# dropped, so a hijacked editor account can't run code on the public site.
+# Keep in step with cleanBody() in post.html.
+ALLOWED = {"p", "br", "h2", "h3", "h4", "b", "strong", "i", "em", "u", "s", "sub", "sup",
+           "ul", "ol", "li", "a", "img", "blockquote", "figure", "figcaption", "hr",
+           "code", "pre", "table", "thead", "tbody", "tr", "th", "td"}
+VOID = {"br", "img", "hr"}
+DROP_WITH_CONTENT = {"script", "style", "iframe", "object", "embed", "template", "svg",
+                     "math", "noscript", "textarea", "select", "head", "title"}
+ATTRS = {"a": {"href", "title"}, "img": {"src", "alt", "width", "height", "title"},
+         "th": {"colspan", "rowspan"}, "td": {"colspan", "rowspan"}}
+# http(s), mailto, tel, or a path on this site; anything else with a ":" before
+# the first "/" (javascript:, data:, vbscript:) is refused
+SCHEME = re.compile(r"^([a-z][a-z0-9+.-]*):", re.I)
+
+
+def safe_url(url, img=False):
+    url = re.sub(r"[\x00-\x20\x7f]", "", url or "")
+    m = SCHEME.match(url)
+    if not url or (m and m.group(1).lower() not in (("http", "https") if img else ("http", "https", "mailto", "tel"))):
+        return None
+    return url
+
+
+class _Cleaner(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.open, self.skip = [], [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in DROP_WITH_CONTENT:
+            self.skip += 1
+            return
+        if self.skip or tag not in ALLOWED:
+            return
+        keep = []
+        for name, value in attrs:
+            if name not in ATTRS.get(tag, ()):
+                continue
+            if name in ("href", "src"):
+                value = safe_url(value, img=(name == "src"))
+                if value is None:
+                    continue
+            keep.append(' %s="%s"' % (name, esc(value)))
+        self.out.append("<%s%s>" % (tag, "".join(keep)))
+        if tag not in VOID:
+            self.open.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        if tag in DROP_WITH_CONTENT:
+            return
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID and self.open and self.open[-1] == tag:
+            self.open.pop()
+            self.out.append("</%s>" % tag)
+
+    def handle_endtag(self, tag):
+        if tag in DROP_WITH_CONTENT:
+            self.skip = max(0, self.skip - 1)
+            return
+        if self.skip or tag not in self.open:
+            return
+        while self.open:               # close anything left open inside it
+            t = self.open.pop()
+            self.out.append("</%s>" % t)
+            if t == tag:
+                break
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(html.escape(data, quote=False).replace("\xa0", "&nbsp;"))
+
+
+def clean_body(body):
+    c = _Cleaner()
+    c.feed(body or "")
+    c.close()
+    return "".join(c.out) + "".join("</%s>" % t for t in reversed(c.open))
 
 
 def absolute(url):
@@ -71,10 +153,10 @@ def article(post, posts):
     lede = '<p class="bp-lede">%s</p>' % esc(post["excerpt"]) if post.get("excerpt") else ""
     out = '<header class="bp-head"><div class="bp-meta">%s</div><div><h1>%s</h1>%s</div></header>' % (
         meta, esc(post["title"]), lede)
-    if post.get("image"):
+    if post.get("image") and safe_url(post["image"], img=True):
         out += '<figure class="bp-hero"><img src="%s" alt="%s"></figure>' % (
             esc(post["image"]), esc(post.get("image_alt") or post["title"]))
-    body = post.get("body") or "<p>%s</p>" % esc(post.get("excerpt"))
+    body = clean_body(post.get("body")) or "<p>%s</p>" % esc(post.get("excerpt"))
     out += '<div class="bp-body"><article class="bp-article">%s</article></div>' % body
     others = [p for p in posts if p["slug"] != post["slug"]][:3]
     if others:
@@ -117,7 +199,7 @@ def build_page(template, post, posts):
     page = set_meta(page, "name", "twitter:title", title)
     page = set_meta(page, "name", "twitter:description", description)
     image = re.search(r'<meta property="og:image" content="([^"]*)">', page).group(1)
-    if post.get("image"):
+    if post.get("image") and safe_url(post["image"], img=True):
         image = absolute(post["image"])
         page = set_meta(page, "property", "og:image", image)
         page = set_meta(page, "name", "twitter:image", image)
