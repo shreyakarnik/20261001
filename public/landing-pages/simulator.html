@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kiosk Simulator | Design and Run a PFX Pizza Kiosk</title>
+<meta name="description" content="Brand a PFX pizza vending kiosk in your colours, then run it for 30 days and see the revenue, costs and ROI.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.poweredbypfx.com/simulator">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PFX">
+<meta property="og:title" content="PFX Kiosk Simulator">
+<meta property="og:description" content="Brand a PFX pizza vending kiosk in your colours, then run it for 30 days and see the revenue, costs and ROI.">
+<meta property="og:url" content="https://www.poweredbypfx.com/simulator">
+<meta property="og:image" content="https://www.poweredbypfx.com/assets/og-image.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="talk-modal.css?v=10">
+<style>*{ box-sizing:border-box; margin:0; padding:0; } a{ text-decoration:none; color:inherit; }</style>
+<link rel="stylesheet" href="pfx-nav.css?v=10">
+<link rel="stylesheet" href="pfx-theme.css?v=51">
+<link rel="stylesheet" href="pfx-site.css?v=11">
+<link rel="stylesheet" href="assets/simulator.css?v=3">
+</head>
+<body class="kiosk-spec no-campus">
+<header class="pfx-nav" id="pfxNav">
+  <a class="pfx-brand" href="/" aria-label="PFX home"><img src="assets/pfx-light.png" alt="PFX"></a>
+  <nav class="pfx-links" id="pfxLinks">
+    <div class="pfx-dd"><a class="pfx-link" aria-haspopup="true" href="/kiosk-outdoor">Explore Kiosks</a><div class="pfx-dd-menu" role="menu"><a role="menuitem" href="/kiosk-outdoor">Outdoor Kiosk</a><a role="menuitem" href="/kiosk-indoor">Indoor Kiosk</a><a role="menuitem" href="/kiosk-atm">ATM Kiosk</a></div></div>
+    <a class="pfx-link" href="/testimonials">Testimonials</a>
+    <a class="pfx-link" href="/roicalculator">ROI Calculator</a>
+    <a class="pfx-link" href="/#faq">FAQ</a>
+    <a class="pfx-link" href="/blog">Blog</a>
+    <a class="pfx-link" href="/about">About</a>
+    <a class="pfx-link pfx-link--talk" href="/contact" data-talk-trigger>Let&rsquo;s Talk</a>
+  </nav>
+  <div class="pfx-actions">
+    <a class="pfx-pf" href="https://pizzaforno.com" target="_blank" rel="noopener" aria-label="PizzaForno (opens in a new tab)" title="PizzaForno"><img src="Images/pizzaforno-mark.png?v=2" alt="PizzaForno" width="34" height="34"></a>
+    <button type="button" class="pfx-search" id="siteSearchBtn" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="pfx-talk" href="/contact" data-talk-trigger>Let&rsquo;s Talk</a>
+    <button type="button" class="pfx-burger" aria-label="Menu" aria-controls="pfxLinks" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<main class="kp sim" id="main">
+  <header class="kp-head">
+    <p class="sim-eyebrow">PFX Kiosk Simulator</p>
+    <h1>Design it. Run it.</h1>
+    <p class="kp-lede">Brand a PFX Outdoor Kiosk in your own colours, then run it for 30 days and see what it could earn.</p>
+  </header>
+  <ol class="sim-steps" aria-label="Simulator steps">
+    <li class="on" aria-current="step" data-step="design"><span>01</span>Design your kiosk</li>
+    <li data-step="run"><span>02</span>Run your kiosk</li>
+    <li data-step="report"><span>03</span>Your report</li>
+  </ol>
+
+  <section class="sim-design" id="design" aria-label="Design your kiosk">
+    <div class="sim-stage" id="simStage">
+      <div class="sim-models" id="simModels" role="radiogroup" aria-label="Kiosk model">
+        <button type="button" role="radio" aria-checked="true" data-model="outdoor">Outdoor</button>
+        <button type="button" role="radio" aria-checked="false" data-model="indoor" disabled tabindex="-1">Indoor<small>Soon</small></button>
+        <button type="button" role="radio" aria-checked="false" data-model="atm" disabled tabindex="-1">ATM<small>Soon</small></button>
+      </div>
+      <p class="sim-hint">Drag to turn &middot; scroll or pinch to zoom</p>
+      <!-- run mode: the clock and the speed controls ride on the stage -->
+      <div class="sim-runbar" id="simRunbar" hidden>
+        <div class="sim-clock" aria-live="off">
+          <b id="clkDay">Day 1</b><span id="clkTime">6:00 AM</span><span id="clkWeather" class="sim-weather"></span>
+          <i class="sim-dayprog" aria-hidden="true"><i id="clkProg"></i></i>
+        </div>
+        <div class="sim-speed" id="simSpeed" role="radiogroup" aria-label="Game speed">
+          <button type="button" role="radio" data-speed="0" aria-checked="false" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button>
+          <button type="button" role="radio" data-speed="0.5" aria-checked="false">0.5&times;</button>
+          <button type="button" role="radio" data-speed="1" aria-checked="true">1&times;</button>
+          <button type="button" role="radio" data-speed="2" aria-checked="false">2&times;</button>
+          <button type="button" role="radio" data-speed="4" aria-checked="false">4&times;</button>
+          <button type="button" role="radio" data-speed="8" aria-checked="false">8&times;</button>
+        </div>
+      </div>
+      <canvas id="simCanvas" role="img" aria-label="3-D view of your branded outdoor kiosk. Drag to turn it; use the zoom buttons or scroll to zoom. Step inside to load pizzas into the machine."></canvas>
+      <div class="sim-loading" id="simLoading">Loading the kiosk&hellip;</div>
+      <p class="sim-door-note" id="simDoorNote" hidden>You&rsquo;re in the machine room. Tap a box on the cart to load it into the rack. Drag to look around.</p>
+      <p class="sim-toast" id="simToast" role="status" aria-live="polite"></p>
+      <div class="sim-tools">
+        <button type="button" class="sim-tool" id="simDoor" aria-pressed="false">Step inside</button>
+        <div class="sim-zoom">
+          <button type="button" class="sim-tool" id="simZoomOut" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="sim-tool" id="simZoomIn" aria-label="Zoom in">+</button>
+          <button type="button" class="sim-tool txt" id="simReset">Reset view</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="sim-panel" id="simPanel" novalidate onsubmit="return false">
+      <fieldset class="sim-group">
+        <legend>Primary colour</legend>
+        <div class="sim-swatches" id="swPrimary"></div>
+        <label class="sim-custom">Custom colour <input type="color" id="cPrimary" value="#c00022"></label>
+      </fieldset>
+      <fieldset class="sim-group">
+        <legend>Accent &amp; trim</legend>
+        <div class="sim-swatches" id="swAccent"></div>
+        <label class="sim-custom">Custom colour <input type="color" id="cAccent" value="#f1f4f1"></label>
+      </fieldset>
+      <fieldset class="sim-group">
+        <legend>Finish</legend>
+        <div class="sim-finishes" id="finishes" role="radiogroup" aria-label="Finish"></div>
+      </fieldset>
+      <fieldset class="sim-group">
+        <legend>Your brand</legend>
+        <label class="sim-field" for="brandName">Brand name</label>
+        <input class="sim-input" id="brandName" type="text" maxlength="24" autocomplete="organization" placeholder="Your Pizzeria" spellcheck="false">
+        <div class="sim-logo">
+          <label class="sim-upload">Upload logo<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp"></label>
+          <img id="logoPreview" alt="Your uploaded logo" hidden>
+          <button type="button" class="sim-link" id="logoRemove" hidden>Remove</button>
+        </div>
+        <p class="sim-note">PNG, JPG or WebP, up to 2&nbsp;MB. A transparent PNG looks best.</p>
+        <div class="sim-ranges">
+          <label class="sim-range">Logo size <input type="range" id="logoScale" min="0.4" max="1.6" step="0.05" value="1"></label>
+          <label class="sim-range">Left / right <input type="range" id="logoX" min="-1" max="1" step="0.05" value="0"></label>
+          <label class="sim-range">Up / down <input type="range" id="logoY" min="-1" max="1" step="0.05" value="0"></label>
+        </div>
+      </fieldset>
+      <fieldset class="sim-group">
+        <legend>Menu &amp; pricing</legend>
+        <p class="sim-note sim-note-top">Tick the pizzas you&rsquo;ll sell and set each price, before tax.</p>
+        <div class="sim-menu" id="menuRows"></div>
+        <div class="sim-price-row">
+          <label for="slicePrice">Slice (18&Prime; pizza)</label>
+          <span class="sim-money"><input class="sim-input" type="number" id="slicePrice" inputmode="decimal" step="0.25"></span>
+        </div>
+        <div class="sim-price-row">
+          <label for="taxRate">Sales tax</label>
+          <span class="sim-pct"><input class="sim-input" type="number" id="taxRate" inputmode="decimal" step="0.1"></span>
+        </div>
+        <p class="sim-note" id="menuMsg" role="status" aria-live="polite"></p>
+      </fieldset>
+      <div class="sim-save">
+        <button type="button" class="btn-primary" id="simSave">Save design</button>
+        <p id="simStatus" role="status" aria-live="polite"></p>
+        <figure class="sim-saved" id="simSaved" hidden>
+          <img id="simSavedImg" alt="Your saved kiosk design">
+          <figcaption><span id="simSavedWhen">Saved</span><button type="button" class="btn-primary sim-next" id="simNext">Run your kiosk &rarr;</button></figcaption>
+        </figure>
+      </div>
+    </form>
+
+    <!-- part 2: the kiosk's dashboard, in the panel's place while a run is on -->
+    <aside class="sim-hud" id="simHud" aria-label="Your kiosk's dashboard" hidden>
+      <dl class="sim-kpis">
+        <div><dt>Cash</dt><dd id="kCash">$0</dd></div>
+        <div><dt>Today&rsquo;s sales</dt><dd id="kToday">$0</dd></div>
+        <div><dt>Stock</dt><dd id="kStock">0</dd></div>
+        <div><dt>Rating</dt><dd id="kRating">0</dd></div>
+      </dl>
+      <div class="sim-tabs" role="tablist" aria-label="Dashboard sections">
+        <button type="button" role="tab" id="tabStatus" aria-controls="panStatus" aria-selected="true">Status</button>
+        <button type="button" role="tab" id="tabStock" aria-controls="panStock" aria-selected="false" tabindex="-1">Stock</button>
+        <button type="button" role="tab" id="tabAlerts" aria-controls="panAlerts" aria-selected="false" tabindex="-1">Alerts <b class="sim-badge" id="alertCount" hidden>0</b></button>
+        <button type="button" role="tab" id="tabLog" aria-controls="panLog" aria-selected="false" tabindex="-1">Log</button>
+      </div>
+      <section class="sim-pan" role="tabpanel" id="panStatus" aria-labelledby="tabStatus">
+        <h3>Status</h3>
+        <div class="sim-meter-row">
+          <span>Hygiene</span>
+          <div class="sim-meter" role="meter" id="mHygiene" aria-label="Hygiene" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+          <b id="vHygiene">100%</b>
+        </div>
+        <dl class="sim-facts">
+          <div><dt>Kiosk</dt><dd id="fOpen">Open</dd></div>
+          <div><dt>Weather</dt><dd id="fWeather">&ndash;</dd></div>
+          <div><dt>Sales so far</dt><dd id="fRevenue">$0</dd></div>
+          <div><dt>Running costs so far</dt><dd id="fRunning">$0</dd></div>
+        </dl>
+      </section>
+      <section class="sim-pan" role="tabpanel" id="panStock" aria-labelledby="tabStock" hidden>
+        <h3>Stock</h3>
+        <div class="sim-meter-row">
+          <span>In the machine</span>
+          <div class="sim-meter" role="meter" id="mStock" aria-label="Pizzas in the machine" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0"><i></i></div>
+          <b id="vStock">0</b>
+        </div>
+        <ul class="sim-stocklist" id="stockList"></ul>
+        <p class="sim-note">To restock, tap <b>Step inside</b>, then tap boxes on the delivery cart. Each visit costs a fee, and each pizza costs its price from the menu. Pizzas keep for 72 hours.</p>
+      </section>
+      <section class="sim-pan" role="tabpanel" id="panAlerts" aria-labelledby="tabAlerts" hidden>
+        <h3>Alerts</h3>
+        <ul class="sim-alerts" id="alertList"></ul>
+        <p class="sim-empty" id="alertEmpty">No alerts. Everything is running.</p>
+      </section>
+      <section class="sim-pan" role="tabpanel" id="panLog" aria-labelledby="tabLog" hidden>
+        <h3>Event log</h3>
+        <ol class="sim-log" id="logList"></ol>
+      </section>
+      <div class="sim-end" id="simEnd" hidden>
+        <p><b>Your 30 days are up.</b> The full report comes in a later build.</p>
+        <button type="button" class="btn-primary" id="simAgain">Play again</button>
+      </div>
+      <div class="sim-run-actions">
+        <button type="button" class="sim-link" id="simBack">&larr; Back to design</button>
+        <button type="button" class="sim-link" id="simRestart">Restart the 30 days</button>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="logo"><img src="Images/pfx-logo-white.png" alt="PFX"></div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/poweredbypfx/" target="_blank" rel="noopener" aria-label="PFX on Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg></a>
+        <a href="https://www.facebook.com/thepizzaforno/" target="_blank" rel="noopener" aria-label="PFX on Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"></path></svg></a>
+        <a href="https://www.linkedin.com/company/the-pizza-forno" target="_blank" rel="noopener" aria-label="PFX on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle><path d="M10 9v12"></path><path d="M10 13a4 4 0 0 1 8 0v8"></path></svg></a>
+        <a href="https://www.youtube.com/@thepizzaforno" target="_blank" rel="noopener" aria-label="PFX on YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"></rect><polygon points="10 9 16 12 10 15" fill="currentColor" stroke="none"></polygon></svg></a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-links">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+        <a href="/#inquiry">Application Form</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/documentation">Documentation</a>
+        <a href="/support">Support</a>
+      </div>
+      <p class="footer-legal">All trademarks are owned by PFX Canada Inc and used under licence. &copy;2026</p>
+    </div>
+  </div>
+</footer>
+<script src="blog-data.js"></script>
+<script src="site-search.js"></script>
+<script src="talk-modal.js?v=11"></script>
+<script src="pfx-nav.js?v=5"></script>
+<script src="pfx-site.js?v=3"></script>
+<script src="assets/three.min.js"></script>
+<script src="assets/sim-config.js?v=2"></script>
+<script src="assets/sim-campus.js?v=1"></script>
+<script src="assets/sim-kiosk.js?v=4"></script>
+<script src="assets/sim-customiser.js?v=4"></script>
+<script src="assets/sim-engine.js?v=2"></script>
+<script src="assets/sim-game.js?v=2"></script>
+</body>
+</html>
