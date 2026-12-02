@@ -194,3 +194,23 @@ input[type="checkbox"]:focus-visible{ outline:2px solid #c00022; outline-offset:
 #faq .explore-link, .kp-link{ align-items:baseline !important; gap:3px !important; }
 #faq .explore-link svg{ position:relative; top:3px; }
 .kp-link svg{ position:relative; top:2px; }
+
+/* --------------------------------------------- inquiry forms: button emphasis
+   "Add More Information" is the red button; "Submit Inquiry" is quieter, in grey.
+   Covers the Let's Talk form (home page, kiosk pages, pop-up) and the contact page. */
+.tm-actions .tm-submit, form.inquiry-form .btn-primary{
+  background:#2a2d2c !important; color:#fff !important; box-shadow:none !important;
+}
+.tm-actions .tm-submit:hover, form.inquiry-form .btn-primary:hover{ background:#3a3e3c !important; }
+.tm-actions .tm-add-more, form.inquiry-form .form-actions .btn-outline{
+  display:inline-flex; align-items:center; justify-content:center; flex:1;
+  padding:8px 12px !important; border:0 !important; border-radius:0 !important;
+  background:#c00022 !important; color:#fff !important; text-decoration:none !important;
+  font-size:15px; cursor:pointer; transition:background .3s;
+}
+.tm-actions .tm-add-more:hover, form.inquiry-form .form-actions .btn-outline:hover{ background:#a80f22 !important; }
+.tm-inline .tm-actions .tm-add-more{ flex:0 0 calc(50% - 15px); }
+.tm-actions .tm-submit, .tm-actions .tm-add-more{ min-height:44px; }
+/* the note that sat above the buttons is gone, so the buttons keep its breathing room */
+.tm-form .tm-actions{ margin-top:28px; }
+form.inquiry-form .form-actions{ margin-top:24px; }

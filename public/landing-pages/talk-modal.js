@@ -48,7 +48,6 @@
     + '        </div>'
     + '        <p class="tm-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>'
     + '        <div class="tm-checkbox-row"><input type="checkbox" id="' + id + 'Consent" name="consent_comms" value="1" required><label for="' + id + 'Consent">I agree to receive other communications from PizzaForno.*</label></div>'
-    + '        <p class="tm-note">Contact us for detailed specifications, site requirements, and pricing. The more details you provide, the better we can assist you.</p>'
     + '        <div class="tm-extra">'
     + '          <div class="tm-row">'
     + '            <div class="tm-group"><label>Company Name</label><input type="text" name="company"></div>'
