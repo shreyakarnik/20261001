@@ -41,8 +41,8 @@
 .faq-cat-desc[hidden]{ display:none; }
 /* category picker: reads as the section heading, with a chevron; its menu matches the
    nav's Explore Kiosks dropdown (dark panel, no border, grey items that turn white and underline) */
-.faq-cat{ position:relative; display:inline-block; max-width:100%; }
-.faq-cat-btn{ position:relative; max-width:100%; margin:0; padding:0 30px 4px 0; background:none; border:0; border-bottom:1px solid rgba(223,231,224,.22);
+.faq-cat{ position:relative; display:block; width:100%; max-width:320px; }   /* fixed width: the line and arrow stay put whatever the category name */
+.faq-cat-btn{ position:relative; display:block; width:100%; margin:0; padding:0 30px 4px 0; background:none; border:0; border-bottom:1px solid rgba(223,231,224,.22);
   border-radius:0; color:#fff; font:inherit; font-size:22px; line-height:1.25; text-align:left; cursor:pointer; }
 .faq-cat-btn:hover, .faq-cat-btn:focus-visible, .faq-cat-btn[aria-expanded="true"]{ border-bottom-color:#fff; outline:0; }
 .faq-cat-btn::after{ content:""; position:absolute; right:4px; top:50%; width:8px; height:8px; margin-top:-7px; pointer-events:none;
