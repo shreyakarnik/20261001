@@ -219,3 +219,12 @@ form.inquiry-form .form-actions{ margin-top:24px; }
 .tm-actions.tm-expanded .tm-submit:hover, form.inquiry-form .more-info-panel .btn-primary:hover{ background:#a80f22 !important; }
 /* "Unlock Calculator" in regular weight, not bold */
 .gate-form .btn-primary, #gateSubmitBtn{ font-weight:400 !important; }
+
+/* arrow link inside an FAQ answer ("Explore PizzaForno") */
+.faq-a .faq-more{ display:inline-flex; align-items:baseline; gap:4px; color:#fff !important; font-weight:400; text-decoration:none !important; border:0 !important; background:none !important; }
+.faq-a .faq-more svg{ position:relative; top:2px; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+.faq-a .faq-more:hover svg{ transform:translate(2px,-2px); }
+@media (hover:hover){
+  .faq-a .faq-more > span{ background-image:linear-gradient(currentColor, currentColor); background-repeat:no-repeat; background-position:0 100%; background-size:0 1px; padding-bottom:2px; transition:background-size .4s cubic-bezier(.2,.7,.2,1); }
+  .faq-a .faq-more:hover > span, .faq-a .faq-more:focus-visible > span{ background-size:100% 1px; }
+}

@@ -113,7 +113,8 @@
     return box;
   }
   function mountNewsletters() {
-    var inner = document.querySelector('footer .footer-inner, .pfx-footer .footer-inner');
+    // a page can leave it out with <body data-no-newsletter> (the FAQ page, which has its own form)
+    var inner = document.body.hasAttribute('data-no-newsletter') ? null : document.querySelector('footer .footer-inner, .pfx-footer .footer-inner');
     if (inner && !inner.parentNode.querySelector('.pfx-news--footer')) inner.parentNode.insertBefore(newsletter('footer'), inner);
     document.querySelectorAll('[data-pfx-news]').forEach(function (el) {
       if (!el.querySelector('.pfx-news')) el.appendChild(newsletter('card'));

@@ -129,7 +129,8 @@ def esc(v):
 def render(value, kind):
     value = str(value)
     if kind == "paras":
-        return "".join("<p>%s</p>" % render(x.strip(), "rich") for x in re.split(r"\n\s*\n", value.strip()) if x.strip())
+        return "".join("<p>%s</p>" % (arrow_link(x.strip()) or render(x.strip(), "rich"))
+                       for x in re.split(r"\n\s*\n", value.strip()) if x.strip())
     if kind != "rich":
         return esc(value)
     out, pos = [], 0
@@ -144,6 +145,20 @@ def render(value, kind):
         pos = m.end()
     out.append(esc(value[pos:]))
     return "".join(out)
+
+
+ARROW = ('<svg viewBox="0 0 14 14" fill="none" width="12" height="12" aria-hidden="true">'
+         '<path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5"/></svg>')
+
+
+def arrow_link(para):
+    """A paragraph that is only a link, like [Explore PizzaForno](https://pizzaforno.com/),
+    shows as the site's arrow link."""
+    m = LINK.fullmatch(para)
+    if not m or not SAFE_URL.match(m.group(2)):
+        return None
+    ext = ' target="_blank" rel="noopener"' if m.group(2).lower().startswith("http") else ""
+    return '<a class="faq-more" href="%s"%s><span>%s</span>%s</a>' % (H.escape(m.group(2)), ext, esc(m.group(1)), ARROW)
 
 
 def youtube_id(v):

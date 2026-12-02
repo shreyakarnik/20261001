@@ -37,6 +37,16 @@
 <style>
 /* ---- FAQ page: the kiosk pages' line grammar (.kp, .kp-row in pfx-theme.css) */
 .faq-list{ border-bottom:1px solid rgba(223,231,224,.16); }
+.faq-list[hidden]{ display:none; }
+/* category picker: reads as the section heading, with a chevron */
+.faq-cat-label{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.faq-cat{ position:relative; display:inline-block; max-width:100%; }
+.faq-cat select{ -webkit-appearance:none; appearance:none; max-width:100%; margin:0; padding:0 30px 4px 0; background:transparent; border:0;
+  border-bottom:1px solid rgba(223,231,224,.22); border-radius:0; color:#fff; font:inherit; font-size:22px; line-height:1.25; cursor:pointer; }
+.faq-cat select:hover, .faq-cat select:focus-visible{ border-bottom-color:#fff; outline:0; }
+.faq-cat select option{ background:#0d0e10; color:#fff; font-size:16px; }
+.faq-cat::after{ content:""; position:absolute; right:4px; top:50%; width:8px; height:8px; margin-top:-7px; pointer-events:none;
+  border-right:1.5px solid #dfe7e0; border-bottom:1.5px solid #dfe7e0; transform:rotate(45deg); }
 .faq-item{ position:relative; border-top:1px solid rgba(223,231,224,.16); }
 .faq-item::after{ content:''; position:absolute; left:0; top:-1px; height:1px; width:100%; background:#fff;
   transform:scaleX(0); transform-origin:left; transition:transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -110,9 +120,9 @@
   .sup-f:nth-child(2){ padding-top:18px; }
 }
 </style>
-<link rel="stylesheet" href="pfx-site.css?v=23">
+<link rel="stylesheet" href="pfx-site.css?v=24">
 </head>
-<body class="kiosk-spec no-campus">
+<body class="kiosk-spec no-campus" data-no-newsletter>
 
 <header class="pfx-nav" id="pfxNav">
   <a class="pfx-brand" href="/" aria-label="PFX home"><img src="assets/pfx-light.png" alt="PFX"></a>
@@ -139,10 +149,14 @@
   </header>
 
   <section class="kp-row" id="questions" aria-label="Questions">
-    <div class="kp-row-head"><h2>Questions</h2><p>Tap a question to see the answer.</p></div>
+    <div class="kp-row-head">
+      <label class="faq-cat-label" for="faqCat">Category</label>
+      <div class="faq-cat"><select id="faqCat"><option value="general">General</option><option value="getting-started">Getting Started</option><option value="operations">Operational Questions</option><option value="pizzaforno">Exploring PizzaForno</option></select></div>
+      <p>Tap a question to see the answer.</p>
+    </div>
     <div>
-      <!-- edited in the internal site (FAQs); scripts/faq.py copies this list onto the home page at deploy -->
-      <div class="faq-list" id="faqList" data-cms-list="faq.general" data-cms-label="Questions (also shown on the home page)" data-cms-min="1">
+      <!-- edited in the internal site (FAQs); scripts/faq.py copies the General list onto the home page at deploy -->
+      <div class="faq-list" id="faqList" data-cat="general" data-cms-list="faq.general" data-cms-label="General (also shown on the home page)" data-cms-min="1">
           <div class="faq-item">
             <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">What is PFX?</bdi>
               <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -156,28 +170,30 @@
             <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Fresh pizzas are prepped and loaded into the kiosk, which stores, bakes, and dispenses each order on demand through a self-serve touchscreen and payment terminal — typically ready in under 5 minutes.</p></div>
           </div>
           <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">PFX or PizzaForno?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Both run on the same proven kiosk technology. The difference is whose brand is on the kiosk.</p><p>With PizzaForno, you join an established brand that customers already know. You can buy your pizzas from us and build on a name that already has a following.</p><p>With PFX, the brand is yours. Bring your own recipes, or source your pizzas from us or any supplier you choose. Either way, you keep full control of your brand, your menu and your pricing.</p><p><a class="faq-more" href="https://pizzaforno.com/" target="_blank" rel="noopener"><span>Explore PizzaForno</span><svg viewBox="0 0 14 14" fill="none" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div>
+          </div>
+          <div class="faq-item">
             <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How Does PFX Ensure Pizza Quality?</bdi>
               <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Because you supply your own dough, sauce, cheese, and toppings, every pizza reflects your own recipes and standards. Each kiosk is also temperature- and freshness-monitored to keep ingredients within safe, high-quality ranges.</p></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How Are The Kiosks Cleaned And Maintained?</bdi>
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How Long Does It Take To Fulfil An Order?</bdi>
               <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
-            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Operators handle routine daily cleaning and restocking, while PFX backs every kiosk with a 1-year parts &amp; labor warranty, remote monitoring, and a 24/7 technical support helpline.</p></div>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>As each kiosk is custom-built to order, the minimum lead time for fulfilment is approximately 3 weeks. This allows us the time needed to manufacture and prepare your kiosk before delivery.</p></div>
           </div>
+      </div>
+      <div class="faq-list" data-cat="getting-started" hidden data-cms-list="faq.start" data-cms-label="Getting Started" data-cms-min="1">
           <div class="faq-item">
-            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">Is The Inside Of The Machine Clean?</bdi>
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">What&#x27;s the ROI on a PFX kiosk?</bdi>
               <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
-            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Pizzas never come into contact with the inside of the machine during loading, baking, or serving&mdash;they&rsquo;re baked directly in the box they arrive in. Our units are NAMA approved for sanitary food vending, and both the interior and exterior of every PizzaForno machine are cleaned regularly.</p></div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How Does The Machine Keep Pizzas Fresh?</bdi>
-              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Once a pizza is inserted into the machine, an automated system tracks the &lsquo;best before&rsquo; dates of all pizzas to ensure food quality and safety. Using a first-in, first-out approach, it prioritizes freshness and automatically removes any pizzas past their shelf life from the available inventory, ensuring customers receive only fresh products.</p></div>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>The return on investment (ROI) for a PFX unit depends on several factors. These include the cost of the site—whether you own the property or need to lease space, the electricity costs in your area, which average around $100 per month, and the volume of pizzas sold. Additionally, the purchase price of the machine is lower for multi-unit owners, providing further financial benefits. However, the most critical factor in determining profitability is the location of your unit. Prime locations can consistently sell between 30 to 100 pizzas per day, significantly influencing the ROI. After our initial call, we will provide you with an ROI modeling document. This tool will help you project the potential return on investment for your specific market.</p></div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">What is the ROI On These Kiosks?</bdi>
@@ -186,50 +202,10 @@
             <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Returns vary by location, foot traffic, and pricing — use our <a href="/roicalculator" style="color:var(--red); text-decoration:underline;">ROI Calculator</a> to model projected earnings, payback period, and lifetime ROI for your specific setup.</p></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How Long Does It Take To Fulfil An Order?</bdi>
-              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>As each kiosk is custom-built to order, the minimum lead time for fulfilment is approximately 3 weeks. This allows us the time needed to manufacture and prepare your kiosk before delivery.</p></div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">PFX or PizzaForno?</bdi>
-              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>PFX is the white-label automation platform and hardware, powered by PizzaForno's technology. PizzaForno is the original consumer-facing brand; PFX lets you run the same technology entirely under your own brand.</p></div>
-          </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="kp-row" id="licensees" aria-label="For licensees">
-    <div class="kp-row-head"><h2>For Licensees</h2><p>Running a PFX kiosk: ROI, locations, support and onboarding.</p></div>
-    <div>
-      <!-- only on this page -->
-      <div class="faq-list" id="faqLicensees" data-cms-list="faq.licensee" data-cms-label="For Licensees: Questions" data-cms-min="1">
-          <div class="faq-item">
-            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">What&#x27;s the ROI on a PFX kiosk?</bdi>
-              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>The return on investment (ROI) for a PFX unit depends on several factors. These include the cost of the site—whether you own the property or need to lease space, the electricity costs in your area, which average around $100 per month, and the volume of pizzas sold. Additionally, the purchase price of the machine is lower for multi-unit owners, providing further financial benefits. However, the most critical factor in determining profitability is the location of your unit. Prime locations can consistently sell between 30 to 100 pizzas per day, significantly influencing the ROI. After our initial call, we will provide you with an ROI modeling document. This tool will help you project the potential return on investment for your specific market.</p></div>
-          </div>
-          <div class="faq-item">
             <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">Do you help us find locations?</bdi>
               <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Over the past five years, we have explored and evaluated numerous market segments and locations across North America, gaining valuable insights into which areas yield the best performance. We offer a comprehensive location guide that provides detailed information on which locations to target for optimal results. While we are here to support and guide you in identifying prime locations for your PFX machines, the responsibility of securing the locations ultimately falls to the licensee.</p></div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How is the machine maintained?</bdi>
-              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>The maintenance of the machine is the responsibility of the licensee. Since the pizzas are cooked internally, the inside of the machine remains remarkably clean, minimizing the need for frequent upkeep. The primary responsibility for the licensee is to ensure the machine is regularly stocked with pizzas; it can hold up to 70 pizzas at a time, so the frequency of restocking will depend on sales volume. Aside from occasionally wiping down the machine, it requires minimal maintenance due to its fully automated design.</p></div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">What support does PFX provide?</bdi>
-              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Our commitment to supporting our licensees begins from the moment of onboarding and extends throughout daily operations. Once a location is secured, our operations team assists with installation, setup, and provides comprehensive training. The team also maintains 24/7 remote access to your machine to provide immediate support when needed. With a 99% uptime rate, our machines are highly reliable. In the rare instance that a part is required, we leverage a network of over 1,000 technicians from our equipment supply brand to ensure prompt service.</p>
-<p>Additionally, our licensees benefit from our 24/7 customer service, available at no extra cost. We operate a hotline and a support ticket system that your customers can access around the clock, minimizing your operational responsibilities and allowing you to focus on marketing your unit.</p></div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">What is the onboarding process?</bdi>
@@ -250,6 +226,71 @@
             </button>
             <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>PFX machines are classified as vending machines, which simplifies the health regulation and permitting process. The pizzas remain enclosed within the machine at all times, enhancing compliance ease. We can also connect you with a third-party provider who can handle all permitting requirements. </p>
 <p>Both our team and the machines themselves have undergone a rigorous process to obtain NAMA certification and UL approval. These certifications ensure that our licensees are equipped to serve fresh, high-quality pizzas that meet stringent health and safety standards, providing peace of mind and reliability in operations.</p></div>
+          </div>
+      </div>
+      <div class="faq-list" data-cat="operations" hidden data-cms-list="faq.ops" data-cms-label="Operational Questions" data-cms-min="1">
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How Are The Kiosks Cleaned And Maintained?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Operators handle routine daily cleaning and restocking, while PFX backs every kiosk with a 1-year parts &amp; labor warranty, remote monitoring, and a 24/7 technical support helpline.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">Is The Inside Of The Machine Clean?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Pizzas never come into contact with the inside of the machine during loading, baking, or serving&mdash;they&rsquo;re baked directly in the box they arrive in. Our units are NAMA approved for sanitary food vending, and both the interior and exterior of every PizzaForno machine are cleaned regularly.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How is the machine maintained?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>The maintenance of the machine is the responsibility of the licensee. Since the pizzas are cooked internally, the inside of the machine remains remarkably clean, minimizing the need for frequent upkeep. The primary responsibility for the licensee is to ensure the machine is regularly stocked with pizzas; it can hold up to 70 pizzas at a time, so the frequency of restocking will depend on sales volume. Aside from occasionally wiping down the machine, it requires minimal maintenance due to its fully automated design.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How Does The Machine Keep Pizzas Fresh?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Once a pizza is inserted into the machine, an automated system tracks the &lsquo;best before&rsquo; dates of all pizzas to ensure food quality and safety. Using a first-in, first-out approach, it prioritizes freshness and automatically removes any pizzas past their shelf life from the available inventory, ensuring customers receive only fresh products.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">What support does PFX provide?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Our commitment to supporting our licensees begins from the moment of onboarding and extends throughout daily operations. Once a location is secured, our operations team assists with installation, setup, and provides comprehensive training. The team also maintains 24/7 remote access to your machine to provide immediate support when needed. With a 99% uptime rate, our machines are highly reliable. In the rare instance that a part is required, we leverage a network of over 1,000 technicians from our equipment supply brand to ensure prompt service.</p>
+<p>Additionally, our licensees benefit from our 24/7 customer service, available at no extra cost. We operate a hotline and a support ticket system that your customers can access around the clock, minimizing your operational responsibilities and allowing you to focus on marketing your unit.</p></div>
+          </div>
+      </div>
+      <div class="faq-list" data-cat="pizzaforno" hidden data-cms-list="faq.pizzaforno" data-cms-label="Exploring PizzaForno" data-cms-min="1">
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">What&#x27;s the difference between running PizzaForno and PFX?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Both use the same automated kiosks. With PizzaForno, you operate under an established consumer brand. With PFX, the kiosk is white-labelled, so it carries your brand instead.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">Why choose an established brand like PizzaForno?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>PizzaForno is already a name customers recognise, so your kiosk starts with built-in familiarity rather than building awareness from scratch.</p><p>You can buy your pizzas from us, which means you don&#x27;t need your own recipes or kitchen to get started.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">Why choose a white-label kiosk with PFX instead?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>If you already have a pizzeria or a brand people love, PFX lets you extend it. Your name, your recipes and your pricing stay front and centre, and every sale builds your brand rather than someone else&#x27;s.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">Do I have to make my own pizzas?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>No. With PizzaForno, you can buy your pizzas from us. With PFX, you can use your own recipes, or source your pizzas from us or any supplier you choose.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">Which option is right for me?</bdi>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>If you want a recognised brand and a simpler start, PizzaForno is a strong fit. If you want full control of your brand, menu and pricing, PFX is built for you. Not sure yet? Talk to us and we&#x27;ll help you decide.</p><p><a class="faq-more" href="https://pizzaforno.com/" target="_blank" rel="noopener"><span>Explore PizzaForno</span><svg viewBox="0 0 14 14" fill="none" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div>
           </div>
       </div>
     </div>
@@ -304,14 +345,41 @@
 </footer>
 
 <script>
-  // FAQ: click a question to open or close its answer.
+  // FAQ categories: the picker shows one list at a time. A link to /faq#operations opens that category.
+  (function () {
+    var pick = document.getElementById('faqCat');
+    function show(cat) {
+      document.querySelectorAll('.faq-list[data-cat]').forEach(function (l) { l.hidden = l.dataset.cat !== cat; });
+      pick.value = cat;
+    }
+    pick.addEventListener('change', function () { show(pick.value); history.replaceState(null, '', '#' + pick.value); });
+    var start = location.hash.slice(1);
+    if (document.querySelector('.faq-list[data-cat="' + start + '"]')) show(start);
+  })();
+
+  // FAQ: click a question to open or close its answer. Once open, an answer drops its height limit,
+  // so it never gets cut off when the window narrows and the text wraps onto more lines.
   document.querySelectorAll('.faq-q').forEach(function (btn) {
+    var item = btn.closest('.faq-item'), answer = item.querySelector('.faq-a');
+    answer.addEventListener('transitionend', function () { if (item.classList.contains('open')) answer.style.maxHeight = 'none'; });
     btn.addEventListener('click', function () {
-      var item = btn.closest('.faq-item'), answer = item.querySelector('.faq-a');
-      var open = item.classList.toggle('open');
+      var open = !item.classList.contains('open');
+      if (open) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      } else {
+        answer.style.maxHeight = answer.scrollHeight + 'px';   // from 'none' back to a number, so it can animate closed
+        answer.offsetHeight;
+        item.classList.remove('open');
+        answer.style.maxHeight = null;
+      }
       btn.setAttribute('aria-expanded', open);
-      answer.style.maxHeight = open ? answer.scrollHeight + 'px' : null;
     });
+  });
+
+  // backup for when the opening animation doesn't run (for example with reduced motion): re-measure on resize
+  addEventListener('resize', function () {
+    document.querySelectorAll('.faq-item.open .faq-a').forEach(function (a) { if (a.style.maxHeight !== 'none') a.style.maxHeight = a.scrollHeight + 'px'; });
   });
 
   // Question form: sent to the same HubSpot form as Let's Talk; the question goes in its comments field.
@@ -365,6 +433,6 @@
 <script src="talk-modal.js?v=15"></script>
 
 <script src="pfx-nav.js?v=5"></script>
-<script src="pfx-site.js?v=5"></script>
+<script src="pfx-site.js?v=6"></script>
 </body>
 </html>
