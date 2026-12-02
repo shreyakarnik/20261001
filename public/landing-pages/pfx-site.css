@@ -214,3 +214,8 @@ input[type="checkbox"]:focus-visible{ outline:2px solid #c00022; outline-offset:
 /* the note that sat above the buttons is gone, so the buttons keep its breathing room */
 .tm-form .tm-actions{ margin-top:28px; }
 form.inquiry-form .form-actions{ margin-top:24px; }
+/* the long form (after "Add More Information") ends on a red Submit Inquiry */
+.tm-actions.tm-expanded .tm-submit, form.inquiry-form .more-info-panel .btn-primary{ background:#c00022 !important; }
+.tm-actions.tm-expanded .tm-submit:hover, form.inquiry-form .more-info-panel .btn-primary:hover{ background:#a80f22 !important; }
+/* "Unlock Calculator" in regular weight, not bold */
+.gate-form .btn-primary, #gateSubmitBtn{ font-weight:400 !important; }

@@ -184,7 +184,7 @@
 </style>
 <link rel="stylesheet" href="pfx-nav.css?v=11">
 <link rel="stylesheet" href="pfx-theme.css?v=51">
-<link rel="stylesheet" href="pfx-site.css?v=21">
+<link rel="stylesheet" href="pfx-site.css?v=23">
 </head>
 <body>
 
@@ -244,7 +244,7 @@
         <div class="form-group">
           <label>Country*</label>
           <select name="country" required>
-            <option value="">Please Select</option>
+            <option value=""></option>
             <option>Canada</option>
             <option>United States</option>
             <option>Mexico/Costa Rica</option>
@@ -320,7 +320,7 @@
           <div class="form-group">
             <label>How much unencumbered cash do you have for investment?</label>
             <select name="investment">
-              <option value="">Please Select</option>
+              <option value=""></option>
               <option>$1,000,000+</option>
               <option>$500,000 - $1,000,000</option>
               <option>$100,000 - $500,000</option>
@@ -332,7 +332,7 @@
           <div class="form-group">
             <label>How did you first hear about PizzaForno?</label>
             <select name="referral">
-              <option value="">Please Select</option>
+              <option value=""></option>
               <option>Facebook</option>
               <option>Instagram</option>
               <option>Google</option>
@@ -361,12 +361,20 @@
   function toggleMoreInfo(btn){
     var panel = document.getElementById('moreInfoPanel');
     var isOpen = panel.classList.contains('open');
+    // the privacy text and tick box always sit at the end of the form: above the
+    // main buttons on the short form, above the panel's Submit on the long form
+    var form = panel.closest('form');
+    var consent = [form.querySelector('.consent-text'), form.querySelector('.checkbox-row')];
     if(isOpen){
       panel.classList.remove('open');
       btn.textContent = '+ Add More Information';
+      var actions = form.querySelector('.form-actions');
+      consent.forEach(function(el){ actions.parentNode.insertBefore(el, actions); });
     } else {
       panel.classList.add('open');
       btn.textContent = '– Hide Additional Information';
+      var submit = panel.querySelector('button[type=submit]');
+      consent.forEach(function(el){ panel.insertBefore(el, submit); });
     }
   }
 
