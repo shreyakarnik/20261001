@@ -153,7 +153,7 @@ def headings(body):
         used[key] = used.get(key, 0) + 1
         if used[key] > 1:
             key += "-%d" % used[key]
-        toc.append('<a href="#%s">%s</a>' % (key, esc(text)))
+        toc.append('<a href="#%s"><span>%s</span></a>' % (key, esc(text)))
         return '<h2 id="%s">%s</h2>' % (key, inner)
 
     return re.sub(r"<h2>(.*?)</h2>", add_id, body, flags=re.S), toc

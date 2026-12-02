@@ -177,6 +177,9 @@
 .bp-side-label{ margin:0 0 12px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:rgba(223,231,224,.6); }
 .bp-toc a{ display:block; padding:6px 0; color:rgba(223,231,224,.82); line-height:1.4; }
 .bp-toc a:hover{ color:#fff; }
+/* hover: a line draws in under the title, left to right, across every line it wraps onto */
+.bp-toc a span{ padding-bottom:2px; background:linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition:background-size .4s cubic-bezier(.2,.7,.2,1); }
+.bp-toc a:hover span, .bp-toc a:focus-visible span{ background-size:100% 1px; }
 .bp-author{ display:flex; align-items:center; gap:12px; }
 .bp-avatar{ position:relative; overflow:hidden; flex:none; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#C00022; color:#fff; font-size:15px; font-weight:600; }
 .bp-avatar img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -379,7 +382,7 @@
       var id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'section';
       var n = used[id] = (used[id] || 0) + 1;
       if (n > 1) id += '-' + n;
-      toc.push('<a href="#' + id + '">' + esc(text) + '</a>');
+      toc.push('<a href="#' + id + '"><span>' + esc(text) + '</span></a>');
       return '<h2 id="' + id + '">' + inner + '</h2>';
     });
     var words = body.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
