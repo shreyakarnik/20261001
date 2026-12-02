@@ -2,6 +2,10 @@
    PFX site-wide extras (styles in pfx-site.css)
    1. Cookie banner. Asks once; the answer is kept in localStorage under
       "pfx_consent". Accepting loads analytics.js's tools on the spot.
+   2. Newsletter sign-up, added above every footer and wherever a page has
+      an element with data-pfx-news (the blog post sidebar). Sign-ups go to
+      the HubSpot newsletter form below; the fields here match that form's
+      fields, so update both together.
    ===================================================================== */
 (function () {
   var CONSENT_KEY = 'pfx_consent';
@@ -34,7 +38,90 @@
     b.querySelector('.pfx-cookie-no').addEventListener('click', function () { close('declined'); });
   }
 
-  function init() { cookieBanner(); }
+  /* ---------------------------------------------------- newsletter */
+  // HubSpot form: https://8moiu.share.hsforms.com/20uGQX-BZROKMKdbw73uPmw
+  var NEWS_PORTAL = '14495142';
+  var NEWS_FORM = 'd2e1905f-e059-44e2-8c29-d6f0ef7b8f9b';
+  var NEWS_SUBSCRIPTION = 11922088;   // the form's required "other communications" box
+  var NEWS_CONSENT = 'I agree to receive other communications from PizzaForno.';
+  var NEWS_PROCESS = 'By clicking submit below, you consent to allow Pizza Forno to store and process the personal information submitted above to provide you the content requested.';
+  var newsCount = 0;
+
+  function newsletter(variant) {
+    var id = 'pfxn' + (++newsCount);
+    function field(name, type, label, auto, extra) {
+      return '<div class="pfx-news-field' + (extra || '') + '"><label class="pfx-news-sr" for="' + id + name + '">' + label + '</label>' +
+        '<input id="' + id + name + '" name="' + name + '" type="' + type + '" placeholder="' + label + '" autocomplete="' + auto + '" maxlength="120"></div>';
+    }
+    var box = make(
+      '<div class="pfx-news pfx-news--' + variant + '">' +
+        '<div class="pfx-news-intro"><p class="pfx-news-title">Subscribe to our monthly newsletter</p>' +
+        '<p>PFX news, kiosk launches, operator stories and ROI insights, once a month in your inbox.</p></div>' +
+        '<form class="pfx-news-form" novalidate>' +
+          '<div class="pfx-news-fields">' +
+            field('firstname', 'text', 'First name', 'given-name') + field('lastname', 'text', 'Last name', 'family-name') +
+            field('email', 'email', 'Email', 'email') + field('phone', 'tel', 'Phone number', 'tel') +
+            field('state', 'text', 'State/Region (optional)', 'address-level1', ' pfx-news-wide') +
+          '</div>' +
+          '<input class="pfx-news-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+          '<label class="pfx-news-check"><input type="checkbox" name="consent"><span>' + NEWS_CONSENT + '</span></label>' +
+          '<p class="pfx-news-legal">You may unsubscribe at any time. See our <a href="/privacy-policy">Privacy Policy</a>. ' +
+            'By subscribing, you allow Pizza Forno to store and process the information above to send you the newsletter.</p>' +
+          '<button type="submit" class="pfx-news-btn">Subscribe</button>' +
+          '<p class="pfx-news-msg" role="status" aria-live="polite"></p>' +
+        '</form>' +
+      '</div>');
+    var form = box.querySelector('form'), f = form.elements, msg = box.querySelector('.pfx-news-msg'), btn = box.querySelector('.pfx-news-btn');
+    function say(text, el) { msg.textContent = text; if (el) el.focus(); }
+    function done() {
+      form.innerHTML = '<p class="pfx-news-thanks" role="status"><b>Thanks, you\'re on the list.</b> Look out for our next issue.</p>';
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (n) { return f[n].value.trim(); };
+      say('');
+      if (!v('firstname')) return say('Please enter your first name.', f.firstname);
+      if (!v('lastname')) return say('Please enter your last name.', f.lastname);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return say('Please enter a valid email address.', f.email);
+      if (v('phone').replace(/\D/g, '').length < 7) return say('Please enter your phone number.', f.phone);
+      if (!f.consent.checked) return say('Please tick the box to agree to receive our emails.', f.consent);
+      if (f.website.value) return done();   // filled in by a bot, not a person
+      var fields = ['firstname', 'lastname', 'email', 'phone', 'state'].filter(v).map(function (n) {
+        return { objectTypeId: '0-1', name: n, value: v(n) };
+      });
+      btn.disabled = true; btn.textContent = 'Subscribing…';
+      fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + NEWS_PORTAL + '/' + NEWS_FORM, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields: fields,
+          context: { hutk: (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1], pageUri: location.href, pageName: document.title },
+          legalConsentOptions: { consent: { consentToProcess: true, text: NEWS_PROCESS,
+            communications: [{ value: true, subscriptionTypeId: NEWS_SUBSCRIPTION, text: NEWS_CONSENT }] } }
+        })
+      }).then(function (r) {
+        if (r.ok) return done();
+        return r.json().catch(function () { return {}; }).then(function (body) {
+          var types = (body.errors || []).map(function (x) { return x.errorType; }).join(' ');
+          throw new Error(/EMAIL/.test(types) ? 'Please check your email address.' : /NUMBER|PHONE/.test(types) ? 'Please check your phone number.' : '');
+        });
+      }).catch(function (err) {
+        say(err.message || 'Something went wrong. Please try again.');
+        btn.disabled = false; btn.textContent = 'Subscribe';
+      });
+    });
+    return box;
+  }
+  function mountNewsletters() {
+    var inner = document.querySelector('footer .footer-inner, .pfx-footer .footer-inner');
+    if (inner && !inner.parentNode.querySelector('.pfx-news--footer')) inner.parentNode.insertBefore(newsletter('footer'), inner);
+    document.querySelectorAll('[data-pfx-news]').forEach(function (el) {
+      if (!el.querySelector('.pfx-news')) el.appendChild(newsletter('card'));
+    });
+  }
+  window.pfxNewsletter = mountNewsletters;
+
+  function init() { cookieBanner(); mountNewsletters(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

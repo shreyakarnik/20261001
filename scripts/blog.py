@@ -141,23 +141,46 @@ def set_meta(page, attr, name, value):
                    '<meta %s="%s" content="%s">' % (attr, name, esc(value)))
 
 
+def headings(body):
+    """Gives each section heading an id and returns the body and the
+    "On this page" links (same rules as the script in post.html)."""
+    toc, used = [], {}
+
+    def add_id(m):
+        inner = m.group(1)
+        text = html.unescape(re.sub(r"<[^>]*>", "", inner)).replace("\xa0", " ").strip()
+        key = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60] or "section"
+        used[key] = used.get(key, 0) + 1
+        if used[key] > 1:
+            key += "-%d" % used[key]
+        toc.append('<a href="#%s">%s</a>' % (key, esc(text)))
+        return '<h2 id="%s">%s</h2>' % (key, inner)
+
+    return re.sub(r"<h2>(.*?)</h2>", add_id, body, flags=re.S), toc
+
+
 def article(post, posts):
-    tags = "".join("<span>%s</span>" % esc(t) for t in post.get("tags") or [])
-    meta = ""
-    if post.get("date"):
-        meta += "<b>%s</b>" % esc(nice_date(post["date"]))
-    if post.get("author"):
-        meta += "By " + esc(post["author"])
-    if tags:
-        meta += '<div class="bp-tags">%s</div>' % tags
+    body, toc = headings(clean_body(post.get("body")) or "<p>%s</p>" % esc(post.get("excerpt")))
+    words = len(re.sub(r"<[^>]*>", " ", body).split())
+    chips = "".join("<span>%s</span>" % esc(t) for t in post.get("tags") or [])
+    chips += "<span>%d min read</span>" % max(1, round(words / 220))
     lede = '<p class="bp-lede">%s</p>' % esc(post["excerpt"]) if post.get("excerpt") else ""
-    out = '<header class="bp-head"><div class="bp-meta">%s</div><div><h1>%s</h1>%s</div></header>' % (
-        meta, esc(post["title"]), lede)
+    image = ""
     if post.get("image") and safe_url(post["image"], img=True):
-        out += '<figure class="bp-hero"><img src="%s" alt="%s"></figure>' % (
-            esc(post["image"]), esc(post.get("image_alt") or post["title"]))
-    body = clean_body(post.get("body")) or "<p>%s</p>" % esc(post.get("excerpt"))
-    out += '<div class="bp-body"><article class="bp-article">%s</article></div>' % body
+        image = '<img src="%s" alt="%s">' % (esc(post["image"]), esc(post.get("image_alt") or post["title"]))
+    out = ('<header class="bp-cover">%s<div class="bp-cover-text"><h1>%s</h1>%s<div class="bp-chips">%s</div></div></header>'
+           % (image, esc(post["title"]), lede, chips))
+    author = post.get("author") or "PFX Team"
+    side = ""
+    if len(toc) > 1:
+        side += ('<div class="bp-side-block bp-toc-block"><p class="bp-side-label">On this page</p>'
+                 '<nav class="bp-toc">%s</nav></div>' % "".join(toc))
+    side += ('<div class="bp-side-block"><p class="bp-side-label">Written by</p><div class="bp-author">'
+             '<span class="bp-avatar">%s</span><div><b>%s</b>%s</div></div></div>'
+             % (esc(author[:1].upper()), esc(author),
+                "<small>%s</small>" % esc(nice_date(post["date"])) if post.get("date") else ""))
+    side += '<div class="bp-side-block" data-pfx-news></div>'  # newsletter sign-up, filled in by pfx-site.js
+    out += '<div class="bp-layout"><article class="bp-article">%s</article><aside class="bp-side">%s</aside></div>' % (body, side)
     others = [p for p in posts if p["slug"] != post["slug"]][:3]
     if others:
         items = "".join('<li><a href="/posts/%s"><b>%s</b><span>%s</span></a></li>' % (
