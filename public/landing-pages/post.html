@@ -178,7 +178,8 @@
 .bp-toc a{ display:block; padding:6px 0; color:rgba(223,231,224,.82); line-height:1.4; }
 .bp-toc a:hover{ color:#fff; }
 .bp-author{ display:flex; align-items:center; gap:12px; }
-.bp-avatar{ flex:none; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#C00022; color:#fff; font-size:15px; font-weight:600; }
+.bp-avatar{ position:relative; overflow:hidden; flex:none; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#C00022; color:#fff; font-size:15px; font-weight:600; }
+.bp-avatar img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .bp-author b{ display:block; color:#fff; font-weight:500; }
 .bp-author small{ font-size:13px; color:rgba(223,231,224,.6); }
 .bp-cta p{ margin:0 0 16px; line-height:1.55; }
@@ -385,6 +386,9 @@
     var chips = (post.tags || []).map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') +
       '<span>' + Math.max(1, Math.round(words / 220)) + ' min read</span>';
     var author = post.author || 'PFX Team';
+    // Authors on the About page's team get their photo (Images/team/<name>.webp; scripts/blog.py checks the folder).
+    var TEAM_PHOTOS = ['will-moyer', 'travis-edmondson', 'andrew-cheung', 'jason-lowder', 'travis-musser', 'cory-lamothe', 'george-wilson', 'shreya-karnik', 'alexandra-walker'];
+    var authorSlug = author.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     var hasImg = post.image && safeUrl(post.image, true);
     var html =
       '<header class="bp-cover">' +
@@ -396,7 +400,8 @@
         (preview ? '<p class="bp-note">Draft preview: only you can see this until it&rsquo;s published.</p>' : '') + body +
       '</article><aside class="bp-side">' +
         (toc.length > 1 ? '<div class="bp-side-block bp-toc-block"><p class="bp-side-label">On this page</p><nav class="bp-toc">' + toc.join('') + '</nav></div>' : '') +
-        '<div class="bp-side-block"><p class="bp-side-label">Written by</p><div class="bp-author"><span class="bp-avatar">' + esc(author.charAt(0).toUpperCase()) + '</span>' +
+        '<div class="bp-side-block"><p class="bp-side-label">Written by</p><div class="bp-author"><span class="bp-avatar">' + esc(author.charAt(0).toUpperCase()) +
+          (TEAM_PHOTOS.indexOf(authorSlug) >= 0 ? '<img src="/Images/team/' + authorSlug + '.webp" alt="">' : '') + '</span>' +
           '<div><b>' + esc(author) + '</b>' + (post.date ? '<small>' + esc(formatDate(post.date)) + '</small>' : '') + '</div></div></div>' +
         '<div class="bp-side-block" data-pfx-news></div>' +
       '</aside></div>';

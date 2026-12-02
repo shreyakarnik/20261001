@@ -159,6 +159,9 @@ def headings(body):
     return re.sub(r"<h2>(.*?)</h2>", add_id, body, flags=re.S), toc
 
 
+TEAM_DIR = Path(".")  # set in main() to <site>/Images/team
+
+
 def article(post, posts):
     body, toc = headings(clean_body(post.get("body")) or "<p>%s</p>" % esc(post.get("excerpt")))
     words = len(re.sub(r"<[^>]*>", " ", body).split())
@@ -175,9 +178,12 @@ def article(post, posts):
     if len(toc) > 1:
         side += ('<div class="bp-side-block bp-toc-block"><p class="bp-side-label">On this page</p>'
                  '<nav class="bp-toc">%s</nav></div>' % "".join(toc))
+    # authors on the About page's team get their photo
+    photo = re.sub(r"[^a-z0-9]+", "-", author.lower()).strip("-")
+    photo = '<img src="/Images/team/%s.webp" alt="">' % photo if (TEAM_DIR / (photo + ".webp")).is_file() else ""
     side += ('<div class="bp-side-block"><p class="bp-side-label">Written by</p><div class="bp-author">'
-             '<span class="bp-avatar">%s</span><div><b>%s</b>%s</div></div></div>'
-             % (esc(author[:1].upper()), esc(author),
+             '<span class="bp-avatar">%s%s</span><div><b>%s</b>%s</div></div></div>'
+             % (esc(author[:1].upper()), photo, esc(author),
                 "<small>%s</small>" % esc(nice_date(post["date"])) if post.get("date") else ""))
     side += '<div class="bp-side-block" data-pfx-news></div>'  # newsletter sign-up, filled in by pfx-site.js
     out += '<div class="bp-layout"><article class="bp-article">%s</article><aside class="bp-side">%s</aside></div>' % (body, side)
@@ -264,6 +270,8 @@ def main(argv):
     if not posts:
         print("no published posts in Supabase, so the built-in blog stays as it is")
         return 0
+    global TEAM_DIR
+    TEAM_DIR = root / "Images" / "team"
     template = (root / "post.html").read_text(encoding="utf-8")
     folder = root / "posts"
     shutil.rmtree(folder, ignore_errors=True)
