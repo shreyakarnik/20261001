@@ -240,7 +240,7 @@
           <input type="email" name="email" required>
         </div>
       </div>
-      <div class="form-row single">
+      <div class="form-row">
         <div class="form-group">
           <label>Country*</label>
           <select name="country" required>
@@ -250,6 +250,10 @@
             <option>Mexico/Costa Rica</option>
             <option>Outside of North America</option>
           </select>
+        </div>
+        <div class="form-group">
+          <label>State/Province*</label>
+          <input type="text" name="province" autocomplete="address-level1" required>
         </div>
       </div>
 
@@ -289,14 +293,10 @@
             <input type="text" name="address">
           </div>
         </div>
-        <div class="form-row">
+        <div class="form-row single">
           <div class="form-group">
             <label>City</label>
             <input type="text" name="city">
-          </div>
-          <div class="form-group">
-            <label>Province/State</label>
-            <input type="text" name="province">
           </div>
         </div>
         <div class="form-row single">

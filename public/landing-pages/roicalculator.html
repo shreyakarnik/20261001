@@ -276,7 +276,7 @@ body.gate-locked{overflow:hidden;}
         <div class="form-group"><label>Phone*</label><input type="tel" name="phone" required></div>
         <div class="form-group"><label>Email*</label><input type="email" name="email" required></div>
       </div>
-      <div class="form-row single">
+      <div class="form-row">
         <div class="form-group">
           <label>Country*</label>
           <select name="country" required>
@@ -287,6 +287,7 @@ body.gate-locked{overflow:hidden;}
             <option>Outside of North America</option>
           </select>
         </div>
+        <div class="form-group"><label>State/Province*</label><input type="text" name="province" autocomplete="address-level1" required></div>
       </div>
 
       <div class="form-section-title">Optional Details</div>
@@ -664,6 +665,7 @@ calc();
       phone: "phone",
       email: "email",
       country: "country",
+      province: "state",
       company: "company",
       location: "city",
       pincode: "postal___zip_code"
@@ -720,7 +722,7 @@ calc();
 <script src="roi-calc.js?v=1"></script>
 <script src="blog-data.js"></script>
 <script src="site-search.js"></script>
-<script src="talk-modal.js?v=11"></script>
+<script src="talk-modal.js?v=12"></script>
 
 <script src="pfx-nav.js?v=5"></script>
 <script src="pfx-site.js?v=4"></script>
