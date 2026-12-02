@@ -57,15 +57,14 @@
 .pfx-news-title{ margin:0 0 8px !important; font-size:22px !important; line-height:1.25 !important; font-weight:500 !important; color:#fff !important; letter-spacing:-.01em; }
 .pfx-news-intro p:not(.pfx-news-title){ margin:0; font-size:15px; line-height:1.6; color:rgba(223,231,224,.75); }
 .pfx-news-form{ position:relative; }
-.pfx-news-fields{ display:grid; gap:10px; }
-.pfx-news input[type=email], .pfx-news input[type=text], .pfx-news input[type=tel], .pfx-news select{
-  width:100%; height:48px; padding:0 14px; border:1px solid rgba(223,231,224,.3); border-radius:10px;
-  background:transparent; color:#fff; font:inherit; font-size:15px; box-sizing:border-box; }
-.pfx-news select{ appearance:none; -webkit-appearance:none; padding-right:40px; cursor:pointer;
-  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2 5l5 5 5-5' stroke='%23dfe7e0' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center; }
-.pfx-news select option{ color:#000; }
-.pfx-news input::placeholder{ color:rgba(223,231,224,.55); }
-.pfx-news input:focus, .pfx-news select:focus{ outline:none; border-color:#fff; }
+.pfx-news-fields{ display:grid; gap:18px 28px; }
+/* the site's line style for fields (as on the Let's Talk form): a label, no box, one rule under the field */
+.pfx-news-field{ display:flex; flex-direction:column; }
+.pfx-news-field label{ margin:0 0 4px; font-size:13px; line-height:1.4; font-weight:400; color:#fff; }
+.pfx-news input[type=email], .pfx-news input[type=text], .pfx-news input[type=tel]{
+  width:100%; box-sizing:border-box; padding:10px 0; margin:0; background:transparent; border:0; border-bottom:1px solid rgba(223,231,224,.22);
+  border-radius:0; box-shadow:none; color:#fff; font:inherit; font-size:16px; font-weight:400; outline:0; transition:border-color .2s; }
+.pfx-news input:focus{ border-bottom-color:#fff; outline:0; }
 .pfx-news-check{ display:flex; gap:12px; align-items:flex-start; margin:16px 0 0; font-size:14px; line-height:1.5; cursor:pointer; color:#dfe7e0; }
 .pfx-news-check input{ flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:#C00022; cursor:pointer; }
 .pfx-news-legal{ margin:14px 0 0 !important; font-size:12.5px !important; line-height:1.6 !important; color:rgba(223,231,224,.6) !important; }

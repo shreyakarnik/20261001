@@ -50,8 +50,8 @@
   function newsletter(variant) {
     var id = 'pfxn' + (++newsCount);
     function field(name, type, label, auto, extra) {
-      return '<div class="pfx-news-field' + (extra || '') + '"><label class="pfx-news-sr" for="' + id + name + '">' + label + '</label>' +
-        '<input id="' + id + name + '" name="' + name + '" type="' + type + '" placeholder="' + label + '" autocomplete="' + auto + '" maxlength="120"></div>';
+      return '<div class="pfx-news-field' + (extra || '') + '"><label for="' + id + name + '">' + label + '</label>' +
+        '<input id="' + id + name + '" name="' + name + '" type="' + type + '" autocomplete="' + auto + '" maxlength="120"></div>';
     }
     var box = make(
       '<div class="pfx-news pfx-news--' + variant + '">' +
@@ -59,9 +59,9 @@
         '<p>PFX news, kiosk launches, operator stories and ROI insights, once a month in your inbox.</p></div>' +
         '<form class="pfx-news-form" novalidate>' +
           '<div class="pfx-news-fields">' +
-            field('firstname', 'text', 'First name', 'given-name') + field('lastname', 'text', 'Last name', 'family-name') +
-            field('email', 'email', 'Email', 'email') + field('phone', 'tel', 'Phone number', 'tel') +
-            field('state', 'text', 'State/Region (optional)', 'address-level1', ' pfx-news-wide') +
+            field('firstname', 'text', 'First Name*', 'given-name') + field('lastname', 'text', 'Last Name*', 'family-name') +
+            field('phone', 'tel', 'Phone*', 'tel') + field('email', 'email', 'Email*', 'email') +
+            field('state', 'text', 'State/Region', 'address-level1', ' pfx-news-wide') +
           '</div>' +
           '<input class="pfx-news-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<label class="pfx-news-check"><input type="checkbox" name="consent"><span>' + NEWS_CONSENT + '</span></label>' +
