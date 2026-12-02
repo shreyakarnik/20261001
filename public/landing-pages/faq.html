@@ -38,6 +38,7 @@
 /* ---- FAQ page: the kiosk pages' line grammar (.kp, .kp-row in pfx-theme.css) */
 .faq-list{ border-bottom:1px solid rgba(223,231,224,.16); }
 .faq-list[hidden]{ display:none; }
+.faq-cat-desc[hidden]{ display:none; }
 /* category picker: reads as the section heading, with a chevron; its menu matches the
    nav's Explore Kiosks dropdown (dark panel, no border, grey items that turn white and underline) */
 .faq-cat{ position:relative; display:inline-block; max-width:100%; }
@@ -153,7 +154,6 @@
 <main class="kp">
   <header class="kp-head">
     <h1>Frequently Asked Questions</h1>
-    <p class="kp-lede">Answers to the questions we hear most about PFX pizza vending kiosks.</p>
   </header>
 
   <section class="kp-row" id="questions" aria-label="Questions">
@@ -162,7 +162,10 @@
         <button type="button" class="faq-cat-btn" id="faqCat" aria-haspopup="listbox" aria-expanded="false" aria-label="Category: General"><span>General</span></button>
         <ul class="faq-cat-menu" id="faqCatMenu" role="listbox" aria-label="FAQ categories" tabindex="-1" hidden><li role="option" id="faqCatOpt-general" data-cat="general" aria-selected="true"><span>General</span></li><li role="option" id="faqCatOpt-getting-started" data-cat="getting-started"><span>Getting Started</span></li><li role="option" id="faqCatOpt-operations" data-cat="operations"><span>Operational Questions</span></li><li role="option" id="faqCatOpt-pizzaforno" data-cat="pizzaforno"><span>Exploring PizzaForno</span></li></ul>
       </div>
-      <p>Tap a question to see the answer.</p>
+      <p class="faq-cat-desc" data-cat="general" data-cms="faq.desc.general" data-cms-label="Category descriptions: General" data-cms-max="120">What PFX is, how the kiosks work and what goes into every pizza.</p>
+      <p class="faq-cat-desc" data-cat="getting-started" hidden data-cms="faq.desc.getting-started" data-cms-label="Category descriptions: Getting Started" data-cms-max="120">ROI, finding a location, onboarding and permits: what to know before you launch.</p>
+      <p class="faq-cat-desc" data-cat="operations" hidden data-cms="faq.desc.operations" data-cms-label="Category descriptions: Operational Questions" data-cms-max="120">Cleaning, maintenance, freshness and the support you get once your kiosk is running.</p>
+      <p class="faq-cat-desc" data-cat="pizzaforno" hidden data-cms="faq.desc.pizzaforno" data-cms-label="Category descriptions: Exploring PizzaForno" data-cms-max="120">Running an established brand versus your own white label, and how to choose.</p>
     </div>
     <div>
       <!-- edited in the internal site (FAQs); scripts/faq.py copies the General list onto the home page at deploy -->
@@ -360,7 +363,7 @@
     var btn = document.getElementById('faqCat'), menu = document.getElementById('faqCatMenu');
     var opts = Array.prototype.slice.call(menu.querySelectorAll('[role=option]')), active = 0;
     function show(cat) {
-      document.querySelectorAll('.faq-list[data-cat]').forEach(function (l) { l.hidden = l.dataset.cat !== cat; });
+      document.querySelectorAll('.faq-list[data-cat], .faq-cat-desc[data-cat]').forEach(function (l) { l.hidden = l.dataset.cat !== cat; });
       opts.forEach(function (o) { o.setAttribute('aria-selected', o.dataset.cat === cat); });
       var name = menu.querySelector('[data-cat="' + cat + '"]').textContent;
       btn.querySelector('span').textContent = name;
