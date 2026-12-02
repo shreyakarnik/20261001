@@ -160,3 +160,37 @@ input[type="checkbox"]:focus-visible{ outline:2px solid #c00022; outline-offset:
 
 /* "Add More Information +", "Show Less" and "Explore Specs": regular weight, not bold */
 .tm-add-more, .tm-show-less, #faq .explore-link, form.inquiry-form .form-actions .btn-outline{ font-weight:400 !important; }
+
+/* the rest of the site's links get the same hover underline */
+.tm-cap a, .kp-stat .tm-addr, .kp-link, .pp-compare thead th a, p a:not([class]), .sup-note a, dd > a:not([class]){
+  text-decoration:none !important; border-bottom:0 !important;
+  background-image:linear-gradient(#fff, #fff), linear-gradient(rgba(223,231,224,.4), rgba(223,231,224,.4)) !important;
+  background-repeat:no-repeat !important; background-position:0 100%, 0 100% !important;
+  background-size:0 1px, 100% 1px !important;
+  transition:background-size .4s cubic-bezier(.2,.7,.2,1), color .3s !important;
+}
+@media (hover:hover){
+  .tm-ig b, li > a{
+    background-image:linear-gradient(currentColor, currentColor) !important; background-repeat:no-repeat !important;
+    background-position:0 100% !important; background-size:0 1px !important;
+    transition:background-size .4s cubic-bezier(.2,.7,.2,1), color .3s !important;
+  }
+  .tm-ig:hover b, li > a:hover,
+  .tm-ig:focus-visible b, li > a:focus-visible{ background-size:100% 1px !important; }
+  .tm-cap a:hover, .kp-stat .tm-addr:hover, .kp-link:hover, .pp-compare thead th a:hover, p a:not([class]):hover, .sup-note a:hover, dd > a:not([class]):hover{
+    background-size:100% 1px, 100% 1px !important; }
+}
+
+/* "More From the Blog" keeps its own line animation */
+.bp-more li > a{ background:none !important; }
+
+/* arrow links: the arrow sits just after the words, and the bottom of the arrow
+   lines up with the bottom of the letters (the svgs have a little empty space
+   under the arrow, so each is nudged down by that much) */
+.arrowlink{ gap:3px !important; align-items:baseline !important; }
+.arrowlink .ar{ display:block !important; width:auto !important; height:auto !important; line-height:1; background:none !important; }
+.arrowlink .ar svg{ position:relative; top:2px; }
+.arrowlink:hover .ar svg path{ stroke:#fff !important; }
+#faq .explore-link, .kp-link{ align-items:baseline !important; gap:3px !important; }
+#faq .explore-link svg{ position:relative; top:3px; }
+.kp-link svg{ position:relative; top:2px; }
