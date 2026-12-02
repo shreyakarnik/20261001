@@ -128,3 +128,35 @@
 button, .btn, .btn-primary, .btn-outline, .btn-ghost, .gate-skip, .pfx-talk, .nav-talk, .tm-submit,
 .pfx-search, .nav-search, .search-close, .pfx-news-btn, .pfx-cookie button, .footer-socials a,
 .arrowlink .ar, img, picture, video, .bp-cover, .bp-avatar, .blog-thumb, .kshow-ph{ border-radius:0 !important; }
+
+/* arrow links ("Explore Specs", "Indoor Kiosk" ...): no box around the arrow, and the
+   words get the site's hover underline */
+.arrowlink .ar{ border:0 !important; }
+@media (hover:hover){
+  .arrowlink > span:not(.ar), .explore-link{
+    background-image:linear-gradient(currentColor, currentColor) !important; background-repeat:no-repeat !important;
+    background-position:0 100% !important; background-size:0 1px !important; padding-bottom:3px;
+    transition:background-size .4s cubic-bezier(.2,.7,.2,1), color .3s !important;
+  }
+  .arrowlink:hover > span:not(.ar), .arrowlink:focus-visible > span:not(.ar), .explore-link:hover, .explore-link:focus-visible{ background-size:100% 1px !important; }
+}
+
+/* --------------------------------------------- checkboxes, site-wide
+   The Let's Talk form's tick box everywhere: an empty outlined square (no white
+   fill) that turns red with a white tick when checked. */
+input[type="checkbox"]{
+  -webkit-appearance:none !important; appearance:none !important; flex:none; box-sizing:border-box;
+  width:18px !important; height:18px !important; margin:0; border-radius:0 !important; cursor:pointer;
+  background:transparent !important; border:1px solid rgba(223,231,224,.4) !important;
+  display:inline-grid !important; place-content:center; vertical-align:middle;
+}
+input[type="checkbox"]::after{
+  content:""; width:4px; height:9px; margin-top:-2px; opacity:0;
+  border-right:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(45deg);
+}
+input[type="checkbox"]:checked{ background:#c00022 !important; border-color:#c00022 !important; }
+input[type="checkbox"]:checked::after{ opacity:1; }
+input[type="checkbox"]:focus-visible{ outline:2px solid #c00022; outline-offset:2px; }
+
+/* "Add More Information +", "Show Less" and "Explore Specs": regular weight, not bold */
+.tm-add-more, .tm-show-less, #faq .explore-link, form.inquiry-form .form-actions .btn-outline{ font-weight:400 !important; }

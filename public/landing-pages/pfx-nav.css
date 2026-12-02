@@ -85,7 +85,7 @@ html{ overflow-x:clip; }
   opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity .25s, transform .25s, visibility 0s linear .25s;
 }
 .pfx-dd-menu::before, .nav-dd-menu::before{ content:''; position:absolute; inset:14px 0 0; z-index:-1;
-  background:rgba(9,12,16,.96); border:1px solid rgba(223,231,224,.12); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  background:rgba(9,12,16,.96); border:0; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
 .pfx-dd-menu a, .nav-dd-menu a{ display:block; padding:12px 18px; font-size:14px; font-weight:500; color:#aab4ad; text-decoration:none; white-space:nowrap; transition:color .2s, background .2s; }
 .pfx-dd-menu a:first-child, .nav-dd-menu a:first-child{ padding-top:16px; }
 .pfx-dd-menu a:last-child, .nav-dd-menu a:last-child{ padding-bottom:16px; }
