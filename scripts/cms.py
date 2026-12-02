@@ -20,6 +20,7 @@ deploying without the published text would quietly undo everyone's edits.
 Markers:
   data-cms="key"            element text is editable (key "@x" = shared by pages)
   data-cms-type="rich"      text may hold links, written [words](url)
+  data-cms-type="paras"     like rich, over several paragraphs (a blank line between)
   data-cms-href="key"       the href is editable
   data-cms-toggle="key"     on/off switch; off removes the element
   data-cms-label / -max     label and character limit shown in the tool
@@ -51,6 +52,7 @@ PAGES = {
     "kiosk-outdoor": ("kiosk-outdoor.html", "Outdoor Kiosk"),
     "kiosk-indoor": ("kiosk-indoor.html", "Indoor Kiosk"),
     "kiosk-atm": ("kiosk-atm.html", "ATM Kiosk"),
+    "faq": ("faq.html", "FAQs"),
 }
 SHARED = "shared"
 
@@ -111,12 +113,23 @@ def to_rich(inner):
     return to_text(t)
 
 
+def to_paras(inner):
+    paras = re.findall(r'<p\b[^>]*>(.*?)</p>', inner, re.S) or [inner]
+    return "\n\n".join(t for t in (to_rich(x) for x in paras) if t)
+
+
+def reader(kind):
+    return {"rich": to_rich, "paras": to_paras}.get(kind, to_text)
+
+
 def esc(v):
     return H.escape(str(v), quote=False)
 
 
 def render(value, kind):
     value = str(value)
+    if kind == "paras":
+        return "".join("<p>%s</p>" % render(x.strip(), "rich") for x in re.split(r"\n\s*\n", value.strip()) if x.strip())
     if kind != "rich":
         return esc(value)
     out, pos = [], 0
@@ -182,7 +195,7 @@ def read_item(s):
             kind = a.get("data-cms-type", "text")
             inner_end, _ = close_of(s, m.group(1), m.end())
             inner = s[m.end():inner_end]
-            item[a["data-cms-f"]] = (to_rich if kind == "rich" else to_text)(inner)
+            item[a["data-cms-f"]] = reader(kind)(inner)
             fields.append({"key": a["data-cms-f"], "label": a.get("data-cms-label", a["data-cms-f"]),
                            "type": kind, "max": int(a.get("data-cms-max", 0)) or None})
         if "data-cms-fhref" in a:
@@ -234,7 +247,7 @@ def read_page(s):
             inner_end, _ = close_of(s, m.group(1), m.end())
             inner = s[m.end():inner_end]
             entries.append({**base, "key": a["data-cms"], "type": kind,
-                            "default": (to_rich if kind == "rich" else to_text)(inner)})
+                            "default": reader(kind)(inner)})
         if "data-cms-href" in a:
             entries.append({"key": a["data-cms-href"], "type": "link", "max": None,
                             "label": a.get("data-cms-label-href", a.get("data-cms-label", "Link")), "default": a.get("href", "")})
