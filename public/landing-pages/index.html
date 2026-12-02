@@ -6787,13 +6787,20 @@ function placeCerts() {
 addEventListener('resize', placeCerts, { passive: true });
 addEventListener('load', placeCerts);
 placeCerts();
+/* ...but never over the inquiry form, the FAQ or the footer: the camera can
+   still be on a kiosk while those scroll into view */
+const CERTS_AVOID = [document.getElementById('inquiry'), document.getElementById('faq')]
+  .concat(Array.from(document.querySelectorAll('footer, .pfx-footer'))).filter(Boolean);
+function certsCovered() {
+  return CERTS_AVOID.some(el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && r.bottom > 0; });
+}
 function updateCerts() {
   if (!CERTS) return;
   /* keyed to where the camera is, not to the copy (which lingers past the
      kiosk): the hero, the indoor kiosk's hold, and the ATM once the turn is done */
   const sm = RIG.smooth;
   const onKiosk = sm < .5 || (sm > 1.9 && sm < 2.12) || (sm > 2.45 && sm < 3.42);
-  CERTS.classList.toggle('on', onKiosk && RIG.intro > .9);
+  CERTS.classList.toggle('on', onKiosk && RIG.intro > .9 && !certsCovered());
 }
 function updateWorld(dt) {
   WORLD.uT.value = clock;
