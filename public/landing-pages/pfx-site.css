@@ -91,3 +91,40 @@
   .pfx-news--footer .pfx-news-fields{ grid-template-columns:1fr; }
   .pfx-news--footer .pfx-news-intro p:not(.pfx-news-title){ margin-bottom:4px; }
 }
+
+/* --------------------------------------------- link hover, site-wide
+   Text links share one hover: a thin line draws in under the words, left to
+   right (the same as the blog's "On this page" list). Buttons and cards keep
+   their own hover. */
+.bp-article a, .pfx-news-legal a, .tm-consent a, .consent-text a, .pfx-cookie a{
+  /* links inside text stay underlined, so they still read as links; hover brightens the line */
+  text-decoration:none !important; border-bottom:0 !important;
+  background-image:linear-gradient(#fff, #fff), linear-gradient(rgba(223,231,224,.4), rgba(223,231,224,.4)) !important;
+  background-repeat:no-repeat !important; background-position:0 100%, 0 100% !important;
+  background-size:0 1px, 100% 1px !important;
+  transition:background-size .4s cubic-bezier(.2,.7,.2,1), color .3s !important;
+}
+@media (hover:hover){
+  .pfx-link:not(.pfx-link--talk), .pfx-dd-menu a, .nav-dd-menu a, .nav-link:not(.nav-link--talk) > span:first-child,
+  .footer-links a, .footer-cols a, .bp-back, .gate-skip{
+    background-image:linear-gradient(currentColor, currentColor) !important; background-repeat:no-repeat !important;
+    background-origin:content-box !important; background-clip:content-box !important;
+    background-position:0 100% !important; background-size:0 1px !important;
+    transition:background-size .4s cubic-bezier(.2,.7,.2,1), color .3s !important;
+  }
+  .pfx-link:not(.pfx-link--talk):hover, .pfx-dd-menu a:hover, .nav-dd-menu a:hover, .nav-link:not(.nav-link--talk):hover > span:first-child,
+  .footer-links a:hover, .footer-cols a:hover, .bp-back:hover, .gate-skip:hover,
+  .pfx-link:focus-visible, .footer-links a:focus-visible, .bp-back:focus-visible{ background-size:100% 1px !important; }
+  .bp-article a:hover, .pfx-news-legal a:hover, .tm-consent a:hover, .consent-text a:hover, .pfx-cookie a:hover{ background-size:100% 1px, 100% 1px !important; }
+}
+/* the home page nav used to roll its words up on hover: it now stays put and underlines */
+@media (hover:hover) and (min-width:821px){
+  .nav-link:hover span{ transform:none !important; }
+  .nav-link .alt{ display:none !important; }
+}
+
+/* --------------------------------------------- square corners
+   Every button and photo on the site has square corners. */
+button, .btn, .btn-primary, .btn-outline, .btn-ghost, .gate-skip, .pfx-talk, .nav-talk, .tm-submit,
+.pfx-search, .nav-search, .search-close, .pfx-news-btn, .pfx-cookie button, .footer-socials a,
+.arrowlink .ar, img, picture, video, .bp-cover, .bp-avatar, .blog-thumb, .kshow-ph{ border-radius:0 !important; }
