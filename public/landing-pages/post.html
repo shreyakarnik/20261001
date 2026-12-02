@@ -169,7 +169,9 @@
 .bp-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
 .bp-chips span{ font-size:12.5px; line-height:1; color:#fff; padding:7px 12px; border:1px solid rgba(255,255,255,.45); border-radius:999px; background:rgba(0,0,0,.25); }
 .bp-layout{ display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:72px; align-items:start; margin-top:64px; }
-.bp-side{ position:sticky; top:110px; font-size:14px; color:rgba(223,231,224,.82); }
+.bp-side{ position:sticky; top:110px; max-height:calc(100vh - 134px); overflow-y:auto; overscroll-behavior:contain; padding-right:10px; margin-right:-10px; scrollbar-width:thin; scrollbar-color:rgba(223,231,224,.25) transparent; font-size:14px; color:rgba(223,231,224,.82); }
+.bp-side::-webkit-scrollbar{ width:6px; }
+.bp-side::-webkit-scrollbar-thumb{ background:rgba(223,231,224,.25); border-radius:6px; }
 .bp-side-block{ padding:22px 0; border-top:1px solid rgba(223,231,224,.16); }
 .bp-side-block:first-child{ padding-top:0; border-top:none; }
 .bp-side-label{ margin:0 0 12px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:rgba(223,231,224,.6); }
@@ -216,7 +218,7 @@
 .bp-missing p{ color:rgba(223,231,224,.82); }
 @media (max-width:1000px){
   .bp-layout{ grid-template-columns:1fr; gap:48px; }
-  .bp-side{ position:static; }
+  .bp-side{ position:static; max-height:none; overflow:visible; padding-right:0; margin-right:0; }
   .bp-toc-block{ display:none; }
   .bp-side-block:nth-child(2){ padding-top:0; border-top:none; }
 }
