@@ -195,6 +195,9 @@
 .faq-cat-desc[hidden]{ display:none; }
 /* category picker: reads as the section heading, with a chevron; its menu matches the
    nav's Explore Kiosks dropdown (dark panel, no border, grey items that turn white and underline) */
+.kp .kp-head{ grid-template-columns:1fr; }   /* no lede beside the heading: give it the full width */
+@media (max-width:767px){ #questions .kp-row-head{ border-top:0; padding-top:0; } #questions .kp-row-head::before{ display:none; } }   /* phones only: no line above the category picker */
+@media (max-width:900px){ .kp .kp-head h1{ font-size:min(44px, calc(12vw - 6px)) !important; } }   /* keeps "Frequently Asked" on one line on phones */
 .faq-cat{ position:relative; display:block; width:100%; max-width:320px; }   /* fixed width: the line and arrow stay put whatever the category name */
 .faq-cat-btn{ position:relative; display:block; width:100%; margin:0; padding:0 30px 4px 0; background:none; border:0; border-bottom:1px solid rgba(223,231,224,.22);
   border-radius:0; color:#fff; font:inherit; font-size:22px; line-height:1.25; text-align:left; cursor:pointer; }
@@ -248,7 +251,7 @@
 </style>
 <link rel="stylesheet" href="pfx-nav.css?v=11">
 <link rel="stylesheet" href="pfx-theme.css?v=51">
-<link rel="stylesheet" href="pfx-site.css?v=24">
+<link rel="stylesheet" href="pfx-site.css?v=25">
 </head>
 <body class="kiosk-spec no-campus" data-no-newsletter>
 
@@ -272,7 +275,7 @@
 </header>
 <main class="kp">
   <header class="kp-head">
-    <h1>Frequently Asked Questions</h1>
+    <h1>Frequently Asked<br> Questions</h1>
   </header>
 
   <section class="kp-row" id="questions" aria-label="Questions">

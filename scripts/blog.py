@@ -178,6 +178,25 @@ def article(post, posts):
     if len(toc) > 1:
         side += ('<div class="bp-side-block bp-toc-block"><p class="bp-side-label">On this page</p>'
                  '<nav class="bp-toc">%s</nav></div>' % "".join(toc))
+    # recommended posts: ones sharing a tag first, then the newest (same as post.html)
+    tags = set(post.get("tags") or [])
+    others = [p for p in posts if p["slug"] != post["slug"]]
+    recs = []
+    for p in [p for p in others if tags & set(p.get("tags") or [])] + others:
+        if p not in recs:
+            recs.append(p)
+    recs = recs[:3]
+    if recs:
+        items = ""
+        for p in recs:
+            img = ('<img src="%s" alt="" loading="lazy">' % esc(p["image"])
+                   if p.get("image") and safe_url(p["image"], img=True) else "")
+            tag = '<span class="bp-recs-tag">%s</span>' % esc(p["tags"][0]) if p.get("tags") else ""
+            items += ('<li><a href="/posts/%s"><span class="bp-recs-ph">%s</span><span>%s'
+                      '<span class="bp-recs-t"><span>%s</span></span></span></a></li>'
+                      % (p["slug"], img, tag, esc(p["title"])))
+        side += ('<div class="bp-side-block"><p class="bp-side-label">More From the Blog</p>'
+                 '<ul class="bp-recs">%s</ul></div>' % items)
     # authors on the About page's team get their photo
     photo = re.sub(r"[^a-z0-9]+", "-", author.lower()).strip("-")
     photo = '<img src="/Images/team/%s.webp" alt="">' % photo if (TEAM_DIR / (photo + ".webp")).is_file() else ""
@@ -187,7 +206,7 @@ def article(post, posts):
                 "<small>%s</small>" % esc(nice_date(post["date"])) if post.get("date") else ""))
     side += '<div class="bp-side-block" data-pfx-news></div>'  # newsletter sign-up, filled in by pfx-site.js
     out += '<div class="bp-layout"><article class="bp-article">%s</article><aside class="bp-side">%s</aside></div>' % (body, side)
-    others = [p for p in posts if p["slug"] != post["slug"]][:3]
+    others = [p for p in others if p not in recs][:3]  # the bottom list skips the sidebar's picks
     if others:
         items = "".join('<li><a href="/posts/%s"><b>%s</b><span>%s</span></a></li>' % (
             p["slug"], esc(p["title"]), esc(nice_date(p["date"])) if p.get("date") else "") for p in others)

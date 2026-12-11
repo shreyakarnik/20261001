@@ -185,6 +185,17 @@
 .bp-avatar img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .bp-author b{ display:block; color:#fff; font-weight:500; }
 .bp-author small{ font-size:13px; color:rgba(223,231,224,.6); }
+/* sidebar: recommended posts, right under "On this page" */
+.bp-recs{ list-style:none; margin:0; padding:0; }
+.bp-recs li + li{ margin-top:18px; }
+.bp-recs a{ display:grid; grid-template-columns:84px minmax(0,1fr); gap:14px; align-items:start; color:inherit; }
+.bp-recs-ph{ display:block; width:84px; height:84px; overflow:hidden; background:#1a1a1a; }
+.bp-recs-ph img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+.bp-recs a:hover .bp-recs-ph img{ transform:scale(1.05); }
+.bp-recs-tag{ display:inline-block; margin-bottom:6px; padding:3px 7px; background:#C00022; color:#fff; font-size:11px; line-height:1.2; }
+.bp-recs-t{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; color:#fff; font-size:14.5px; line-height:1.4; }
+.bp-recs-t span{ padding-bottom:1px; background:linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition:background-size .4s cubic-bezier(.2,.7,.2,1); }
+.bp-recs a:hover .bp-recs-t span, .bp-recs a:focus-visible .bp-recs-t span{ background-size:100% 1px; }
 .bp-cta p{ margin:0 0 16px; line-height:1.55; }
 .bp-cta-btn{ display:block; text-align:center; padding:12px 16px; border-radius:10px; background:#C00022; color:#fff !important; font-weight:600; }
 .bp-cta-btn:hover{ background:#A80F22; }
@@ -237,7 +248,7 @@
 }
 </style>
 
-<link rel="stylesheet" href="pfx-site.css?v=24">
+<link rel="stylesheet" href="pfx-site.css?v=25">
 </head>
 <body class="kiosk-spec no-campus">
 
@@ -392,6 +403,19 @@
     // Authors on the About page's team get their photo (Images/team/<name>.webp; scripts/blog.py checks the folder).
     var TEAM_PHOTOS = ['will-moyer', 'travis-edmondson', 'andrew-cheung', 'jason-lowder', 'travis-musser', 'cory-lamothe', 'george-wilson', 'shreya-karnik', 'alexandra-walker'];
     var authorSlug = author.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    // Recommended posts for the sidebar: ones sharing a tag first, then the newest.
+    var myTags = post.tags || [];
+    var others = posts.filter(function(p){ return p.slug !== post.slug; });
+    var recs = others.filter(function(p){ return (p.tags || []).some(function(t){ return myTags.indexOf(t) >= 0; }); })
+      .concat(others).filter(function(p, i, a){ return a.indexOf(p) === i; }).slice(0, 3);
+    var recsHtml = recs.length ? '<div class="bp-side-block"><p class="bp-side-label">More From the Blog</p><ul class="bp-recs">' +
+      recs.map(function(p){
+        var img = p.image && safeUrl(p.image, true);
+        return '<li><a href="/posts/' + encodeURIComponent(p.slug) + '"><span class="bp-recs-ph">' +
+          (img ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : '') + '</span><span>' +
+          ((p.tags || [])[0] ? '<span class="bp-recs-tag">' + esc(p.tags[0]) + '</span>' : '') +
+          '<span class="bp-recs-t"><span>' + esc(p.title) + '</span></span></span></a></li>';
+      }).join('') + '</ul></div>' : '';
     var hasImg = post.image && safeUrl(post.image, true);
     var html =
       '<header class="bp-cover">' +
@@ -403,15 +427,17 @@
         (preview ? '<p class="bp-note">Draft preview: only you can see this until it&rsquo;s published.</p>' : '') + body +
       '</article><aside class="bp-side">' +
         (toc.length > 1 ? '<div class="bp-side-block bp-toc-block"><p class="bp-side-label">On this page</p><nav class="bp-toc">' + toc.join('') + '</nav></div>' : '') +
+        recsHtml +
         '<div class="bp-side-block"><p class="bp-side-label">Written by</p><div class="bp-author"><span class="bp-avatar">' + esc(author.charAt(0).toUpperCase()) +
           (TEAM_PHOTOS.indexOf(authorSlug) >= 0 ? '<img src="/Images/team/' + authorSlug + '.webp" alt="">' : '') + '</span>' +
           '<div><b>' + esc(author) + '</b>' + (post.date ? '<small>' + esc(formatDate(post.date)) + '</small>' : '') + '</div></div></div>' +
         '<div class="bp-side-block" data-pfx-news></div>' +
       '</aside></div>';
-    var others = posts.filter(function(p){ return p.slug !== post.slug; }).slice(0, 3);
-    if (others.length) {
+    // the bottom list skips the sidebar's picks so the same post isn't shown twice
+    var more = others.filter(function(p){ return recs.indexOf(p) < 0; }).slice(0, 3);
+    if (more.length) {
       html += '<section class="bp-more" aria-label="More posts"><div class="bp-more-head"><h2>More From the Blog</h2></div><ul>' +
-        others.map(function(p){
+        more.map(function(p){
           return '<li><a href="/posts/' + encodeURIComponent(p.slug) + '"><b>' + esc(p.title) + '</b><span>' + esc(formatDate(p.date)) + '</span></a></li>';
         }).join('') + '</ul></section>';
     }
