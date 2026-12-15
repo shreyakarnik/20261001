@@ -216,6 +216,11 @@
 .bp-article a{ color:#fff; text-decoration:none; border-bottom:1px solid rgba(223,231,224,.4); }
 .bp-article a:hover{ border-color:#fff; }
 .bp-article img{ width:100%; max-width:100%; height:auto; display:block; margin:28px 0; }   /* every post image spans the text column */
+/* tables: ruled cells, a lighter header row; wide ones scroll sideways on phones */
+.bp-table{ margin:32px 0; overflow-x:auto; }
+.bp-table table{ width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; }
+.bp-table th, .bp-table td{ min-width:120px; padding:13px 16px; border:1px solid rgba(223,231,224,.2); text-align:left; vertical-align:top; }
+.bp-table th{ background:rgba(223,231,224,.09); color:#fff; font-weight:500; }
 .bp-article blockquote{ margin:40px 0; padding:0; font-size:24px; line-height:1.45; color:#fff; font-weight:500; letter-spacing:-.01em; }
 .bp-article img{ border-radius:0; }
 .bp-note{ margin:0 0 28px; padding-top:14px; border-top:1px solid rgba(223,231,224,.16); font-size:13px; color:rgba(223,231,224,.82); }
@@ -232,7 +237,7 @@
 .bp-missing h1{ margin-bottom:16px !important; }
 .bp-missing p{ color:rgba(223,231,224,.82); }
 @media (max-width:1000px){
-  .bp-layout{ grid-template-columns:1fr; gap:48px; }
+  .bp-layout{ grid-template-columns:minmax(0,1fr); gap:48px; }
   .bp-side{ position:static; max-height:none; overflow:visible; padding-right:0; margin-right:0; }
   .bp-toc-block{ display:none; }
   .bp-side-block:nth-child(2){ padding-top:0; border-top:none; }
@@ -396,6 +401,7 @@
       toc.push('<a href="#' + id + '"><span>' + esc(text) + '</span></a>');
       return '<h2 id="' + id + '">' + inner + '</h2>';
     });
+    body = body.replace(/<table>/g, '<div class="bp-table" tabindex="0" role="region" aria-label="Table"><table>').replace(/<\/table>/g, '</table></div>');
     var words = body.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
     var chips = (post.tags || []).map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') +
       '<span>' + Math.max(1, Math.round(words / 220)) + ' min read</span>';

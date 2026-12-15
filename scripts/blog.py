@@ -164,6 +164,9 @@ TEAM_DIR = Path(".")  # set in main() to <site>/Images/team
 
 def article(post, posts):
     body, toc = headings(clean_body(post.get("body")) or "<p>%s</p>" % esc(post.get("excerpt")))
+    # wide tables scroll sideways inside this box (same as post.html)
+    body = (body.replace("<table>", '<div class="bp-table" tabindex="0" role="region" aria-label="Table"><table>')
+            .replace("</table>", "</table></div>"))
     words = len(re.sub(r"<[^>]*>", " ", body).split())
     chips = "".join("<span>%s</span>" % esc(t) for t in post.get("tags") or [])
     chips += "<span>%d min read</span>" % max(1, round(words / 220))
