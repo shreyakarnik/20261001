@@ -43,7 +43,7 @@
   var NEWS_PORTAL = '14495142';
   var NEWS_FORM = 'd2e1905f-e059-44e2-8c29-d6f0ef7b8f9b';
   var NEWS_SUBSCRIPTION = 11922088;   // the form's required "other communications" box
-  var NEWS_CONSENT = 'I agree to receive other communications from PizzaForno.';
+  var NEWS_CONSENT = 'I agree to receive marketing and promotional text messages from Powered by PFX.';
   var NEWS_PROCESS = 'By clicking submit below, you consent to allow Pizza Forno to store and process the personal information submitted above to provide you the content requested.';
   var newsCount = 0;
 
@@ -64,7 +64,7 @@
             field('state', 'text', 'State/Region', 'address-level1', ' pfx-news-wide') +
           '</div>' +
           '<input class="pfx-news-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-          '<label class="pfx-news-check"><input type="checkbox" name="consent"><span>' + NEWS_CONSENT + '</span></label>' +
+          '<label class="pfx-news-check"><input type="checkbox" name="consent"><span>' + NEWS_CONSENT + '*</span></label>' +
           '<p class="pfx-news-legal">You may unsubscribe at any time. See our <a href="/privacy-policy">Privacy Policy</a>. ' +
             'By subscribing, you allow Pizza Forno to store and process the information above to send you the newsletter.</p>' +
           '<button type="submit" class="pfx-news-btn">Subscribe</button>' +
@@ -84,7 +84,7 @@
       if (!v('lastname')) return say('Please enter your last name.', f.lastname);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return say('Please enter a valid email address.', f.email);
       if (v('phone').replace(/\D/g, '').length < 7) return say('Please enter your phone number.', f.phone);
-      if (!f.consent.checked) return say('Please tick the box to agree to receive our emails.', f.consent);
+      if (!f.consent.checked) return say('Please tick the box to agree to receive our text messages.', f.consent);
       if (f.website.value) return done();   // filled in by a bot, not a person
       var fields = ['firstname', 'lastname', 'email', 'phone', 'state'].filter(v).map(function (n) {
         return { objectTypeId: '0-1', name: n, value: v(n) };
@@ -97,7 +97,7 @@
           fields: fields,
           context: { hutk: (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1], pageUri: location.href, pageName: document.title },
           legalConsentOptions: { consent: { consentToProcess: true, text: NEWS_PROCESS,
-            communications: [{ value: true, subscriptionTypeId: NEWS_SUBSCRIPTION, text: NEWS_CONSENT }] } }
+            communications: [{ value: f.consent.checked, subscriptionTypeId: NEWS_SUBSCRIPTION, text: NEWS_CONSENT }] } }
         })
       }).then(function (r) {
         if (r.ok) return done();

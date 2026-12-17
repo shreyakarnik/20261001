@@ -113,6 +113,13 @@ def clean_body(body):
     return "".join(c.out) + "".join("</%s>" % t for t in reversed(c.open))
 
 
+def opening(body):
+    """The start of the post, for the description when there's no summary."""
+    text = re.sub(r"<(h[2-4]|table)\b.*?</\1>", " ", clean_body(body), flags=re.S)
+    text = " ".join(html.unescape(re.sub(r"<[^>]*>", " ", text)).split())
+    return re.sub(r"\s+\S*$", "", text[:155]) + "…" if len(text) > 155 else text
+
+
 def absolute(url):
     return url if re.match(r"https?://", url) else SITE + "/" + url.lstrip("/")
 
@@ -238,7 +245,7 @@ def structured_data(post, title, description, url, image):
 def build_page(template, post, posts):
     url = "%s/posts/%s" % (SITE, post["slug"])
     title = post.get("seo_title") or post["title"] + " | PFX Blog"
-    description = post.get("seo_description") or post.get("excerpt") or ""
+    description = post.get("seo_description") or post.get("excerpt") or opening(post.get("body"))
     page = template.replace("<head>", '<head>\n<base href="/">', 1)
     page = set_tag(page, r"<title>[^<]*</title>", "<title>%s</title>" % esc(title))
     page = set_tag(page, r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url)

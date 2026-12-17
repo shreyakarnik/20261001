@@ -446,7 +446,7 @@
         </div>
         <input class="ask-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="ask-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>
-        <label class="ask-check"><input type="checkbox" name="consent_comms"><span>I agree to receive other communications from PizzaForno.*</span></label>
+        <label class="ask-check"><input type="checkbox" name="consent_comms"><span>I agree to receive marketing and promotional text messages from Powered by PFX.*</span></label>
         <button type="submit" class="btn-primary ask-submit">Send Question</button>
         <p class="ask-msg" id="askMsg" role="status" aria-live="polite"></p>
       </form>
@@ -560,7 +560,7 @@
       if (!v('country')) return say('Please choose your country.', f.country);
       if (!v('province')) return say('Please enter your state or province.', f.province);
       if (!v('question')) return say('Please type your question.', f.question);
-      if (!f.consent_comms.checked) return say('Please tick the box to agree to receive our emails.', f.consent_comms);
+      if (!f.consent_comms.checked) return say('Please tick the box to agree to receive our text messages.', f.consent_comms);
       if (f.website.value) return done();   // filled in by a bot, not a person
       var map = { firstname: 'firstname', lastname: 'lastname', phone: 'phone', email: 'email', country: 'country',
                   province: 'state', question: 'additional_comments__optional__' };
@@ -573,7 +573,7 @@
           context: { hutk: (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1], pageUri: location.href, pageName: document.title },
           legalConsentOptions: { consent: { consentToProcess: true,
             text: 'PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.',
-            communications: [{ value: true, subscriptionTypeId: SUBSCRIPTION, text: 'I agree to receive other communications from PizzaForno.' }] } }
+            communications: [{ value: f.consent_comms.checked, subscriptionTypeId: SUBSCRIPTION, text: 'I agree to receive marketing and promotional text messages from Powered by PFX.' }] } }
         })
       }).then(function (r) {
         if (r.ok) return done();
@@ -591,9 +591,9 @@
 </script>
 <script src="blog-data.js"></script>
 <script src="site-search.js"></script>
-<script src="talk-modal.js?v=15"></script>
+<script src="talk-modal.js?v=18"></script>
 
 <script src="pfx-nav.js?v=5"></script>
-<script src="pfx-site.js?v=6"></script>
+<script src="pfx-site.js?v=9"></script>
 </body>
 </html>

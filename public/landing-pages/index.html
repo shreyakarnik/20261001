@@ -3839,65 +3839,213 @@ function buildKiosk() {
   }))).then(list => { const T = {}; list.forEach(([k, t]) => { T[k] = t; }); makeKiosk(P.dims, T); });
 }
 
-/* The kiosk's ordering screen: a dark menu card with a pizza turning slowly
-   in the middle, cycling through four pies, like the promo loop the real
-   units play. The pies are illustrations, cut out round, side by side in
-   assets/screen-pizzas.webp. Redrawn at ~20 fps, and only while the kiosk is
-   on screen. */
-function kioskScreen(CW, CH, opt) {                             /* canvas size: match the screen's shape */
-  CW = CW || 360; CH = CH || 560; opt = opt || {};
-  /* opt.header: false drops the red PIZZERIA bar; opt.accent: the button colour */
-  const ACC = opt.accent || '#c4161c', HEAD = opt.header !== false;
-  const c = cvs(CW, CH), x = c.getContext('2d');
-  /* the card's layout, as fractions of the screen so any shape works */
-  const HDR = HEAD ? CH * .107 : 0, PY = HEAD ? CH * .446 : CH * .37,
-        PR_ = HEAD ? Math.min(CW * .37, CH * .236) : Math.min(CW * .44, CH * .31),   /* without the bar the pie takes the room */
-        NY = CH * .768, PRY = CH * .825, BY = CH * .882, BH = CH * .068, BW = CW * .67;
-  const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
-  const PIES = [
-    { name: 'Margherita', price: '$14.00' },
-    { name: 'Tomato & Basil', price: '$15.00' },
-    { name: 'Fior di Latte', price: '$15.50' },
-    { name: 'Margherita Classica', price: '$16.00' }
-  ];
-  const sheet = new Image(); let ready = false;
-  sheet.onload = () => { ready = true; last = -1; }; sheet.src = 'assets/screen-pizzas.webp';
-  function pie(i, cx, cy, R, rot, alpha) {
-    if (!ready) return;
-    const S = sheet.height;                                       /* each pie is an S x S cell */
-    x.save(); x.globalAlpha = alpha; x.translate(cx, cy);
-    x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.arc(4, 8, R * 1.0, 0, 6.283); x.fill();   /* drop shadow */
-    x.rotate(rot); x.drawImage(sheet, i * S, 0, S, S, -R, -R, 2 * R, 2 * R);
-    x.restore();
+/* The kiosks' ordering screen: the menu the real units show, in English. A
+   logo card and a happy-hour banner across the top, the pizzas as a grid of
+   cards (photo, toppings, cold and hot price), the customer's order beside it
+   (below it on a tall screen), and Home / Language along the foot. Every so
+   often a pizza is "tapped" and lands in the order, then the order clears.
+   All drawn here, pizzas included, so there is no image to load. The canvas
+   is redrawn only when something on it changes. */
+const MENU = [   /* name, toppings, cold price, then what is painted on the pie; tag: promo | new | soon */
+  { n: 'Margherita',    d: 'Tomato, mozzarella, basil, olive oil',               p: 13, was: 15, tag: 'promo', base: 'red',   top: ['mozz', 'basil'] },
+  { n: 'Pepperoni',     d: 'Tomato, mozzarella, pepperoni, oregano',             p: 15, base: 'red',   top: ['pep'] },
+  { n: 'Honey & Goat Cheese', d: 'Cream, mozzarella, goat cheese, honey',        p: 14, was: 16, tag: 'promo', base: 'white', top: ['goat', 'honey', 'basil'] },
+  { n: 'BBQ Chicken',   d: 'BBQ sauce, mozzarella, chicken, red onion',          p: 16, tag: 'new', base: 'bbq',   top: ['chick', 'onion'] },
+  { n: 'Veggie',        d: 'Tomato, mozzarella, peppers, mushrooms, olives',     p: 15, base: 'red',   top: ['pepper', 'mush', 'olive'] },
+  { n: 'Four Cheese',   d: 'Mozzarella, blue cheese, goat cheese, parmesan',     p: 15, base: 'white', top: ['goat', 'blue'] },
+  { n: 'Meat Lovers',   d: 'Tomato, mozzarella, pepperoni, sausage, bacon',      p: 16, base: 'red',   top: ['pep', 'saus', 'bacon'] },
+  { n: 'Hawaiian',      d: 'Tomato, mozzarella, ham, pineapple',                 p: 15, tag: 'soon', base: 'red', top: ['ham', 'pine'] }
+];
+function pizzaArt(i) {
+  const M = MENU[i];
+  if (M.art) return M.art;
+  const S = 320, c = cvs(S, S), x = c.getContext('2d'), R = S * .47;
+  let s = 977 + i * 7919; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const disc = (px, py, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(px, py, r, 0, 6.283); x.fill(); };
+  const blob = (px, py, r, col, w) => {                       /* a soft irregular round */
+    const n = 9, pts = []; for (let k = 0; k < n; k++) { const a = k / n * 6.283, q = r * (1 - w + rnd() * 2 * w); pts.push([px + Math.cos(a) * q, py + Math.sin(a) * q]); }
+    x.fillStyle = col; x.beginPath();
+    for (let k = 0; k < n; k++) { const a = pts[k], b = pts[(k + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; k ? x.quadraticCurveTo(a[0], a[1], mx, my) : x.moveTo(mx, my); }
+    x.quadraticCurveTo(pts[0][0], pts[0][1], (pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2); x.fill(); };
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  x.translate(S / 2, S / 2);
+  /* crust: baked darker at the rim, with blisters */
+  const cr = x.createRadialGradient(0, 0, R * .78, 0, 0, R);
+  cr.addColorStop(0, '#b9702c'); cr.addColorStop(.35, '#e2a75a'); cr.addColorStop(.7, '#cf8a3e'); cr.addColorStop(1, '#8a4d1c');
+  blob(0, 0, R, '#a9672b', .012); disc(0, 0, R * .99, cr);
+  for (let k = 0; k < 70; k++) { const a = rnd() * 6.283, q = R * (.87 + rnd() * .11); x.globalAlpha = .25 + rnd() * .35; blob(Math.cos(a) * q, Math.sin(a) * q, 2 + rnd() * 6, pick(['#7a3f14', '#f0c27c', '#94541f']), .3); }
+  x.globalAlpha = 1;
+  /* sauce, then melted cheese in overlapping patches with browned spots */
+  const red = M.base === 'red', bbq = M.base === 'bbq';
+  blob(0, 0, R * .86, red ? '#b3270f' : bbq ? '#6d2410' : '#e9cf94', .02);
+  x.save(); x.beginPath(); x.arc(0, 0, R * .85, 0, 6.283); x.clip();
+  const ch = red ? ['#efb64c', '#f4c968', '#e79a36', '#f7d88a'] : bbq ? ['#e0a046', '#eebc62', '#c97b2c'] : ['#f6e2ae', '#f3d48a', '#fbeecb', '#ecc472'];
+  for (let k = 0; k < (red ? 105 : 120); k++) { const a = rnd() * 6.283, q = R * .84 * Math.sqrt(rnd()); x.globalAlpha = .5 + rnd() * .35; blob(Math.cos(a) * q, Math.sin(a) * q, 9 + rnd() * 17, pick(ch), .28); }
+  for (let k = 0; k < 60; k++) { const a = rnd() * 6.283, q = R * .82 * Math.sqrt(rnd()); x.globalAlpha = .25 + rnd() * .3; blob(Math.cos(a) * q, Math.sin(a) * q, 2 + rnd() * 5, pick(['#a8541a', '#c8752a', '#8e3d12']), .3); }
+  x.restore(); x.globalAlpha = 1;
+  /* toppings, spread on a sunflower spiral so they sit evenly */
+  const spread = (n, off, fn) => { for (let k = 0; k < n; k++) { const a = k * 2.39996 + off, q = R * .74 * Math.sqrt((k + .5) / n);
+    x.save(); x.translate(Math.cos(a) * q + (rnd() - .5) * 8, Math.sin(a) * q + (rnd() - .5) * 8); x.rotate(rnd() * 6.283);
+    x.shadowColor = 'rgba(60,15,0,.55)'; x.shadowBlur = 5; x.shadowOffsetY = 2; fn(k); x.restore(); } };
+  const plain = () => { x.shadowColor = 'transparent'; };
+  const DRAW = {
+    mozz: o => spread(11, o, () => { blob(0, 0, 19, '#fff6e2', .18); plain(); blob(-3, -3, 11, '#fffdf6', .2); disc(6, 5, 3, 'rgba(206,140,60,.5)'); }),
+    basil: o => spread(8, o, () => { x.fillStyle = '#2f6b23'; x.beginPath(); x.ellipse(0, 0, 17, 8, 0, 0, 6.283); x.fill(); plain(); x.strokeStyle = '#6fa653'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(-15, 0); x.lineTo(15, 0); x.stroke(); }),
+    pep: o => spread(M.top.length > 1 ? 11 : 17, o, () => { disc(0, 0, 17, '#8f1d10'); plain(); disc(0, 0, 15, '#bf3520'); for (let j = 0; j < 7; j++) disc((rnd() - .5) * 20, (rnd() - .5) * 20, 1.2 + rnd() * 1.6, pick(['#e07a52', '#8f1d10'])); }),
+    goat: o => spread(9, o, () => { disc(0, 0, 17, '#f3e6c6'); plain(); disc(0, 0, 14, '#fffaf0'); disc(4, 4, 4, 'rgba(214,160,84,.45)'); }),
+    blue: o => spread(10, o, () => { blob(0, 0, 10, '#e8ecdf', .3); plain(); disc(-2, 1, 3.4, '#5d7f8c'); disc(4, -3, 2.2, '#6f95a0'); }),
+    honey: () => { x.strokeStyle = 'rgba(214,130,14,.8)'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); for (let k = 0; k <= 60; k++) { const u = k / 60 * 2 - 1, w = Math.sqrt(1 - u * u * .98) * R * .74, px = (k % 2 ? 1 : -1) * w; k % 6 ? 0 : x.moveTo(-w, u * R * .74); if (k % 6 === 3) x.quadraticCurveTo(0, u * R * .74 - 16, px, u * R * .74 + 6); } x.stroke(); },
+    chick: o => spread(14, o, () => { blob(0, 0, 14, '#d9a566', .3); plain(); blob(-2, -2, 9, '#f2d3a0', .3); x.fillStyle = 'rgba(110,50,15,.55)'; x.fillRect(-9, 2, 18, 2.4); }),
+    onion: o => spread(13, o, () => { x.strokeStyle = '#8d2a63'; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 13, 0, 2.6); x.stroke(); plain(); x.strokeStyle = '#e9c6dc'; x.lineWidth = 1.6; x.beginPath(); x.arc(0, 0, 11.6, 0, 2.6); x.stroke(); }),
+    pepper: o => spread(12, o, k => { x.strokeStyle = ['#2f8a2e', '#d12a1b', '#eaa416'][k % 3]; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.arc(0, 0, 14, 0, 2.5); x.stroke(); }),
+    mush: o => spread(9, o, () => { x.fillStyle = '#e9d8bb'; x.beginPath(); x.arc(0, -2, 13, Math.PI, 0); x.lineTo(4, 0); x.lineTo(4, 12); x.lineTo(-4, 12); x.lineTo(-4, 0); x.fill(); plain(); x.strokeStyle = '#8d6b47'; x.lineWidth = 2; x.beginPath(); x.arc(0, -2, 12, Math.PI, 0); x.stroke(); }),
+    olive: o => spread(12, o, () => { disc(0, 0, 8, '#241f24'); plain(); disc(0, 0, 3.4, '#d58b3a'); }),
+    saus: o => spread(12, o, () => { blob(0, 0, 10, '#6e3a1c', .28); plain(); blob(-2, -2, 5, '#9a5c33', .3); }),
+    bacon: o => spread(9, o, () => { x.fillStyle = '#8a2416'; x.fillRect(-17, -5, 34, 10); plain(); x.fillStyle = '#e8ad86'; x.fillRect(-17, -1.5, 34, 3); }),
+    ham: o => spread(12, o, () => { blob(0, 0, 15, '#d97f80', .22); plain(); blob(-1, -2, 10, '#eda6a2', .25); }),
+    pine: o => spread(12, o, () => { x.fillStyle = '#dc9d10'; x.beginPath(); x.moveTo(-11, 9); x.lineTo(11, 9); x.lineTo(5, -9); x.lineTo(-5, -9); x.fill(); plain(); x.fillStyle = '#ffd94a'; x.beginPath(); x.moveTo(-8, 7); x.lineTo(8, 7); x.lineTo(4, -7); x.lineTo(-4, -7); x.fill(); })
+  };
+  M.top.forEach((t, k) => DRAW[t](k * 1.1 + i));
+  for (let k = 0; k < 46; k++) { const a = rnd() * 6.283, q = R * .8 * Math.sqrt(rnd()); x.globalAlpha = .75; blob(Math.cos(a) * q, Math.sin(a) * q, 1.4 + rnd(), '#3d5a22', .3); }   /* oregano */
+  x.globalAlpha = 1;
+  return (M.art = c);
+}
+function kioskScreen(CW, CH) {                                  /* canvas size: match the screen's shape */
+  const base = cvs(CW, CH), c = cvs(CW, CH), x = c.getContext('2d');
+  let b = base.getContext('2d');
+  const tall = CW / CH < .8, COLS = CW / CH > 1.1 ? 4 : 3, SHOWN = COLS * 2;
+  const tex = new THREE.CanvasTexture(c);
+  tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = Math.min(8, maxAniso);   /* fine print, seen small: mipmaps keep it from shimmering */
+  const U = Math.min(CW, CH) / 100, G = 1.7 * U;                /* the unit, and the gutter */
+  const FONT = 'px Inter, system-ui, sans-serif', GREEN = '#2f9e44', LGREEN = '#63b84e', INK = '#17181a';
+  const money = v => '$' + v.toFixed(2);
+  const SOON = MENU.findIndex(m => m.tag === 'soon');
+  /* what is on the grid: a short grid still ends on the "back soon" card */
+  const LIST = MENU.map((m, i) => i).filter(i => i !== SOON).slice(0, SHOWN - 1).concat(SOON);
+
+  /* ---- layout */
+  const PW = tall ? CW - 2 * G : CW * .235, PH = tall ? CH * .165 : CH - 2 * G;
+  const PX = tall ? G : CW - G - PW, FOOT = 6.5 * U;
+  const MW = tall ? CW - 2 * G : CW - 3 * G - PW;               /* the menu side */
+  const HH = 11.5 * U, FY = CH - G - FOOT;
+  const PY = tall ? FY - G - PH : G;
+  const GY = G + HH + G, GH = (tall ? PY : FY) - G - GY;         /* the white panel the cards sit on */
+  const PAD = 1.6 * U, TH = 6 * U;
+  const CDW = (MW - PAD * (COLS + 1)) / COLS, CDH = (GH - TH - 2.4 * PAD) / 2;
+  const cell = k => [G + PAD + (k % COLS) * (CDW + PAD), GY + TH + PAD * .4 + Math.floor(k / COLS) * (CDH + PAD)];
+
+  function rr(q, X, Y, W, H, r) { q.beginPath(); q.moveTo(X + r, Y); q.arcTo(X + W, Y, X + W, Y + H, r); q.arcTo(X + W, Y + H, X, Y + H, r); q.arcTo(X, Y + H, X, Y, r); q.arcTo(X, Y, X + W, Y, r); q.closePath(); }
+  function text(q, s, X, Y, size, weight, col, align, max) {     /* shrinks to fit max */
+    q.textAlign = align || 'left'; q.textBaseline = 'middle'; q.fillStyle = col;
+    q.font = weight + ' ' + size + FONT;
+    if (max) { const w = q.measureText(s).width; if (w > max) q.font = weight + ' ' + (size * max / w) + FONT; }
+    q.fillText(s, X, Y);
   }
-  let last = -1;
-  function draw(t) {
-    const LAP = 4.5, i = Math.floor(t / LAP) % PIES.length, f = (t % LAP) / LAP;
-    const fadeIn = Math.min(1, f / .12), fadeOut = 1 - Math.max(0, (f - .88) / .12);
-    const a = Math.min(fadeIn, fadeOut);
-    const bg = x.createLinearGradient(0, 0, 0, CH);
-    bg.addColorStop(0, '#1d0b0c'); bg.addColorStop(1, '#0c0506');
-    x.fillStyle = bg; x.fillRect(0, 0, CW, CH);
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    if (HEAD) {                                                            /* header */
-      x.fillStyle = '#c4161c'; x.fillRect(0, 0, CW, HDR);
-      x.fillStyle = '#fff'; x.font = '700 ' + Math.round(HDR * .37) + 'px Inter, system-ui, sans-serif';
-      x.fillText('PIZZERIA', CW / 2, HDR * .52);
+  function slate(X, Y, W, H) {                                   /* the dark stone the pizzas are shot on */
+    const g = b.createLinearGradient(X, Y, X + W, Y + H); g.addColorStop(0, '#4b4e53'); g.addColorStop(1, '#25272b');
+    b.fillStyle = g; b.fillRect(X, Y, W, H);
+  }
+  function pie(i, cx, cy, R) {
+    b.save(); b.shadowColor = 'rgba(0,0,0,.6)'; b.shadowBlur = R * .16; b.shadowOffsetY = R * .07;
+    b.translate(cx, cy); b.scale(1, .9); b.drawImage(pizzaArt(i), -R, -R, 2 * R, 2 * R); b.restore();   /* a little foreshortened, as photographed */
+  }
+  function paintBase() {
+    b.globalAlpha = 1; b.fillStyle = '#dfe0e2'; b.fillRect(0, 0, CW, CH);
+    /* logo card */
+    const LW = MW * .37, BX = G + LW + G, BW = MW - LW - G;
+    b.fillStyle = '#fff'; rr(b, G, G, LW, HH, U); b.fill();
+    b.strokeStyle = '#3a3c40'; b.lineWidth = Math.max(1, .22 * U); rr(b, G + .6 * U, G + .6 * U, LW - 1.2 * U, HH - 1.2 * U, .7 * U); b.stroke();
+    b.textAlign = 'center'; b.textBaseline = 'middle'; b.fillStyle = INK;
+    let fs = 5.6 * U; b.font = 'italic 600 ' + fs + 'px Georgia, serif';
+    const lw = b.measureText('Your Pizzeria').width, lm = LW - 4 * U; if (lw > lm) { fs *= lm / lw; b.font = 'italic 600 ' + fs + 'px Georgia, serif'; }
+    b.fillText('Your Pizzeria', G + LW / 2, G + HH * .52);
+    /* happy-hour banner, pizzas running off its right end */
+    b.save(); rr(b, BX, G, BW, HH, U); b.clip(); slate(BX, G, BW, HH);
+    for (let k = 0; k < 3; k++) pie(LIST[k + 1], BX + BW * (.74 + k * .15), G + HH * (k % 2 ? .3 : .72), HH * .52);
+    const sh = b.createLinearGradient(BX, 0, BX + BW, 0); sh.addColorStop(0, 'rgba(60,62,66,1)'); sh.addColorStop(.6, 'rgba(60,62,66,.85)'); sh.addColorStop(.85, 'rgba(60,62,66,0)');
+    b.fillStyle = sh; b.fillRect(BX, G, BW, HH);
+    text(b, 'Happy Hour!', BX + 2 * U, G + HH * .33, 3.7 * U, 800, '#fff', 'left', BW * .6);
+    text(b, 'All pizzas from $13', BX + 2 * U, G + HH * .69, 2.9 * U, 600, '#fff', 'left', BW * .54);
+    b.restore();
+    /* the menu panel */
+    b.fillStyle = '#fff'; rr(b, G, GY, MW, GH, 1.2 * U); b.fill();
+    const hy = GY + TH * .56; let hs = 3.3 * U;
+    const A = 'Discover all our pizzas', B = ' (' + (SHOWN - 1) + ' available)';
+    b.font = '800 ' + hs + FONT; let w = b.measureText(A).width; b.font = '500 ' + hs + FONT; const tw = w + b.measureText(B).width, tm = MW - 2 * PAD;
+    if (tw > tm) { hs *= tm / tw; w *= tm / tw; }
+    text(b, A, G + PAD, hy, hs, 800, INK); text(b, B, G + PAD + w, hy, hs, 500, INK);
+    LIST.forEach((i, k) => card(MENU[i], i, cell(k)));
+    /* the order */
+    b.fillStyle = '#fff'; rr(b, PX, PY, PW, PH, 1.2 * U); b.fill();
+    const ot = 3.2 * U;
+    text(b, 'Your Order', tall ? PX + 2 * U : PX + PW / 2, PY + 4 * U, ot, 800, INK, tall ? 'left' : 'center', PW - 3 * U);
+    b.fillStyle = '#e4e5e7'; b.fillRect(PX, PY + 7 * U, PW, Math.max(1, .25 * U));
+    /* foot: Home and Language */
+    const hw = MW * .26, lgw = MW * .27, rx = G + MW - lgw;
+    b.fillStyle = '#26282b'; rr(b, G, FY, hw, FOOT, .7 * U); b.fill(); text(b, 'Home', G + hw / 2, FY + FOOT / 2, 2.7 * U, 700, '#fff', 'center', hw * .85);
+    b.fillStyle = '#8f9296'; rr(b, rx, FY, lgw, FOOT, .7 * U); b.fill(); text(b, 'Language', rx + lgw / 2, FY + FOOT / 2, 2.7 * U, 700, '#fff', 'center', lgw * .85);
+  }
+  function card(m, i, at) {
+    const X = at[0], Y = at[1], W = CDW, H = CDH, IH = H * .47, soon = m.tag === 'soon', p = W * .055;
+    b.save(); b.shadowColor = 'rgba(0,0,0,.28)'; b.shadowBlur = .9 * U; b.shadowOffsetY = .3 * U; b.fillStyle = '#fff'; b.fillRect(X, Y, W, H); b.restore();
+    b.save(); b.beginPath(); b.rect(X, Y, W, H); b.clip();
+    b.save(); b.beginPath(); b.rect(X, Y, W, IH); b.clip();
+    slate(X, Y, W, IH); pie(i, X + W / 2, Y + IH * .52, Math.min(W * .47, IH * .52));
+    if (m.tag === 'promo') {                                     /* orange corner ribbon */
+      const r = W * .50; b.fillStyle = '#ef7d1a'; b.beginPath(); b.moveTo(X, Y + r * .5); b.lineTo(X, Y + r); b.lineTo(X + r, Y); b.lineTo(X + r * .5, Y); b.fill();
+      b.translate(X + r * .375, Y + r * .375); b.rotate(-Math.PI / 4); text(b, 'PROMO', 0, 0, W * .09, 800, '#fff', 'center');
+    } else if (m.tag === 'new') {                                /* a stamp */
+      b.translate(X + W * .73, Y + IH * .2); b.rotate(.1); b.fillStyle = 'rgba(20,20,22,.72)'; b.fillRect(-W * .22, -W * .105, W * .44, W * .21);
+      b.strokeStyle = '#fff'; b.lineWidth = W * .012; b.strokeRect(-W * .205, -W * .09, W * .41, W * .18);
+      text(b, 'NEW', 0, -W * .035, W * .08, 800, '#fff', 'center'); text(b, 'RECIPE', 0, W * .045, W * .07, 800, '#fff', 'center');
     }
-    const glow = x.createRadialGradient(CW / 2, PY, 10, CW / 2, PY, PR_ * 1.36);
-    glow.addColorStop(0, 'rgba(255,170,90,.22)'); glow.addColorStop(1, 'rgba(255,170,90,0)');
-    x.fillStyle = glow; x.fillRect(0, HDR, CW, NY - HDR);
-    pie(i, CW / 2, PY, PR_, t * .35, a);
-    x.globalAlpha = a;
-    x.fillStyle = '#fff'; x.font = '700 ' + Math.round(CH * .046) + 'px Inter, system-ui, sans-serif'; x.fillText(PIES[i].name, CW / 2, NY);
-    x.fillStyle = '#f2c45a'; x.font = '600 ' + Math.round(CH * .036) + 'px Inter, system-ui, sans-serif'; x.fillText(PIES[i].price, CW / 2, PRY);
-    x.globalAlpha = 1;
-    x.fillStyle = ACC; x.fillRect((CW - BW) / 2, BY, BW, BH);             /* button */
-    x.fillStyle = opt.accent ? '#101213' : '#fff';                         /* dark lettering on a light accent */ x.font = '700 ' + Math.round(CH * .030) + 'px Inter, system-ui, sans-serif'; x.fillText('ORDER NOW', CW / 2, BY + BH / 2);
+    b.restore();
+    const ty = Y + IH;
+    text(b, m.n, X + p, ty + H * .062, W * .098, 800, INK, 'left', W - 2 * p);
+    /* toppings, wrapped to two lines */
+    const fs = W * .06; b.font = '500 ' + fs + FONT; const lines = ['']; 
+    m.d.split(' ').forEach(t => { const l = lines[lines.length - 1], n = l ? l + ' ' + t : t; if (b.measureText(n).width > W - 2 * p) lines.push(t); else lines[lines.length - 1] = n; });
+    lines.slice(0, 2).forEach((l, k) => text(b, l, X + p, ty + H * .125 + k * fs * 1.22, fs, 500, '#6b6e73', 'left', W - 2 * p));
+    /* cold and hot prices in their green chips */
+    const ch = H * .098, cw = W * .36;
+    [['Cold', m.p, LGREEN], ['Hot', m.p + 1, GREEN]].forEach((r, k) => {
+      const ry = Y + H - p - ch * (2 - k) - (1 - k) * ch * .22, mid = ry + ch / 2;
+      text(b, r[0], X + p, mid, W * .078, 700, INK);
+      if (m.was) { const s = money(m.was + k), sx = X + W - p - cw - W * .03; text(b, s, sx, mid, W * .055, 500, '#8a8d92', 'right'); const sw = b.measureText(s).width; b.fillStyle = '#8a8d92'; b.fillRect(sx - sw, mid - W * .004, sw, W * .009); }
+      b.fillStyle = r[2]; b.fillRect(X + W - p - cw, ry, cw, ch);
+      text(b, money(r[1]), X + W - p - cw / 2, mid, W * .085, 800, '#fff', 'center', cw * .9);
+    });
+    if (soon) {                                                  /* washed out, with a sash */
+      b.fillStyle = 'rgba(255,255,255,.66)'; b.fillRect(X, Y, W, H);
+      b.translate(X + W / 2, Y + IH * .55); b.rotate(-.2); b.fillStyle = '#fff'; b.fillRect(-W, -W * .1, 2 * W, W * .2); text(b, 'Back soon!', 0, 0, W * .125, 700, INK, 'center');
+    }
+    b.restore();
+  }
+  /* ---- the loop: three pizzas are tapped into the order, it holds, it clears */
+  const TAPS = [1, COLS, 0], STEP = 2.4, LAP = STEP * 5.5;
+  let state = '';
+  function draw(t) {
+    const f = (t % LAP) / STEP, n = Math.max(0, Math.min(3, Math.floor(f))), tap = n && f < 3.99 && f - n < .28 ? n : 0;
+    const s = n + '/' + tap; if (s === state) return; state = s;
+    x.drawImage(base, 0, 0);
+    if (tap) { const at = cell(TAPS[tap - 1]); x.fillStyle = 'rgba(47,158,68,.16)'; x.fillRect(at[0], at[1], CDW, CDH); x.strokeStyle = GREEN; x.lineWidth = .9 * U; x.strokeRect(at[0], at[1], CDW, CDH); }
+    let sum = 0; const p = 1.8 * U, fs = tall ? 2.7 * U : PW * .098, lh = tall ? 3.9 * U : fs * 3, IW = tall ? PW * .6 : PW;
+    for (let k = 0; k < n; k++) {
+      const m = MENU[LIST[TAPS[k]]], y = PY + 9.6 * U + k * lh; sum += m.p + 1;
+      if (tall) { text(x, m.n + ' (hot)', PX + p, y, fs, 600, INK, 'left', IW * .66); text(x, money(m.p + 1), PX + IW - p, y, fs, 700, INK, 'right'); }
+      else { text(x, m.n, PX + p, y, fs, 700, INK, 'left', PW - 2 * p); text(x, 'Hot', PX + p, y + fs * 1.25, fs * .88, 500, '#6b6e73'); text(x, money(m.p + 1), PX + PW - p, y + fs * 1.25, fs * .95, 700, INK, 'right'); }
+    }
+    if (n) {                                                      /* total and pay */
+      const bw = tall ? PW * .36 : PW - 2 * p, bh = 6.4 * U, bx = PX + PW - p - bw, by = PY + PH - p * .8 - bh;
+      x.fillStyle = GREEN; rr(x, bx, by, bw, bh, .7 * U); x.fill();
+      text(x, 'Pay ' + money(sum), bx + bw / 2, by + bh / 2, 3 * U, 800, '#fff', 'center', bw * .88);
+    }
     tex.needsUpdate = true;
   }
-  draw(0);
-  return { tex: tex, tick(now) { const t = now / 1000; if (t - last < .05) return; last = t; draw(t); } };
+  paintBase(); draw(0);
+  /* set again once the page's own face has arrived */
+  if (document.fonts && document.fonts.load) Promise.all(['500', '600', '700', '800'].map(w => document.fonts.load(w + ' 20px Inter'))).then(() => { paintBase(); state = ''; draw(0); }, () => {});
+  return { tex: tex, canvas: c, tick(now) { draw(now / 1000); } };
 }
 
 /* Product lighting for the hero kiosk. Its faces are the render's own pixels,
@@ -4014,18 +4162,20 @@ function makeKiosk(d, T) {
         transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
     halo.position.set(cx, cy, D / 2 - A + .05); halo.renderOrder = 3; g.add(halo);
   }
-  /* the ordering screen: a little looping promo (a pizza turning on a dark
-     menu card) drawn on a canvas, laid over the screen glass in the render.
+  /* the ordering screen: the menu, drawn on a canvas and laid over the screen
+     glass in the render (as a fine grid, so the straight lines of the menu
+     stay straight across the display's slightly tapered outline).
      Corners are the whole grey display's pixels in the ordering-wall texture (1200 x 1300). */
   {
     const tw = 1200, th = 1300, X0 = W / 2 - PST, zS = D / 2 - A + .004;
     const at = (u, v) => [-X0 + u / tw * 2 * X0, FL + (1 - v / th) * (CE - FL), zS];
     const corners = [at(202, 657), at(427, 657), at(428, 300), at(230, 300)];     /* BL BR TR TL */
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute([].concat(...corners), 3));
-    geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
-    geo.setIndex([0, 1, 2, 0, 2, 3]);
-    const scr = kioskScreen(360, 560, { header: false });   /* no header bar: the pizza takes the room */
+    const geo = new THREE.PlaneGeometry(1, 1, 12, 12), pa = geo.attributes.position, ua = geo.attributes.uv;
+    for (let k = 0; k < pa.count; k++) {
+      const u = ua.getX(k), v = ua.getY(k), mixAt = j => (corners[0][j] * (1 - u) + corners[1][j] * u) * (1 - v) + (corners[3][j] * (1 - u) + corners[2][j] * u) * v;
+      pa.setXYZ(k, mixAt(0), mixAt(1), zS);
+    }
+    const scr = kioskScreen(680, 1038);
     const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
       uniforms: { uM: { value: scr.tex } },
       vertexShader: 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -4502,9 +4652,9 @@ function buildOutdoor() {
     sh.position.set(FX + .45, Y + .012, kz); sh.renderOrder = 3; }
   if (P) { const img = new Image(); img.onload = () => { const t = new THREE.Texture(img); t.anisotropy = Math.min(16, maxAniso);
     t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; faceMat.uniforms.uM.value = t; }; img.src = P.front; }
-  /* its ordering screen: the same pizza loop as the other kiosks, over the
+  /* its ordering screen: the same menu as the other kiosks, over the
      black display in the artwork (458 x 609 px; the display is 45-261 across,
-     168-326 down; the loop sits just inside its bezel) */
+     168-326 down; the menu sits just inside its bezel) */
   { const aw = 458, ah = 609, L = 48, R = 258, T = 171, B = 323, xs = X - RD + .004;
     const at = (u, v) => [xs, Y + KH * (1 - v / ah), kz + KW / 2 - u / aw * KW];
     const geo = new THREE.BufferGeometry();
@@ -4512,7 +4662,7 @@ function buildOutdoor() {
     geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
     geo.setIndex([0, 1, 2, 0, 2, 3]);
     const sw = (R - L) / aw * KW, sh = (B - T) / ah * KH;
-    const scr = kioskScreen(Math.round(420 * sw / sh), 420, { header: false });
+    const scr = kioskScreen(Math.round(800 * sw / sh), 800);
     add(geo, new THREE.ShaderMaterial({
       uniforms: { uM: { value: scr.tex } },
       vertexShader: 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -4775,7 +4925,7 @@ function buildIndoorKiosk() {
       add(new THREE.BoxGeometry(xR - xL, yT - yB, dep).translate((xL + xR) / 2, (yT + yB) / 2, zF + dep / 2),
         kioskMat({}, ' float br = .86 + .14 * h3_(floor(vec3(p.x * 900.0, p.y * 40.0, 0.0)));\n' +
           ' c = vec4(vec3(.74, .76, .79) * br * (n.y > .5 ? 1.12 : (n.y < -.5 ? .45 : .92)), 1.0);')); }
-    /* the ordering screen: the same promo loop as the hero kiosk, over the
+    /* the ordering screen: the same menu as the hero kiosk, over the
        grey display in the render (its visible part, left of the pillar; corners
        in the front texture's 1100 x 2160 pixels) */
     { const tw = 1100, th = 2160, zS = D / 2 - PR + .005;
@@ -4787,7 +4937,7 @@ function buildIndoorKiosk() {
       geo.setAttribute('position', new THREE.Float32BufferAttribute([].concat(...corners), 3));
       geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
       geo.setIndex([0, 1, 2, 0, 2, 3]);
-      const scr = kioskScreen(Math.round(560 * sw / sh), 560, { header: false, accent: d.LIME });
+      const scr = kioskScreen(Math.round(1040 * sw / sh), 1040);
       add(geo, new THREE.ShaderMaterial({
         uniforms: { uM: { value: scr.tex } },
         vertexShader: 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -7153,7 +7303,7 @@ else addEventListener('DOMContentLoaded', boot);
 </script>
 <script src="blog-data.js"></script>
 <script src="site-search.js"></script>
-<script src="talk-modal.js?v=15"></script>
-<script src="pfx-site.js?v=6"></script>
+<script src="talk-modal.js?v=18"></script>
+<script src="pfx-site.js?v=9"></script>
 </body>
 </html>

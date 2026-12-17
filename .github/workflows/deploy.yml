@@ -7,18 +7,34 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Looks for scheduled blog posts that have gone live and builds their pages.
+  schedule:
+    - cron: "4,19,34,49 * * * *"
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
+  # On the timer, deploy only if a post is waiting for its page; otherwise always.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      due: ${{ steps.due.outputs.due }}
+    steps:
+      - if: github.event_name == 'schedule'
+        uses: actions/checkout@v4
+      - id: due
+        if: github.event_name == 'schedule'
+        run: python3 scripts/due.py >> "$GITHUB_OUTPUT"
+
   deploy:
+    needs: check
+    if: github.event_name != 'schedule' || needs.check.outputs.due == 'yes'
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -102,7 +102,7 @@
     results.innerHTML = list.map(function (p) {
       return '<a class="search-result" href="/posts/' + encodeURIComponent(p.slug) + '">' +
         '<h4>' + escapeHtml(p.title) + '</h4>' +
-        '<p>' + escapeHtml(p.excerpt) + '</p>' +
+        (p.excerpt ? '<p>' + escapeHtml(p.excerpt) + '</p>' : '') +
         '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' +
         '</a>';
     }).join('');

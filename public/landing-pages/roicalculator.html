@@ -305,7 +305,7 @@ body.gate-locked{overflow:hidden;}
       </div>
 
       <p class="gate-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>
-      <label class="gate-check"><input type="checkbox" name="consent_comms" value="1" required> I agree to receive other communications from PizzaForno.*</label>
+      <label class="gate-check"><input type="checkbox" name="consent_comms" value="1" required> I agree to receive marketing and promotional text messages from Powered by PFX.*</label>
 
       <button type="submit" class="btn-primary" id="gateSubmitBtn">Unlock Calculator</button>
     </form>
@@ -683,7 +683,7 @@ calc();
       legalConsentOptions: { consent: {
         consentToProcess: true,
         text: "PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.",
-        communications: [{ value: !!data.get('consent_comms'), subscriptionTypeId: GATE_HUBSPOT_SUBSCRIPTION_ID, text: "I agree to receive other communications from PizzaForno." }]
+        communications: [{ value: !!data.get('consent_comms'), subscriptionTypeId: GATE_HUBSPOT_SUBSCRIPTION_ID, text: "I agree to receive marketing and promotional text messages from Powered by PFX." }]
       } }
     };
     var endpoint = "https://api.hsforms.com/submissions/v3/integration/submit/"
@@ -721,9 +721,9 @@ calc();
 <script src="roi-calc.js?v=1"></script>
 <script src="blog-data.js"></script>
 <script src="site-search.js"></script>
-<script src="talk-modal.js?v=15"></script>
+<script src="talk-modal.js?v=18"></script>
 
 <script src="pfx-nav.js?v=5"></script>
-<script src="pfx-site.js?v=6"></script>
+<script src="pfx-site.js?v=9"></script>
 </body>
 </html>

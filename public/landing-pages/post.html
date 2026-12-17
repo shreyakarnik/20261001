@@ -356,6 +356,12 @@
       }
       return walk(doc.body);
     }
+    // With no summary, the description is the start of the post (same as opening() in scripts/blog.py).
+    function opening(raw){
+      var html = cleanBody(raw).replace(/<(h[2-4]|table)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]*>/g, ' ');
+      var t = (new DOMParser().parseFromString(html, 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim();
+      return t.length > 155 ? t.slice(0, 155).replace(/\s+\S*$/, '') + '…' : t;
+    }
     function formatDate(iso){
       if(!iso) return '';
       var d = new Date(iso + "T00:00:00");
@@ -384,7 +390,7 @@
       return;
     }
     var seoTitle = post.seo_title || post.title + ' | PFX Blog';
-    var seoDesc = post.seo_description || post.excerpt || '';
+    var seoDesc = post.seo_description || post.excerpt || opening(post.body);
     document.title = seoTitle;
     setMeta('meta[name="description"]', 'content', seoDesc);
     setMeta('meta[property="og:title"]', 'content', seoTitle);
@@ -452,9 +458,9 @@
   });
 </script>
 <script src="site-search.js"></script>
-<script src="talk-modal.js?v=15"></script>
+<script src="talk-modal.js?v=18"></script>
 
 <script src="pfx-nav.js?v=5"></script>
-<script src="pfx-site.js?v=6"></script>
+<script src="pfx-site.js?v=9"></script>
 </body>
 </html>
