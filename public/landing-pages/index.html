@@ -1326,7 +1326,7 @@ body:has(.brand-try.wrapped) .certs:not(.solo){ opacity:0; visibility:hidden; }
 #hero .hero-top{ transition:opacity .35s, visibility 0s; }
 body:has(.brand-try.open) #hero .hero-top{ opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s .25s; }
 /* the title and the X stay put when the panel has to scroll */
-.bp-title{ grid-column:1 / -1; grid-row:1; position:sticky; top:0; z-index:2; margin:0 -33px; padding:21px 33px 12px; background:#0e1013; font-size:min(27px, (100vw - 182px) / 8.63); font-weight:700; line-height:1.3; letter-spacing:-.015em; color:#fff; }
+.bp-title{ grid-column:1 / -1; grid-row:1; position:sticky; top:0; z-index:2; margin:0 -33px; padding:21px 33px 12px; background:#0e1013; font-size:clamp(15px, (100vw - 182px) / 10.15, 23px); font-weight:700; line-height:1.3; letter-spacing:-.015em; color:#fff; }
 .bp-close{ grid-column:1 / -1; grid-row:1; justify-self:end; align-self:start; position:sticky; top:16px; z-index:3; display:grid; place-items:center; width:44px; min-height:44px; margin:16px -16px 0 0; padding:0; border:0; background:none; color:#fff; cursor:pointer; }   /* an x: closes without saving */
 .bp-min{ display:none; }
 .bp-f{ min-width:0; }
@@ -7945,8 +7945,8 @@ function wireBrand() {
   const ks = $('#kioskShare'), k$ = q => ks.querySelector(q), pic = k$('.ks-pic img'), ksTip = k$('.ks-tip'), ksNote = k$('.ks-note');
   const SAYS = ['My Take On A', '24/7 Pizzeria.'], CAPTION = SAYS.join(' ') + ' Design yours at poweredbypfx.com';
   /* top: the logo and the name; line: the first headline baseline; foot: the address under it */
-  const SIZES = { post: { W: 1080, H: 1350, share: .74, cy: .425, top: 76, line: 1096, foot: 1238, big: 63, small: 20.25, own: 37.5, M: 74 },
-    story: { W: 1080, H: 1920, share: .878, cy: .434, top: 74, line: 1522, foot: 1766, big: 118, small: 27, own: 62, M: 63 } };
+  const SIZES = { post: { W: 1080, H: 1350, share: .74, cy: .425, top: 76, line: 1088, foot: 1250, big: 76, small: 20.25, own: 37.5, M: 74 },
+    story: { W: 1080, H: 1920, share: .878, cy: .434, top: 74, line: 1548, foot: 1766, big: 94, small: 27, own: 37.5, M: 63 } };
   /* the PFX logo with its line (PFX logo types-01.svg), its black parts white for the dark picture.
      Drawn rather than loaded: the line is live Inter, which an SVG loaded as an image can't use */
   const MARK = { art: [
