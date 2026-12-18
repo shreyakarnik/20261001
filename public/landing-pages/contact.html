@@ -257,6 +257,7 @@
         </div>
       </div>
 
+      <p class="kiosk-note" data-kiosk-note hidden></p>
       <p class="consent-text">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>
       <div class="checkbox-row">
         <input type="checkbox" id="consent-comms" name="consent_comms" value="1" required>
@@ -418,6 +419,7 @@
     var fields = [];
     Object.keys(fieldMap).forEach(function(localName){
       var val = data.get(localName);
+      if(localName === 'additional_info' && window.PFXKiosk) val = window.PFXKiosk.add(val);   // which kiosk they were looking at
       if(val !== null && val !== ""){
         fields.push({ name: fieldMap[localName], value: val });
       }

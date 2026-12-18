@@ -6,11 +6,15 @@
 .pfx-nav{
   position:sticky; top:0; z-index:200; height:84px;
   display:flex; align-items:center; gap:24px; padding:0 clamp(20px,3.4vw,56px);
-  background:rgba(5,7,10,.62); backdrop-filter:blur(14px) saturate(1.1); -webkit-backdrop-filter:blur(14px) saturate(1.1);
   border-bottom:1px solid rgba(223,231,224,.07);
   font-family:'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
 }
+/* the blur sits on its own layer: on the bar itself it makes the phone menu
+   measure against the bar, so the sheet snapped to a short strip on closing */
+.pfx-nav::before{ content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:rgba(5,7,10,.62); backdrop-filter:blur(14px) saturate(1.1); -webkit-backdrop-filter:blur(14px) saturate(1.1); }
 .pfx-nav *{ box-sizing:border-box; }
+.pfx-scrim{ display:none; }
 .pfx-brand{ display:block; flex:0 0 auto; }
 .pfx-brand img{ display:block; height:30px; width:auto; }
 /* the phone menu waits just off the right edge; clip the page's horizontal
@@ -45,31 +49,37 @@ html{ overflow-x:clip; }
     background:rgba(3,6,9,.98); border-left:1px solid rgba(223,231,224,.07);
     /* closed = wiped away with clip-path rather than pushed off-screen: an
        off-screen panel widens the page on phones and zooms the whole site out */
-    clip-path:inset(0 0 0 100%); visibility:hidden; transition:clip-path .55s cubic-bezier(.16,1,.3,1), visibility 0s linear .55s;
+    clip-path:inset(0 0 0 100%); visibility:hidden; transition:clip-path .32s cubic-bezier(.4,0,.2,1), visibility 0s linear .32s;
   }
-  .pfx-nav.menu-open .pfx-links{ clip-path:inset(0); visibility:visible; transition-delay:0s; }
-  .pfx-nav.menu-open{ backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .pfx-nav.menu-open .pfx-links{ clip-path:inset(0); visibility:visible; transition:clip-path .55s cubic-bezier(.16,1,.3,1), visibility 0s; }
+  /* the page beside the sheet dims, and a tap on it closes the menu */
+  .pfx-scrim{ display:block; position:fixed; inset:0; z-index:-1; background:rgba(0,0,0,.45); cursor:pointer;
+    opacity:0; visibility:hidden; transition:opacity .32s, visibility 0s linear .32s; }
+  .pfx-nav.menu-open .pfx-scrim{ opacity:1; visibility:visible; transition-delay:0s; }
   .pfx-link{ display:block; width:100%; padding:17px 0; font-size:17px; border-bottom:1px solid rgba(223,231,224,.07); }
-  .pfx-link--talk{ display:block; color:#c00022; }
+  .pfx-link--talk{ display:block; color:#ff4150; }   /* the brand red is too dark to read on this sheet */
   .pfx-link--m{ display:block; background:none; border:0; border-bottom:1px solid rgba(223,231,224,.07); border-radius:0;
     font-family:inherit; text-align:left; cursor:pointer; }
-  .pfx-link--pf{ color:#c00022; border-bottom:0; }
+  .pfx-link--pf{ color:#ff4150; border-bottom:0; }
+  .pfx-link--talk:hover, .pfx-link--pf:hover{ color:#ff8590; }
   /* the search entry looks like a field: a ruled line, the word greyed, the glass at the right */
   .pfx-msearch{ display:flex; align-items:center; justify-content:space-between; width:100%; margin:0 0 10px; padding:12px 0;
     background:none; border:0; border-bottom:1px solid rgba(223,231,224,.3); border-radius:0;
     font:400 16px/1.2 'Inter', system-ui, sans-serif; color:rgba(223,231,224,.82); text-align:left; cursor:pointer; }
   .pfx-msearch svg{ width:18px; height:18px; flex:0 0 auto; }
   /* a long menu scrolls inside the sheet rather than running off the bottom */
-  .pfx-links{ overflow-y:auto; overscroll-behavior:contain; padding-top:80px; }
+  .pfx-links{ overflow-y:auto; overscroll-behavior:contain; padding-top:16px;
+    border-top:64px solid #030609; background-clip:padding-box; }   /* a solid strip under the X: the links scroll below it, never through it */
   .pfx-link{ padding:14px 0; }
   /* the bar keeps just the logo and the menu button; smaller logo, shorter bar */
   .pfx-nav .pfx-search, .pfx-nav .pfx-pf{ display:none; }
   .pfx-nav{ height:60px; }
   .pfx-brand img{ height:22px; }
   .pfx-burger{ position:relative; z-index:2; }
+  .pfx-burger::before{ content:''; position:absolute; inset:-14px -12px; }   /* a thumb-sized target */
   .pfx-burger.active i:nth-child(1){ top:7px; transform:rotate(45deg); }
   .pfx-burger.active i:nth-child(2){ top:7px; width:26px; transform:rotate(-45deg); }
-  html.pfx-nav-open, html.pfx-nav-open body{ overflow:hidden; }
+  html.pfx-nav-open{ overflow:hidden; }   /* not on body too: that unsticks the bar and takes the X off screen */
 }
 
 /* the PizzaForno logomark, between the links and the search button */

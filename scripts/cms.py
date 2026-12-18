@@ -21,6 +21,9 @@ Markers:
   data-cms="key"            element text is editable (key "@x" = shared by pages)
   data-cms-type="rich"      text may hold links, written [words](url)
   data-cms-type="paras"     like rich, over several paragraphs (a blank line between)
+  data-cms-type="posts"     blog posts, picked from a list; their slugs go in the
+                            element's data-posts and blog.py draws them
+                            (data-cms-maxitems = how many at most)
   data-cms-href="key"       the href is editable
   data-cms-toggle="key"     on/off switch; off removes the element
   data-cms-label / -max     label and character limit shown in the tool
@@ -52,6 +55,7 @@ PAGES = {
     "kiosk-outdoor": ("kiosk-outdoor.html", "Outdoor Kiosk"),
     "kiosk-indoor": ("kiosk-indoor.html", "Indoor Kiosk"),
     "kiosk-atm": ("kiosk-atm.html", "ATM Kiosk"),
+    "roicalculator": ("roicalculator.html", "ROI Calculator"),
     "faq": ("faq.html", "FAQs"),
 }
 SHARED = "shared"
@@ -59,6 +63,7 @@ SHARED = "shared"
 OPEN = re.compile(r'<([a-zA-Z][\w-]*)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*/?>')
 ATTR = re.compile(r'([\w:-]+)="([^"]*)"')
 SAFE_URL = re.compile(r'^(https?://|mailto:|tel:|/(?!/)|#)', re.I)
+POST_SLUG = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 LINK = re.compile(r'\[([^\]\n]+)\]\(([^)\s]+)\)')
 LINK_STYLE = "color:var(--red); text-decoration:underline;"
 
@@ -261,6 +266,10 @@ def read_page(s):
             kind = a.get("data-cms-type", "text")
             inner_end, _ = close_of(s, m.group(1), m.end())
             inner = s[m.end():inner_end]
+            if kind == "posts":
+                entries.append({**base, "key": a["data-cms"], "type": kind, "maxItems": int(a.get("data-cms-maxitems", 3)),
+                                "default": [x for x in a.get("data-posts", "").split(",") if x]})
+                continue
             entries.append({**base, "key": a["data-cms"], "type": kind,
                             "default": reader(kind)(inner)})
         if "data-cms-href" in a:
@@ -352,6 +361,14 @@ def write_page(s, values, shared):
                 pos = close_end
             continue
         key = a.get("data-cms")
+        if key and a.get("data-cms-type") == "posts":
+            picks = values.get(key)
+            if isinstance(picks, list):
+                picks = [x for x in picks if isinstance(x, str) and POST_SLUG.match(x)][:int(a.get("data-cms-maxitems", 3))]
+                new = set_attr(opener, "data-posts", ",".join(picks))
+                s = s[:m.start()] + new + s[m.end():]
+                pos = m.start() + len(new)
+            continue
         if key:
             source = shared if key.startswith("@") else values
             if key in source:
@@ -362,6 +379,8 @@ def write_page(s, values, shared):
             new = set_attr(opener, "href", values[href_key])
             s = s[:m.start()] + new + s[m.end():]
             pos = m.start() + len(new)
+    # "1 Years" typed into the editor reads "1 Year" on the site
+    s = re.sub(r'(?<![\d.,])1 Years\b', '1 Year', s)
     # the markers aren't needed on the live site
     s = re.sub(r'\sdata-cms(?:-[\w-]+)?(?:="[^"]*")?', '', s)
     return re.sub(r'<bdi>(.*?)</bdi>', r'\1', s, flags=re.S)

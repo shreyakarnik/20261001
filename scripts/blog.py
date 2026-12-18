@@ -4,6 +4,8 @@
 Runs at deploy, after cms.py. For every published post in Supabase it writes
 posts/<slug>.html from post.html, with the post's title, description, share
 image and article already in the HTML, then lists those pages in sitemap.xml.
+It also draws the post cards on the kiosk pages and the ROI calculator (the
+posts picked for each page are in its data-posts attribute, put there by cms.py).
 Search engines and social networks read these without running any JavaScript.
 
 If Supabase can't be reached the deploy stops and the current site stays up.
@@ -270,6 +272,37 @@ def build_page(template, post, posts):
     return page.replace("</main>", article(post, posts) + "</main>", 1)
 
 
+BOX = re.compile(r'(<section\b[^>]*?) data-posts-box hidden>(.*?)</section>', re.S)
+PICKS = re.compile(r'<ul class="pp-posts" data-posts="([^"]*)"></ul>')
+
+
+def picked_posts(root, posts):
+    """Fills each page's "From The Blog" row. Posts that aren't live are left out;
+    a row with none left goes away."""
+    by_slug = {p["slug"]: p for p in posts}
+
+    def card(p):
+        img = ('<img src="%s" alt="" loading="lazy">' % esc(p["image"])
+               if p.get("image") and safe_url(p["image"], img=True) else "")
+        tag = "<small>%s</small>" % esc(p["tags"][0]) if p.get("tags") else "<small></small>"
+        return '<li><a href="/posts/%s"><span class="ph">%s</span>%s<b>%s</b></a></li>' % (p["slug"], img, tag, esc(p["title"]))
+
+    def box(m):
+        ul = PICKS.search(m.group(2))
+        if not ul:
+            raise SystemExit("a data-posts-box section has no post list")
+        cards = [card(by_slug[s]) for s in dict.fromkeys(ul.group(1).split(",")) if s in by_slug][:3]
+        if not cards:
+            return ""
+        body = m.group(2).replace(ul.group(0), '<ul class="pp-posts">%s</ul>' % "".join(cards))
+        return m.group(1) + ">" + body + "</section>"
+
+    for path in sorted(root.glob("*.html")):
+        page = path.read_text(encoding="utf-8")
+        if " data-posts-box hidden>" in page:
+            path.write_text(BOX.sub(box, page), encoding="utf-8")
+
+
 def update_sitemap(path, posts):
     xml = path.read_text(encoding="utf-8")
     old = re.compile(r"[ \t]*<url>\s*<loc>[^<]*/posts?(?:\?p=|/)[^<]*</loc>.*?</url>\n", re.S)
@@ -308,6 +341,7 @@ def main(argv):
     for post in posts:
         (folder / (post["slug"] + ".html")).write_text(build_page(template, post, posts), encoding="utf-8")
     update_sitemap(root / "sitemap.xml", posts)
+    picked_posts(root, posts)
     print("built %d post pages" % len(posts))
     return 0
 

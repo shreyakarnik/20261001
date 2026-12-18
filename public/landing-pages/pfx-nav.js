@@ -9,6 +9,20 @@
     document.documentElement.classList.toggle('pfx-nav-open', open);
   }
   burger.addEventListener('click', function () { set(!nav.classList.contains('menu-open')); });
+  /* a tap on the page beside the menu closes it */
+  var scrim = document.createElement('div');
+  scrim.className = 'pfx-scrim'; scrim.setAttribute('aria-hidden', 'true');
+  scrim.addEventListener('click', function () { set(false); });
+  nav.insertBefore(scrim, nav.firstChild);
+  /* after the three kiosks: the table that sets them side by side (on every kiosk page, so on one it just scrolls there) */
+  var kiosks = nav.querySelector('.pfx-dd-menu');
+  if (kiosks) {
+    var all = document.createElement('a');
+    all.setAttribute('role', 'menuitem'); all.textContent = 'Compare All Kiosks';
+    all.href = document.getElementById('compare') ? '#compare' : '/kiosk-outdoor#compare';
+    all.addEventListener('click', function () { set(false); all.blur(); });
+    kiosks.appendChild(all);
+  }
   /* on phones the search button and the PizzaForno mark leave the bar and
      sit in the menu instead: a search line at the top, and "Become a
      PizzaForno Licensee" at the end, after Contact. Let's Talk moves up under the kiosks. */

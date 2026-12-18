@@ -199,8 +199,12 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .nav-burger i{ position:absolute; right:0; height:1.5px; background:var(--bone); transition:width .45s var(--ease-out), transform .45s var(--ease-out); }
 .nav-burger i:nth-child(1){ top:4px; width:26px; }
 .nav-burger i:nth-child(2){ top:11px; width:17px; }
-.nav-burger:hover i:nth-child(2){ width:26px; }
-.nav-burger:hover i:nth-child(1){ width:17px; }
+@media (hover:hover){   /* a phone keeps "hover" after a tap, which left the closed icon flipped */
+  .nav-burger:hover i:nth-child(2){ width:26px; }
+  .nav-burger:hover i:nth-child(1){ width:17px; }
+}
+.nav-burger::before{ content:''; position:absolute; inset:-14px -12px; }   /* a thumb-sized target */
+.nav-scrim{ display:none; }
 
 /* ============================================================= hero */
 .hero{ position:relative; min-height:100svh; padding:0 var(--pad); display:flex; flex-direction:column; }
@@ -491,11 +495,16 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
     padding:calc(var(--nav-h) + 28px) var(--pad) 34px; flex-direction:column; align-items:flex-start; gap:0;
     background:rgba(3,6,9,.98); border-left:1px solid var(--line-soft);
     /* wiped away, not pushed off-screen, so a closed menu never widens the page on phones */
-    clip-path:inset(0 0 0 100%); opacity:0; visibility:hidden; pointer-events:none;
-    transition:clip-path .65s var(--ease-out), opacity .4s, visibility 0s linear .65s;
+    clip-path:inset(0 0 0 100%); visibility:hidden; pointer-events:none;
+    transition:clip-path .32s cubic-bezier(.4,0,.2,1), visibility 0s linear .32s;   /* closing: solid and quick */
   }
+  /* the page beside the sheet dims, and a tap on it closes the menu */
+  .nav-scrim{ display:block; position:fixed; inset:0; z-index:-1; background:rgba(0,0,0,.45); cursor:pointer;
+    opacity:0; visibility:hidden; transition:opacity .32s, visibility 0s linear .32s; }
+  .nav.menu-open .nav-scrim{ opacity:1; visibility:visible; transition-delay:0s; }
+  html.nav-open .brand-try, html.nav-closing .brand-try{ opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
   .nav.menu-open .nav-links{
-    clip-path:inset(0); opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s;
+    clip-path:inset(0); visibility:visible; pointer-events:auto; transition:clip-path .6s var(--ease-out), visibility 0s;
   }
   .nav-links .nav-link{
     width:100%; height:auto; padding:17px 0; overflow:visible; border-bottom:1px solid var(--line-soft);
@@ -851,16 +860,17 @@ body[data-layout-hero] .hero .hero-top{ padding-top:calc(var(--nav-h) * .6); mar
   .nav-actions{ margin-left:auto; gap:12px; }
   .nav-talk{ display:none; }
   .nav-burger{ margin-left:12px; }
-  .nav-links .nav-link--talk{ display:block !important; color:#c00022; }
+  .nav-links .nav-link--talk{ display:block !important; color:#ff4150 !important; }   /* the brand red is too dark to read on this sheet */
   .nav-links .nav-link--m{ display:block !important; width:100%; background:none; border:0; border-radius:0; font-family:inherit; text-align:left; cursor:pointer; }
-  .nav-links .nav-link--pf{ color:#c00022 !important; border-bottom:0; }
+  .nav-links .nav-link--pf{ color:#ff4150 !important; border-bottom:0; }
   /* the search entry looks like a field: a ruled line, the word greyed, the glass at the right */
   .nav-links .nav-msearch{ display:flex !important; align-items:center; justify-content:space-between; width:100%; margin:0 0 10px;
     padding:12px 0; background:none; border:0; border-bottom:1px solid rgba(223,231,224,.3); border-radius:0;
     font:400 16px/1.2 inherit; font-family:inherit; color:rgba(223,231,224,.82); text-align:left; cursor:pointer; }
   .nav-links .nav-msearch svg{ width:18px; height:18px; flex:0 0 auto; }
   /* a long menu scrolls inside the sheet rather than running off the bottom */
-  .nav-links{ overflow-y:auto; overscroll-behavior:contain; padding-top:calc(var(--nav-h) + 14px) !important; }
+  .nav-links{ overflow-y:auto; overscroll-behavior:contain; padding-top:14px !important;
+    border-top:var(--nav-h) solid #030609; background-clip:padding-box; }   /* a solid strip under the X: the links scroll below it, never through it */
   .nav-links .nav-link{ padding:14px 0 !important; }
   /* the bar keeps just the logo and the menu button */
   .nav .nav-search, .nav .nav-pf{ display:none !important; }
@@ -1066,8 +1076,8 @@ body.flat-scene #vignette{ opacity:0 !important; transition:opacity .6s; }
   opacity:0; visibility:hidden; pointer-events:none; transition:opacity .45s, visibility 0s .45s; }
 .certs.on{ opacity:1; visibility:visible; transition:opacity .45s, visibility 0s; }
 /* the cookie banner takes the same corner: the seal waits until it has been answered.
-   Upright phones have it at the bottom, clear of the seals, so nothing waits there */
-@media not all and (max-width:820px) and (min-height:560px){ body:has(.pfx-cookie.on) .certs{ opacity:0; visibility:hidden; } }
+   On phones it sits in the center, over the seals and Customize, so they wait there too */
+body:has(.pfx-cookie.on) .certs{ opacity:0; visibility:hidden; }
 .certs .seal20{ width:100%; height:auto; display:block; margin-bottom:26px; filter:drop-shadow(0 2px 10px rgba(0,0,0,.45)); }
 .certs img{ width:100%; height:auto; display:block; filter:drop-shadow(0 2px 10px rgba(0,0,0,.45)); }
 @media (max-width:820px){
@@ -1280,7 +1290,10 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
   opacity:0; visibility:hidden; transition:opacity .45s, visibility 0s .45s; }
 .brand-try.on, .brand-try.open{ opacity:1; visibility:visible; transition:opacity .45s, visibility 0s; }
 .brand-try[hidden]{ display:none; }
-@media not all and (max-width:820px) and (min-height:560px){ body:has(.pfx-cookie.on) .brand-try:not(.open){ opacity:0; visibility:hidden; } }
+body:has(.pfx-cookie.on) .brand-try:not(.open){ opacity:0; visibility:hidden; }
+#gate .gcard .try-brand{ align-self:flex-start; margin-top:8px; }   /* "Try Your Branding" in the Your Branding card (added by script) */
+.has-still .try-brand{ display:none; }
+body:has(.brand-try.open) .certs{ opacity:0; visibility:hidden; transition:opacity .3s, visibility 0s .3s; }   /* nothing over the kiosk while it is being designed */
 body:has(.brand-try.open) .pfx-cookie{ opacity:0; visibility:hidden; }   /* the panel opens where the banner is: it comes back when the panel closes */
 body:has(.brand-try.wrapped) .certs:not(.solo){ opacity:0; visibility:hidden; }
 @media (min-width:821px){ .certs.solo{ bottom:54px; } }   /* no button under them on the later kiosks */
@@ -1308,7 +1321,11 @@ body:has(.brand-try.open) #hero .hero-top{ opacity:0; visibility:hidden; transit
 /* the title and the X stay put when the panel has to scroll */
 .bp-title{ grid-column:1 / -1; grid-row:1; position:sticky; top:0; z-index:2; margin:0 -33px; padding:21px 33px 12px; background:#0e1013; font-size:clamp(15px, (100vw - 182px) / 10.15, 23px); font-weight:700; line-height:1.3; letter-spacing:-.015em; color:#fff; }
 .bp-close{ grid-column:1 / -1; grid-row:1; justify-self:end; align-self:start; position:sticky; top:16px; z-index:3; display:grid; place-items:center; width:44px; min-height:44px; margin:16px -16px 0 0; padding:0; border:0; background:none; color:#fff; cursor:pointer; }   /* an x: closes without saving */
-.bp-min{ display:none; }
+.bp-min, .bp-bar{ display:none; }
+/* once a design is kept, the hero's Let's Talk button becomes "Get Pricing for This Kiosk" */
+.price-cta, body.has-design #hero .btn-talk:not(.price-cta){ display:none !important; }
+body.has-design #hero .price-cta{ display:inline-flex !important; white-space:nowrap; }
+@media (max-width:420px){ body.has-design #hero .hero-ctas .arrowlink{ display:none; } }   /* no room for both */
 .bp-f{ min-width:0; }
 .bp-wide{ grid-column:1 / -1; }
 .bp-f{ position:relative; }
@@ -1431,14 +1448,25 @@ body:has(.brand-try.open) #hero .hero-top{ opacity:0; visibility:hidden; transit
     clip-path:circle(0 at calc(100% - 25px) 0); }
   .brand-try.open .brand-panel{ clip-path:circle(150% at calc(100% - 25px) 0); }
   .bp-chips--4{ grid-template-columns:1fr 1fr; }
-  .bp-chips--2{ grid-template-columns:auto auto; }
+  .bp-chips--2{ grid-template-columns:1fr 1fr; }
   .bp-chips--2 button{ padding:0; font-size:12px; line-height:1.2; }
   .bp-foot::before{ content:''; position:absolute; left:0; right:0; bottom:100%; height:26px; pointer-events:none; background:linear-gradient(rgba(14,16,19,0), #0e1013); }   /* more to scroll to */
-  .bp-foot{ margin-top:14px; }
+  .bp-foot{ margin-top:14px; grid-template-columns:auto auto auto; }
+  .bp-foot button{ padding:0 6px; font-size:13px; white-space:nowrap; }
+  .bp-foot .bp-share{ margin-left:4px; flex-wrap:nowrap; align-items:center !important; letter-spacing:.12em; }
   /* an arrow to tuck the settings away and see the whole kiosk */
-  .bp-min{ display:grid; place-items:center; width:44px; min-height:44px; padding:0; }
-  .bp-title{ line-height:32px; }
-  .bp-min{ grid-column:1 / -1; grid-row:1; justify-self:end; align-self:start; position:sticky; top:16px; z-index:3; margin:16px 28px 0 0; border:0; background:none; color:#fff; cursor:pointer; }
+  .bp-min{ display:flex; align-items:center; gap:5px; min-height:44px; padding:0; }
+  .bp-min span{ font:600 11px/1.15 'Inter',system-ui,sans-serif; text-align:right; white-space:nowrap; }
+  .bp-title{ line-height:32px; font-size:clamp(15px, (100vw - 221px) / 8.63, 23px); }   /* leaves room for "View Kiosk" */
+  .bp-close{ margin-right:-22px; }
+  /* how far down the settings go: always in view while there is more than fits (phones hide their own scrollbar) */
+  .brand-panel{ scrollbar-width:none; }
+  .brand-panel::-webkit-scrollbar{ display:none; }
+  .bp-bar.on{ display:block; grid-column:1 / -1; grid-row:1; justify-self:end; align-self:start; position:sticky; top:72px; z-index:3; width:4px; height:0; margin:72px -20px 0 0; pointer-events:none; }
+  .bp-bar::before, .bp-bar i{ content:''; position:absolute; left:0; top:0; width:4px; border-radius:2px; }
+  .bp-bar::before{ height:var(--bar,0); background:rgba(255,255,255,.16); }
+  .bp-bar i{ height:var(--thumb,0); background:rgba(255,255,255,.8); transform:translateY(var(--at,0)); }
+  .bp-min{ grid-column:1 / -1; grid-row:1; justify-self:end; align-self:start; position:sticky; top:16px; z-index:3; margin:16px 22px 0 0; border:0; background:none; color:#fff; cursor:pointer; }
   .bp-min svg{ transition:transform .25s; }
   .brand-panel.min .bp-min svg{ transform:rotate(180deg); }
   .brand-panel.min{ overflow:hidden; }
@@ -1447,6 +1475,9 @@ body:has(.brand-try.open) #hero .hero-top{ opacity:0; visibility:hidden; transit
 }
 /* the smallest phones: a tighter column of seals, clear of the headline */
 @media (max-width:350px){
+  .bp-min span{ width:min-content; white-space:normal; }
+  .bp-foot{ grid-template-columns:1fr auto; }
+  .bp-foot .bp-save{ grid-column:1 / -1; }
   .certs{ width:44px; right:var(--pad); }
   .certs .seal20{ margin-bottom:12px; }
   .brand-try{ top:calc(var(--nav-h) + 10px + 44px + 12px + 95px + 12px); width:44px; height:44px; }
@@ -1455,9 +1486,9 @@ body:has(.brand-try.open) #hero .hero-top{ opacity:0; visibility:hidden; transit
 /* ---- when the 3-D can't run: stills of the same three scenes (Images/kiosks/still-*).
    Never started (.no-webgl): the indoor and ATM copy, normally pinned and brought in by the
    camera, become ordinary full-height panels. The pictures load only when they are needed. */
-:root{ --still-out:url(Images/kiosks/still-outdoor-wide.jpg); --still-in:url(Images/kiosks/still-indoor-wide.jpg); --still-atm:url(Images/kiosks/still-atm-wide.jpg); --still-at:30% 50%; --still-at2:40% 50%; }
+:root{ --still-out:url(Images/kiosks/still-outdoor-wide.jpg?v=2); --still-in:url(Images/kiosks/still-indoor-wide.jpg?v=2); --still-atm:url(Images/kiosks/still-atm-wide.jpg?v=2); --still-at:30% 50%; --still-at2:40% 50%; }
 @media (max-aspect-ratio:155/100){ :root{ --still-at:72% 50%; } }
-@media (max-width:820px){ :root{ --still-out:url(Images/kiosks/still-outdoor-tall.jpg); --still-in:url(Images/kiosks/still-indoor-tall.jpg); --still-atm:url(Images/kiosks/still-atm-tall.jpg); --still-at:50% 0; --still-at2:50% 0; } }
+@media (max-width:820px){ :root{ --still-out:url(Images/kiosks/still-outdoor-tall.jpg?v=2); --still-in:url(Images/kiosks/still-indoor-tall.jpg?v=2); --still-atm:url(Images/kiosks/still-atm-tall.jpg?v=2); --still-at:50% 0; --still-at2:50% 0; } }
 body.no-webgl{ background:#05070a; }
 .no-webgl .rail, .no-webgl .brand-try{ display:none; }
 .no-webgl .certs{ position:absolute; }
@@ -1506,13 +1537,14 @@ body.no-webgl #pathways > .k2-copy::before, body.no-webgl #lessons > .k2-copy::b
 
 <!-- ============================================================ nav -->
 <header class="nav" id="nav">
+  <div class="nav-scrim" aria-hidden="true"></div>
   <a class="brand" href="#top" data-cursor>
     <img class="brand-logo brand-logo--dark" src="assets/pfx-dark.png" alt="PFX" width="474" height="222">
     <img class="brand-logo brand-logo--light" src="assets/pfx-light.png" alt="PFX" aria-hidden="true" width="474" height="222">
   </a>
   <nav class="nav-links" id="navlinks">
     <button class="nav-msearch" type="button" aria-label="Search the site" data-cursor><span>Search</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    <div class="nav-dd"><a class="nav-link" aria-haspopup="true" href="/kiosk-outdoor" data-cursor><span>Explore Kiosks</span><span class="alt" aria-hidden="true">Explore Kiosks</span></a><button class="nav-dd-toggle" type="button" aria-label="Show the kiosks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="nav-dd-menu" role="menu"><a role="menuitem" href="/kiosk-outdoor">Outdoor Kiosk</a><a role="menuitem" href="/kiosk-indoor">Indoor Kiosk</a><a role="menuitem" href="/kiosk-atm">ATM Kiosk</a></div></div>
+    <div class="nav-dd"><a class="nav-link" aria-haspopup="true" href="/kiosk-outdoor" data-cursor><span>Explore Kiosks</span><span class="alt" aria-hidden="true">Explore Kiosks</span></a><button class="nav-dd-toggle" type="button" aria-label="Show the kiosks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="nav-dd-menu" role="menu"><a role="menuitem" href="/kiosk-outdoor">Outdoor Kiosk</a><a role="menuitem" href="/kiosk-indoor">Indoor Kiosk</a><a role="menuitem" href="/kiosk-atm">ATM Kiosk</a><a role="menuitem" href="/kiosk-outdoor#compare">Compare All Kiosks</a></div></div>
     <a class="nav-link nav-link--talk" href="/contact" data-talk-trigger data-cursor><span>Let&rsquo;s Talk</span><span class="alt" aria-hidden="true">Let&rsquo;s Talk</span></a>
     <a class="nav-link" href="/testimonials" data-cursor><span>Testimonials</span><span class="alt" aria-hidden="true">Testimonials</span></a>
     <a class="nav-link" href="/roicalculator" data-cursor><span>ROI Calculator</span><span class="alt" aria-hidden="true">ROI Calculator</span></a>
@@ -1559,8 +1591,9 @@ body.no-webgl #pathways > .k2-copy::before, body.no-webgl #lessons > .k2-copy::b
   <div class="brand-try" id="brandTry" hidden>
     <div class="brand-panel" id="brandPanel" role="group" aria-labelledby="brandTitle">
       <p class="bp-title" id="brandTitle">Design Your Kiosk</p>
-      <button type="button" class="bp-min" aria-label="Minimize" aria-expanded="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button type="button" class="bp-min" aria-expanded="true"><span>View Kiosk</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <button type="button" class="bp-close" aria-label="Close without saving"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="bp-bar" aria-hidden="true"><i></i></div>
       <div class="bp-f bp-wide"><label for="brandName">Name</label>
         <input id="brandName" type="text" maxlength="16" placeholder="Pizzeria" autocomplete="off" spellcheck="false" aria-describedby="nameNote">
         <button type="button" class="bp-link bp-addtag">Add tagline</button>
@@ -1595,7 +1628,7 @@ body.no-webgl #pathways > .k2-copy::before, body.no-webgl #lessons > .k2-copy::b
         <small class="bp-hint" id="wrapHint">2600 &times; 2200 px</small>
         <button type="button" class="bp-link bp-nowrap" aria-label="Remove the side wrap" hidden>Remove</button>
         <div class="bp-chips bp-chips--2">
-          <button type="button" class="bp-same" aria-pressed="false">Same as name</button>
+          <button type="button" class="bp-same" aria-pressed="false">Use my business name</button>
           <button type="button" class="bp-wrap" aria-describedby="wrapHint wrapNote">Upload an image</button>
           <input type="file" id="brandWrap" accept="image/png,image/jpeg,image/webp" aria-label="Side wrap" hidden>
         </div>
@@ -1608,7 +1641,7 @@ body.no-webgl #pathways > .k2-copy::before, body.no-webgl #lessons > .k2-copy::b
           <button type="button" data-add="plants" aria-pressed="false">Planters</button>
         </div></div>
       <div class="bp-foot">
-        <button type="button" class="bp-save">Save</button>
+        <button type="button" class="bp-save">View my kiosk</button>
         <button type="button" class="bp-reset">Start over</button>
         <button type="button" class="arrowlink bp-share" data-cursor><span>Share</span><span class="ar"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span></button>
         <p class="bp-said" role="status"></p>
@@ -1851,7 +1884,7 @@ body.no-webgl #pathways > .k2-copy::before, body.no-webgl #lessons > .k2-copy::b
             <div class="faq-a"><p>Because you supply your own dough, sauce, cheese, and toppings, every pizza reflects your own recipes and standards. Each kiosk is also temperature- and freshness-monitored to keep ingredients within safe, high-quality ranges.</p></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">How long does it take to fulfill an order?
+            <button type="button" class="faq-q">How long does it take to manufacture and deliver a kiosk?
               <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-a"><p>As each kiosk is custom-built to order, the minimum lead time for fulfillment is approximately 3 weeks. This allows us the time needed to manufacture and prepare your kiosk before delivery.</p></div>
@@ -7217,7 +7250,15 @@ function wireNav() {
   };
   const links = $$('.nav-link');
   const burger = $('.nav-burger');
+  /* Customize stays away until the sheet has finished closing */
+  let closingT = 0;
+  const closing = () => {
+    const h = document.documentElement.classList;
+    if (!h.contains('nav-open')) return;
+    h.add('nav-closing'); clearTimeout(closingT); closingT = setTimeout(() => h.remove('nav-closing'), 340);
+  };
   const closeMenu = () => {
+    closing();
     nav.classList.remove('menu-open');
     burger.classList.remove('active');
     burger.setAttribute('aria-expanded', 'false');
@@ -7226,7 +7267,7 @@ function wireNav() {
   const setMenu = open => {
     /* clear the scroll-hide before the sheet opens: leaving it set would ease
        the bar back down on close, promoting it again under the outgoing sheet */
-    if (open) nav.classList.remove('hide');
+    if (open) nav.classList.remove('hide'); else closing();
     nav.classList.toggle('menu-open', open);
     burger.classList.toggle('active', open);
     burger.setAttribute('aria-expanded', String(open));
@@ -7239,6 +7280,7 @@ function wireNav() {
     setMenu(!nav.classList.contains('menu-open'));
   });
   links.forEach(link => link.addEventListener('click', closeMenu));
+  $('.nav-scrim').addEventListener('click', closeMenu);
   /* phone menu: the arrow beside "Explore Kiosks" folds the three kiosks open */
   const dd = $('.nav-dd'), ddBtn = $('.nav-dd-toggle');
   const setDD = open => {
@@ -7561,7 +7603,7 @@ function certsCovered() {
    After a moment without them the stills take over; they go again once the scene draws. */
 const STILL = { on: false, el: null, t: 0 };
 function showStill(on) {
-  clearTimeout(STILL.t); STILL.on = on;
+  clearTimeout(STILL.t); STILL.on = on; document.documentElement.classList.toggle('has-still', on);
   if (on && !STILL.el) {
     STILL.el = document.createElement('div'); STILL.el.className = 'still'; STILL.el.setAttribute('aria-hidden', 'true');
     STILL.el.innerHTML = '<i></i><i></i><i></i>'; canvas.after(STILL.el); void STILL.el.offsetWidth;
@@ -7806,7 +7848,7 @@ function wireBrand() {
   /* a design starts with the name alone, centered and larger; the tagline is there to add.
      (as-is: nobody has designed anything, so the sign keeps its own art) */
   const tagOff = $('.bp-notag'), tagOn = $('.bp-addtag'), tagRow = $('#tagRow'); let noTag = true, asIs = true;
-  const setTag = off => { noTag = off; tagRow.hidden = off; tagOn.hidden = !off; $('.bp-same').textContent = off ? 'Same as name' : 'Same as name & tagline'; };
+  const setTag = off => { noTag = off; tagRow.hidden = off; tagOn.hidden = !off; $('.bp-same').textContent = off ? 'Use my business name' : 'Use my business name & tagline'; };
   tagOn.addEventListener('click', () => { setTag(false); apply(); tag.focus(); });
   tagOff.addEventListener('click', () => { setTag(true); apply(); tagOn.focus(); });
   /* names and taglines we won't put on a kiosk. The list is kept encoded so the words
@@ -7946,7 +7988,23 @@ function wireBrand() {
     const d = o.toDataURL('image/webp', q); if (d.indexOf('data:image/webp') === 0) return d;
     const a = y.getImageData(0, 0, o.width, o.height).data; for (let i = 3; i < a.length; i += 400) if (a[i] < 250) return d;   /* see-through: stays a PNG */
     return o.toDataURL('image/jpeg', q); };
-  let savedT = 0, kept = null;
+  let kept = null;
+  /* a kept design turns the hero's button into "Get Pricing for This Kiosk": the form opens with the design written in */
+  const ctas = document.querySelector('#hero .hero-ctas'), price = document.createElement('a');
+  price.className = 'btn-talk price-cta'; price.href = '/contact'; price.textContent = 'Get Pricing for This Kiosk';
+  if (ctas) ctas.insertBefore(price, ctas.firstChild);
+  const own = d => !!d && !!(d.name || (d.tag && !d.noTag) || d.color || d.same || d.wrap || d.logo || (d.adds || []).length || (d.face && d.face !== 'clean'));
+  const priced = d => document.body.classList.toggle('has-design', own(d));
+  const inWords = d => {
+    const c = sw.find(o => o.dataset.brand === d.color), hue = !d.color ? '' : c && c.getAttribute('aria-label') || d.color;
+    return ['Outdoor Kiosk', d.name && 'Name: ' + d.name, d.tag && !d.noTag && 'Tagline: ' + d.tag, d.face && 'Font: ' + d.face[0].toUpperCase() + d.face.slice(1),
+      hue && 'Color: ' + hue, d.logo && 'Has a logo', d.wrap ? 'Has a side wrap' : d.same && 'Business name on the side'].filter(Boolean).join(', ');
+  };
+  price.addEventListener('click', e => {
+    if (!window.PFXTalk || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); if (window.PFXKiosk) window.PFXKiosk.seen('outdoor'); if (window.dataLayer) window.dataLayer.push({ event: 'kiosk_pricing' });
+    window.PFXTalk.open({ title: 'Get Pricing for This Kiosk', design: inWords(kept || {}) });
+  });
   save.addEventListener('click', () => {
     const on = sw.find(o => o.getAttribute('aria-pressed') === 'true');
     const d = { name: nameOf(), tag: tagOf(), noTag, same, face, color: on ? on.dataset.brand : any.value, adds: adds.filter(b => X[b.dataset.add].visible).map(b => b.dataset.add) };
@@ -7955,10 +8013,9 @@ function wireBrand() {
       if (hasW) d.wrap = pack(wrapArt, k, q); if (hasL) d.logo = pack(logoArt, k, .92);
       try { sessionStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; }
     });
-    kept = d; clearTimeout(savedT);
+    kept = d; priced(d);
     if (!ok) { said.textContent = 'Your browser wouldn\u2019t let us save this, but your design stays until you leave this page.'; return; }
-    said.textContent = ''; save.textContent = 'Saved';
-    savedT = setTimeout(() => { if (WORLD.kioskOpen) open(false); save.textContent = 'Save'; }, 900);
+    said.textContent = ''; open(false);      /* kept for this visit: the settings step aside and the kiosk shows */
   });
   /* Share: a branded picture of the design, made here in the browser (nothing is uploaded).
      A phone hands it to its own share menu, the only way a website can reach Instagram or a
@@ -8031,6 +8088,7 @@ function wireBrand() {
   const restore = () => {
     let d = kept; if (!d) { try { d = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {} }
     if (!d) return;
+    kept = d; priced(d);
     asIs = false; input.value = d.name || ''; tag.value = d.tag || ''; if (d.color) colour(d.color);
     if (d.color && !sw.some(o => o.dataset.brand === d.color)) any.value = d.color;
     adds.forEach(b => { if ((d.adds || []).indexOf(b.dataset.add) >= 0) extra(b, true); });
@@ -8039,16 +8097,52 @@ function wireBrand() {
   };
 
   const clear = () => { said.textContent = ''; input.value = tag.value = ''; noLogo(); noWrap(); setTag(true); setFace('clean'); colour(''); adds.forEach(b => extra(b, false)); };
-  $('.bp-reset').addEventListener('click', () => { kept = null; try { sessionStorage.removeItem(KEY); } catch (e) {} clear(); });
+  $('.bp-reset').addEventListener('click', () => { kept = null; priced(null); try { sessionStorage.removeItem(KEY); } catch (e) {} clear(); });
 
   const shut = $('.bp-close');
   const panel = $('#brandPanel'), mini = $('.bp-min');
-  const tuck = on => { panel.classList.toggle('min', on); mini.setAttribute('aria-expanded', String(!on)); mini.setAttribute('aria-label', on ? 'Show the settings' : 'Minimize'); };
+  const tuck = on => { panel.classList.toggle('min', on); mini.setAttribute('aria-expanded', String(!on)); mini.firstElementChild.textContent = on ? 'Edit Kiosk' : 'View Kiosk'; };
   mini.addEventListener('click', () => tuck(!panel.classList.contains('min')));
+  /* phones: the bar that shows there is more to scroll to */
+  const bar = $('.bp-bar'), foot = $('.bp-foot');
+  const setBar = () => {
+    const H = panel.clientHeight, all = panel.scrollHeight, track = H - 72 - foot.offsetHeight - 8, more = all - H > 4 && track > 40;
+    bar.classList.toggle('on', more); if (!more) return;
+    const th = Math.max(28, track * H / all);
+    bar.style.setProperty('--bar', track + 'px'); bar.style.setProperty('--thumb', th + 'px');
+    bar.style.setProperty('--at', (track - th) * Math.min(1, Math.max(0, panel.scrollTop / (all - H))) + 'px');
+  };
+  panel.addEventListener('scroll', setBar, { passive: true });
+  if (window.ResizeObserver) { const ro = new ResizeObserver(setBar); ro.observe(panel); panel.querySelectorAll('.bp-f').forEach(f => ro.observe(f)); }
   const open = on => { tuck(false); if (on && asIs) { asIs = false; apply(); } WORLD.kioskOpen = on; box.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); (on ? shut : btn).focus({ preventScroll: true }); };
   WORLD.shutBrush = () => open(false);
   btn.addEventListener('click', () => open(!WORLD.kioskOpen));
-  /* the jiggle waits until the button can be seen (on computers it is hidden behind the cookie notice), and ends at the first tap */
+  /* "Try Your Branding": back up to the kiosk, then open the settings once it holds the shot.
+     /#customize does the same from any page. Scrolling away on the way there calls it off */
+  let going = 0;
+  const halt = () => clearInterval(going);
+  const goCustomize = () => {
+    halt(); scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+    const t0 = Date.now();
+    going = setInterval(() => {
+      if (Date.now() - t0 > 12000) return halt();
+      if (scrollY < 40 && RIG.smooth < .08 && box.classList.contains('on')) { halt(); if (!WORLD.kioskOpen) open(true); }
+    }, 60);
+  };
+  ['wheel', 'touchmove'].forEach(n => addEventListener(n, halt, { passive: true }));
+  /* put in by script, not typed into the card: the editing tool rebuilds the cards from the first one */
+  const cards = [...document.querySelectorAll('#gate .gcard')], card = cards.find(c => /branding/i.test(c.querySelector('h3').textContent)) || cards[1];
+  if (card) {
+    const a = document.createElement('a');
+    a.className = 'arrowlink try-brand'; a.href = '/#customize';
+    a.innerHTML = '<span>Try Your Branding</span><span class="ar"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>';
+    a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); goCustomize(); });
+    card.insertBefore(a, card.querySelector('.bar'));
+  }
+  const fromHash = () => { if (location.hash !== '#customize') return; history.replaceState(null, '', location.pathname + location.search); goCustomize(); };
+  addEventListener('hashchange', fromHash);
+  WORLD.brushHash = fromHash;
+  /* the jiggle waits until the button can be seen (it is hidden while the cookie notice is up), and ends at the first tap */
   const jig = setInterval(() => { if (document.hidden || !box.classList.contains('on') || getComputedStyle(box).visibility !== 'visible') return; clearInterval(jig); box.classList.add('jig'); }, 60);
   btn.addEventListener('animationend', () => box.classList.remove('jig'));
   btn.addEventListener('click', () => { clearInterval(jig); box.classList.remove('jig'); });
@@ -8288,6 +8382,7 @@ function start() {
         const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 84;
         scrollTo({ top: target.getBoundingClientRect().top + scrollY - navH, behavior: 'auto' });
       }
+      if (WORLD.brushHash) WORLD.brushHash();   /* /#customize */
     }, REDUCE ? 0 : 340);
     setTimeout(warmUp, 1600);
   });

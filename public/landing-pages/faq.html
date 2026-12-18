@@ -317,7 +317,7 @@
             <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>Because you supply your own dough, sauce, cheese, and toppings, every pizza reflects your own recipes and standards. Each kiosk is also temperature- and freshness-monitored to keep ingredients within safe, high-quality ranges.</p></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How long does it take to fulfill an order?</bdi>
+            <button type="button" class="faq-q"><bdi data-cms-f="q" data-cms-label="Question" data-cms-max="100">How long does it take to manufacture and deliver a kiosk?</bdi>
               <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-a" data-cms-f="a" data-cms-label="Answer" data-cms-type="paras"><p>As each kiosk is custom-built to order, the minimum lead time for fulfillment is approximately 3 weeks. This allows us the time needed to manufacture and prepare your kiosk before delivery.</p></div>
@@ -445,6 +445,7 @@
           <label class="ask-f ask-f--wide"><span>Anything we haven&rsquo;t answered? Ask us here and we&rsquo;ll get back to you within 1&ndash;2 business days.*</span><textarea name="question" maxlength="4000"></textarea></label>
         </div>
         <input class="ask-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="kiosk-note" data-kiosk-note hidden></p>
         <p class="ask-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>
         <label class="ask-check"><input type="checkbox" name="consent_comms"><span>I agree to receive marketing and promotional text messages from Powered by PFX.*</span></label>
         <button type="submit" class="btn-primary ask-submit">Send Question</button>
@@ -514,8 +515,20 @@
       else if (e.key === 'Escape' || e.key === 'Tab') close(e.key === 'Escape');
     });
     document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('#faqCatBox')) close(); });
-    var start = location.hash.slice(1);
-    if (document.querySelector('.faq-list[data-cat="' + start + '"]')) show(start);
+    /* #operations shows that category; #<the question, with dashes> (from the site search) opens that answer */
+    function fromHash() {
+      var h = location.hash.slice(1); if (!h) return;
+      if ([].some.call(document.querySelectorAll('.faq-list'), function (l) { return l.dataset.cat === h; })) return show(h);
+      var q = [].find.call(document.querySelectorAll('.faq-list .faq-q'), function (b) { return b.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === h; });
+      if (!q) return;
+      show(q.closest('.faq-list').dataset.cat);
+      setTimeout(function () {
+        if (!q.closest('.faq-item').classList.contains('open')) q.click();
+        scrollTo({ top: q.getBoundingClientRect().top + scrollY - 110, behavior: 'instant' });
+      }, 60);
+    }
+    fromHash();
+    addEventListener('hashchange', fromHash);
   })();
 
   // FAQ: click a question to open or close its answer. Once open, an answer drops its height limit,
@@ -564,7 +577,7 @@
       if (f.website.value) return done();   // filled in by a bot, not a person
       var map = { firstname: 'firstname', lastname: 'lastname', phone: 'phone', email: 'email', country: 'country',
                   province: 'state', question: 'additional_comments__optional__' };
-      var fields = Object.keys(map).map(function (n) { return { objectTypeId: '0-1', name: map[n], value: v(n) }; });
+      var fields = Object.keys(map).map(function (n) { return { objectTypeId: '0-1', name: map[n], value: n === 'question' && window.PFXKiosk ? window.PFXKiosk.add(v(n)) : v(n) }; });
       btn.disabled = true; btn.textContent = 'Sending…';
       fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + PORTAL + '/' + FORM, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },

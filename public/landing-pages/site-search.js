@@ -2,9 +2,10 @@
    PFX SITE SEARCH
    -------------------------------------------------------
    Powers the search button in the shared nav on every page.
-   Reads posts from PFX_BLOG_POSTS (blog-data.js, must be
-   loaded BEFORE this file) and matches against title, tags,
-   and excerpt. Results open the post at /posts/<slug>.
+   Finds the kiosk pages, the FAQs and the blog posts. Posts
+   come from PFX_BLOG_POSTS (blog-data.js, must be loaded
+   BEFORE this file); kiosks and FAQs are read from their
+   pages the first time the search opens.
 
    Include on every page as:
      <script src="blog-data.js"></script>
@@ -72,10 +73,10 @@
   const overlay = document.createElement("div");
   overlay.className = "search-overlay";
   overlay.innerHTML = `
-    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search blog">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the site">
       <div class="search-input-row">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="siteSearchInput" placeholder="Search the blog by title or topic…" autocomplete="off">
+        <input type="text" id="siteSearchInput" placeholder="Search kiosks, FAQs and blog posts…" autocomplete="off">
         <button type="button" class="search-close" id="siteSearchClose">Esc</button>
       </div>
       <div class="search-results" id="siteSearchResults"></div>
@@ -86,24 +87,76 @@
   const input = overlay.querySelector("#siteSearchInput");
   const results = overlay.querySelector("#siteSearchResults");
 
-  function renderResults(query) {
-    const q = query.trim().toLowerCase();
-    let list = posts;
-    if (q) {
-      list = posts.filter(function (p) {
-        const haystack = (p.title + " " + p.excerpt + " " + p.tags.join(" ")).toLowerCase();
-        return haystack.includes(q);
+  /* The kiosk pages and the FAQ are read from the pages themselves the first time the
+     search opens, so whatever is edited there is what the search finds. */
+  const KIOSKS = ["kiosk-outdoor", "kiosk-indoor", "kiosk-atm"];
+  let kiosks = [], faqs = [], asked = null, failed = false;
+  const clean = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+  const slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+  function page(name) {
+    return fetch("/" + name + ".html").then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
+  }
+  function readKiosk(doc, name) {
+    const lines = [];
+    doc.querySelectorAll(".pp-lede, .pp-price, .pp-campus > div, .pp-why li, .pp-steps li, .pp-places li, .pp-quote, .kp-stat, .kp-list li, .kp-certs li").forEach(function (el) {
+      const parts = Array.prototype.map.call(el.children, clean).filter(Boolean);
+      lines.push(el.matches(".pp-lede, .pp-price") || !parts.length ? clean(el) : parts.join(": "));
+    });
+    return { title: clean(doc.querySelector(".pp-eyebrow")) || name, lead: clean(doc.querySelector(".pp-lede")), lines: lines, href: "/" + name, tags: ["Kiosk"] };
+  }
+  function load() {
+    if (asked) return;
+    failed = false;
+    asked = Promise.all(KIOSKS.map(function (name) {
+      return page(name).then(function (d) { return readKiosk(d, name); });
+    }).concat(page("faq").then(function (d) {
+      return Array.prototype.map.call(d.querySelectorAll(".faq-list .faq-item"), function (it) {
+        const q = clean(it.querySelector(".faq-q")), a = Array.prototype.map.call(it.querySelectorAll(".faq-a p, .faq-a li"), clean).join(" ") || clean(it.querySelector(".faq-a"));
+        return { title: q, lead: a, lines: [a], href: "/faq#" + slug(q), tags: ["FAQ"] };
       });
+    })).map(function (p) { return p.catch(function () { failed = true; return null; }); })).then(function (got) {
+      faqs = got.pop() || [];
+      kiosks = got.filter(Boolean);
+      kiosks.push({ title: "Compare All Kiosks", lead: "The Outdoor, Indoor and ATM kiosks side by side: price, size, weight, power and capacity.", lines: [], href: "/kiosk-outdoor#compare", tags: ["Kiosk"] });
+      if (failed) asked = null;      /* try again the next time it opens */
+      if (overlay.classList.contains("open")) renderResults(input.value);
+    });
+  }
+  /* long answers are cut to the part that matches */
+  function cut(t, words) {
+    if (t.length <= 170) return t;
+    const at = words.length ? Math.max(0, t.toLowerCase().indexOf(words[0])) : 0;
+    let from = at > 110 ? t.indexOf(" ", at - 60) + 1 : 0;
+    const part = t.slice(from, from + 165);
+    return (from ? "\u2026" : "") + (from + 165 < t.length ? part.replace(/\s+\S*$/, "") + "\u2026" : part);
+  }
+
+  function renderResults(query) {
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    /* words match from their start: "clean" finds "cleaning", but "ul" doesn't find "schedule" */
+    const tests = words.map(function (w) { return new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"); });
+    const has = function (t) { return tests.every(function (r) { return r.test(t); }); };
+    const blog = posts.map(function (p) {
+      return { title: p.title, lead: p.excerpt || "", lines: [], href: "/posts/" + encodeURIComponent(p.slug), tags: p.tags };
+    });
+    let list = kiosks.concat(words.length ? faqs : [], blog);      /* before anything is typed: the kiosks, then the posts */
+    if (words.length) {
+      list = list.filter(function (x) { return has([x.title, x.lead, x.tags.join(" ")].concat(x.lines).join(" ")); });
+      list = list.filter(function (x) { return has(x.title); }).concat(list.filter(function (x) { return !has(x.title); }));   /* matching titles first */
     }
     if (!list.length) {
-      results.innerHTML = '<div class="search-empty">No blog posts match “' + escapeHtml(query) + '”. Try a different keyword.</div>';
+      results.innerHTML = '<div class="search-empty">Nothing matches \u201c' + escapeHtml(query) + '\u201d. Try a different word.</div>';
       return;
     }
-    results.innerHTML = list.map(function (p) {
-      return '<a class="search-result" href="/posts/' + encodeURIComponent(p.slug) + '">' +
-        '<h4>' + escapeHtml(p.title) + '</h4>' +
-        (p.excerpt ? '<p>' + escapeHtml(p.excerpt) + '</p>' : '') +
-        '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' +
+    results.innerHTML = list.map(function (x) {
+      const line = words.length && !has(x.lead) && x.lines.find(has) || x.lead;
+      return '<a class="search-result" href="' + escapeHtml(x.href) + '">' +
+        '<h4>' + escapeHtml(x.title) + '</h4>' +
+        (line ? '<p>' + escapeHtml(cut(line, words)) + '</p>' : '') +
+        '<div class="tags">' + x.tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' +
         '</a>';
     }).join('');
   }
@@ -118,6 +171,7 @@
     overlay.classList.add("open");
     input.value = "";
     renderResults("");
+    load();
     setTimeout(function () { input.focus(); }, 10);
   }
 
@@ -127,7 +181,7 @@
 
   input.addEventListener("input", function () { renderResults(input.value); });
   overlay.querySelector("#siteSearchClose").addEventListener("click", closeSearch);
-  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeSearch(); });
+  overlay.addEventListener("click", function (e) { if (e.target === overlay || e.target.closest(".search-result")) closeSearch(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && overlay.classList.contains("open")) closeSearch();
     if (e.key === "/" && !overlay.classList.contains("open")) {

@@ -43,8 +43,9 @@
   var NEWS_PORTAL = '14495142';
   var NEWS_FORM = 'd2e1905f-e059-44e2-8c29-d6f0ef7b8f9b';
   var NEWS_SUBSCRIPTION = 11922088;   // the form's required "other communications" box
-  var NEWS_CONSENT = 'I agree to receive marketing and promotional text messages from Powered by PFX.';
-  var NEWS_PROCESS = 'By clicking submit below, you consent to allow Pizza Forno to store and process the personal information submitted above to provide you the content requested.';
+  // shown under the box and sent with the sign-up: pressing Subscribe is the consent. No phone number is asked for, so it covers email only
+  var NEWS_CONSENT = 'By subscribing, you agree to receive our newsletter and marketing emails from Powered by PFX.';
+  var NEWS_PROCESS = 'You allow Pizza Forno to store and process your email address to send them.';
   var newsCount = 0;
 
   function newsletter(variant) {
@@ -59,16 +60,12 @@
         '<p>PFX news, kiosk launches, operator stories and ROI insights, once a month in your inbox.</p></div>' +
         '<form class="pfx-news-form" novalidate>' +
           '<div class="pfx-news-fields">' +
-            field('firstname', 'text', 'First Name*', 'given-name') + field('lastname', 'text', 'Last Name*', 'family-name') +
-            field('phone', 'tel', 'Phone*', 'tel') + field('email', 'email', 'Email*', 'email') +
-            field('state', 'text', 'State/Region', 'address-level1', ' pfx-news-wide') +
+            field('email', 'email', 'Email*', 'email') +
+            '<button type="submit" class="pfx-news-btn">Subscribe</button>' +
           '</div>' +
           '<input class="pfx-news-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-          '<label class="pfx-news-check"><input type="checkbox" name="consent"><span>' + NEWS_CONSENT + '*</span></label>' +
-          '<p class="pfx-news-legal">You may unsubscribe at any time. See our <a href="/privacy-policy">Privacy Policy</a>. ' +
-            'By subscribing, you allow Pizza Forno to store and process the information above to send you the newsletter.</p>' +
-          '<button type="submit" class="pfx-news-btn">Subscribe</button>' +
           '<p class="pfx-news-msg" role="status" aria-live="polite"></p>' +
+          '<p class="pfx-news-legal">' + NEWS_CONSENT + ' ' + NEWS_PROCESS + ' You may unsubscribe at any time. See our <a href="/privacy-policy">Privacy Policy</a>.</p>' +
         '</form>' +
       '</div>');
     var form = box.querySelector('form'), f = form.elements, msg = box.querySelector('.pfx-news-msg'), btn = box.querySelector('.pfx-news-btn');
@@ -80,15 +77,9 @@
       e.preventDefault();
       var v = function (n) { return f[n].value.trim(); };
       say('');
-      if (!v('firstname')) return say('Please enter your first name.', f.firstname);
-      if (!v('lastname')) return say('Please enter your last name.', f.lastname);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return say('Please enter a valid email address.', f.email);
-      if (v('phone').replace(/\D/g, '').length < 7) return say('Please enter your phone number.', f.phone);
-      if (!f.consent.checked) return say('Please tick the box to agree to receive our text messages.', f.consent);
       if (f.website.value) return done();   // filled in by a bot, not a person
-      var fields = ['firstname', 'lastname', 'email', 'phone', 'state'].filter(v).map(function (n) {
-        return { objectTypeId: '0-1', name: n, value: v(n) };
-      });
+      var fields = [{ objectTypeId: '0-1', name: 'email', value: v('email') }];   // the HubSpot form must not require anything else
       btn.disabled = true; btn.textContent = 'Subscribing…';
       fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + NEWS_PORTAL + '/' + NEWS_FORM, {
         method: 'POST',
@@ -97,13 +88,13 @@
           fields: fields,
           context: { hutk: (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1], pageUri: location.href, pageName: document.title },
           legalConsentOptions: { consent: { consentToProcess: true, text: NEWS_PROCESS,
-            communications: [{ value: f.consent.checked, subscriptionTypeId: NEWS_SUBSCRIPTION, text: NEWS_CONSENT }] } }
+            communications: [{ value: true, subscriptionTypeId: NEWS_SUBSCRIPTION, text: NEWS_CONSENT }] } }
         })
       }).then(function (r) {
         if (r.ok) return done();
         return r.json().catch(function () { return {}; }).then(function (body) {
           var types = (body.errors || []).map(function (x) { return x.errorType; }).join(' ');
-          throw new Error(/EMAIL/.test(types) ? 'Please check your email address.' : /NUMBER|PHONE/.test(types) ? 'Please check your phone number.' : '');
+          throw new Error(/EMAIL/.test(types) ? 'Please check your email address.' : '');
         });
       }).catch(function (err) {
         say(err.message || 'Something went wrong. Please try again.');
@@ -157,4 +148,70 @@
   }
   function init() { [].forEach.call(document.querySelectorAll('[data-kshow]'), wire); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* The kiosk pages' comparison table on phones: a bar above it that shows how far across you are */
+(function () {
+  var wrap = document.querySelector('.pp-compare-wrap'); if (!wrap) return;
+  var box = document.createElement('div');
+  box.className = 'pp-scroll'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<span>Swipe to compare all three</span><b><i></i></b>';
+  wrap.parentNode.insertBefore(box, wrap);
+  var thumb = box.querySelector('i');
+  function draw() {
+    var more = wrap.scrollWidth - wrap.clientWidth;
+    box.classList.toggle('on', more > 4);
+    wrap.classList.toggle('moved', wrap.scrollLeft > 2);
+    if (more <= 4) { wrap.removeAttribute('tabindex'); return; }
+    wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Kiosk comparison table');
+    thumb.style.width = 100 * wrap.clientWidth / wrap.scrollWidth + '%';
+    thumb.style.left = 100 * Math.max(0, Math.min(more, wrap.scrollLeft)) / wrap.scrollWidth + '%';
+  }
+  wrap.addEventListener('scroll', draw, { passive: true });
+  addEventListener('resize', draw);
+  draw();
+  /* arriving from another page's "Compare All Kiosks": go straight to the table (the page's smooth scroll can stall while it loads) */
+  if (location.hash === '#compare') {
+    var go = function () { var t = document.getElementById('compare'); if (t) t.scrollIntoView({ behavior: 'instant' }); }, moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(function (n) { addEventListener(n, function () { moved = true; }, { once: true, passive: true }); });
+    go(); addEventListener('load', function () { setTimeout(function () { if (!moved) go(); }, 50); });
+  }
+})();
+
+/* Which kiosk the visitor has been looking at. Kept for this visit only (sessionStorage), newest
+   first, and sent in the comments of every inquiry. Counts: opening a kiosk's page, picking a model
+   in the ROI calculator, asking from a kiosk's section on the home page, designing one.
+   Any [data-kiosk-note] on a page tells the visitor what will be included. */
+(function () {
+  var KEY = 'pfx_kiosks', NAMES = { outdoor: 'Outdoor Kiosk', indoor: 'Indoor Kiosk', atm: 'ATM Kiosk' }, mem = [];
+  function list() {
+    try { var v = JSON.parse(sessionStorage.getItem(KEY) || '[]'); if (Array.isArray(v)) mem = v.filter(function (k) { return NAMES[k]; }); } catch (e) {}
+    return mem;
+  }
+  function refresh() {
+    var k = list()[0];
+    document.querySelectorAll('[data-kiosk-note]').forEach(function (el) {
+      el.hidden = !k;
+      el.textContent = k ? 'We\u2019ll include that you were looking at the ' + NAMES[k] + '.' : '';
+    });
+  }
+  function seen(k) {
+    if (!NAMES[k]) return;
+    mem = [k].concat(list().filter(function (x) { return x !== k; }));
+    try { sessionStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {}
+    refresh();
+  }
+  /* the visitor's own comments, then the kiosk */
+  function add(comments) {
+    var l = list(), t = (comments || '').trim();
+    if (!l.length) return t;
+    var rest = l.slice(1).map(function (k) { return NAMES[k]; }).join(', ');
+    return (t ? t + '\n\n' : '') + 'Kiosk they were looking at: ' + NAMES[l[0]] + '.' + (rest ? ' Also viewed: ' + rest + '.' : '');
+  }
+  window.PFXKiosk = { seen: seen, add: add, refresh: refresh };
+  var m = location.pathname.match(/\/kiosk-(outdoor|indoor|atm)(?:\.html)?\/?$/);
+  if (m) seen(m[1]);
+  refresh();
+  document.addEventListener('DOMContentLoaded', refresh);
+  addEventListener('pageshow', function (e) { if (e.persisted) { if (m) seen(m[1]); else refresh(); } });
 })();

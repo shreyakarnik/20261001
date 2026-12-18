@@ -78,6 +78,7 @@
     + '            <div class="tm-group"><label>Additional Information (Optional) <span class="hint">Let us know if there is any additional information you\'d like to share!</span></label><textarea name="additional_info"></textarea></div>'
     + '          </div>'
     + '        </div>'
+    + '        <p class="kiosk-note" data-kiosk-note hidden></p>'
     + '        <p class="tm-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>'
     + '        <div class="tm-checkbox-row"><input type="checkbox" id="' + id + 'Consent" name="consent_comms" value="1" required><label for="' + id + 'Consent">I agree to receive marketing and promotional text messages from Powered by PFX.*</label></div>'
     + '        <div class="tm-actions">'
@@ -172,6 +173,7 @@
       var fields = [];
       Object.keys(fieldMap).forEach(function(localName){
         var val = data.get(localName);
+        if(localName === 'additional_info' && window.PFXKiosk) val = window.PFXKiosk.add(val);   /* which kiosk they were looking at */
         if(val !== null && val !== ""){
           fields.push({ name: fieldMap[localName], value: val });
         }
@@ -239,9 +241,30 @@
     // The inline form that opened the overlay via "Add More Information", if any.
     var openedFrom = null;
 
+    // Opened from the kiosk customizer: its own heading, and the design goes in with the inquiry.
+    var heading = overlay.querySelector('.tm-head h2'), usual = heading.textContent;
+    var designNote = document.createElement('p');
+    designNote.className = 'tm-design'; designNote.hidden = true;
+    overlay.querySelector('.tm-head').appendChild(designNote);
+    var written = '';
+    function setDesign(title, design){
+      var box = modal.form.elements.additional_info;
+      heading.textContent = title || usual;
+      designNote.hidden = !design;
+      designNote.textContent = design ? 'Your design: ' + design + '.' : '';
+      if(written && box.value.indexOf(written) === 0) box.value = box.value.slice(written.length).replace(/^\n/, '');
+      written = design ? 'Kiosk design from the website: ' + design + '.' : '';
+      if(written) box.value = written + (box.value ? '\n' + box.value : '');
+    }
+    window.PFXTalk = { open: function(o){ openedFrom = null; setDesign(o && o.title, o && o.design); show(); } };
+
     function openModal(e){
       if(e) e.preventDefault();
       openedFrom = null;
+      setDesign();
+      // asked from the Indoor or ATM section of the home page
+      var from = e && e.currentTarget.closest && e.currentTarget.closest('#pathways, #lessons');
+      if(from && window.PFXKiosk) window.PFXKiosk.seen(from.id === 'pathways' ? 'indoor' : 'atm');
       show();
     }
     function show(){
@@ -288,6 +311,7 @@
         // Open the full overlay, already expanded, with what's been typed so far.
         onAddMore: function(){
           modal.form.reset();
+          setDesign();
           copyValues(inline.form, modal.form);
           modal.expand();
           openedFrom = inline;
@@ -297,6 +321,8 @@
     });
   }
 
+  var start = init;
+  init = function(){ start(); if(window.PFXKiosk) window.PFXKiosk.refresh(); };
   if(document.readyState === 'loading'){
     document.addEventListener('DOMContentLoaded', init);
   } else {

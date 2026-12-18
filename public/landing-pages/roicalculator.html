@@ -304,6 +304,7 @@ body.gate-locked{overflow:hidden;}
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
+      <p class="kiosk-note" data-kiosk-note hidden></p>
       <p class="gate-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>
       <label class="gate-check"><input type="checkbox" name="consent_comms" value="1" required> I agree to receive marketing and promotional text messages from Powered by PFX.*</label>
 
@@ -465,6 +466,13 @@ body.gate-locked{overflow:hidden;}
     </div>
   </div>
 </section>
+<div class="kp calc-read">
+  <!-- up to three posts, picked in the internal site (Website > this page > Blog Posts); scripts/blog.py draws the cards at deploy -->
+  <section class="kp-row" aria-label="From the blog" data-posts-box hidden>
+    <div class="kp-row-head"><h2 data-cms="posts.title" data-cms-label="Blog Posts: Heading" data-cms-max="50">More On ROI</h2><p data-cms="posts.sub" data-cms-label="Blog Posts: Subheading" data-cms-max="110">What goes into the numbers.</p></div>
+    <ul class="pp-posts" data-posts="roi-breakdown-first-year,pizza13-case-study,franchise-fees-explained" data-cms="posts.picks" data-cms-type="posts" data-cms-label="Blog Posts: Posts shown" data-cms-maxitems="3"></ul>
+  </section>
+</div>
 </div>
 
 <footer>
@@ -528,7 +536,7 @@ function setCurrency(c) {
   calc();
 }
 
-function setModel(m,btn){model=m;document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');calc();}
+function setModel(m,btn){model=m;document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');if(window.PFXKiosk)PFXKiosk.seen(m);calc();}
 function $$(id){return document.getElementById(id);}
 function money(n){return '$'+Math.abs(Math.round(n)).toLocaleString()+' '+prices[currency].label;}
 function signed(n){return n<0?'('+money(n)+')':money(n);}
@@ -676,6 +684,9 @@ calc();
         fields.push({ name: fieldMap[localName], value: val });
       }
     });
+
+    var kiosk = window.PFXKiosk ? window.PFXKiosk.add('') : '';   // which kiosk they were looking at
+    if (kiosk) fields.push({ name: 'additional_comments__optional__', value: kiosk });
 
     var payload = {
       fields: fields,
