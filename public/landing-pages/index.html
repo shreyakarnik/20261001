@@ -1315,6 +1315,8 @@ body:has(.brand-try.wrapped) .certs:not(.solo){ opacity:0; visibility:hidden; }
   text-transform:uppercase; white-space:nowrap; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.6); }
 .brand-btn svg{ transition:transform .3s var(--ease-out); }
 .brand-btn:hover svg{ transform:rotate(-12deg); }
+/* lifted off the kiosk: a dark shadow below, and a soft light around it, since dark alone is lost on this background */
+.brand-try .brand-btn{ box-shadow:0 10px 24px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.4), 0 0 0 5px rgba(255,255,255,.16), 0 0 30px rgba(255,255,255,.28); }
 /* a jiggle when the button first shows, and one more 5 s on (script starts it, once a visit to the page) */
 .brand-try.jig .brand-btn{ animation:brandJig 5s 1s 2 both; }
 @keyframes brandJig{ 0%, 18%, 100%{ transform:none; } 2%{ transform:scale(1.07) rotate(-5deg); } 5%{ transform:scale(1.07) rotate(5deg); } 8%{ transform:scale(1.07) rotate(-4deg); } 11%{ transform:scale(1.05) rotate(3deg); } 14%{ transform:scale(1.02) rotate(-1.5deg); } }
@@ -1447,11 +1449,8 @@ body:has(.brand-try.open) #hero .hero-top{ opacity:0; visibility:hidden; transit
   .cust-grid{ row-gap:52px; }
   .roi-band{ flex-direction:column; align-items:flex-start; }
   /* phones: under the seals, top right; the panel still opens at the foot of the screen */
-  .brand-try{ left:auto; right:var(--pad); top:calc(var(--nav-h) + 10px + 54px + 26px + 117px + 22px); bottom:auto; width:auto; height:46px; }
-  /* the word goes inside: alone under the seals, a circle read as one more badge */
-  .brand-btn{ position:static; display:flex; align-items:center; gap:8px; height:100%; padding:0 18px 0 14px; border-radius:23px !important; box-shadow:0 6px 22px rgba(0,0,0,.45); }
-  .brand-btn:active{ background:#dfe1e3; }
-  .brand-lab{ position:static; transform:none; padding:0; font-size:15px; line-height:1; letter-spacing:0; text-transform:none; color:#000; text-shadow:none; }
+  .brand-try{ left:auto; right:var(--pad); top:calc(var(--nav-h) + 10px + 54px + 26px + 117px + 22px); bottom:auto; width:50px; height:50px; }
+  .brand-lab{ top:calc(100% + 6px); font-size:calc(54px * .0943); }
   body:has(.brand-try.open) .certs, .brand-try.open .brand-btn{ opacity:0; visibility:hidden; }
   .brand-panel{ left:auto; top:auto; transform:none; right:var(--pad); bottom:calc(var(--m-cta) + 12px); width:calc(100vw - 2 * var(--pad)); max-height:62svh; padding:0 33px; gap:16px 20px;
     clip-path:circle(0 at calc(100% - 25px) 0); }
@@ -1475,9 +1474,8 @@ body:has(.brand-try.open) #hero .hero-top{ opacity:0; visibility:hidden; transit
 @media (max-width:350px){
   .certs{ width:44px; right:var(--pad); }
   .certs .seal20{ margin-bottom:12px; }
-  .brand-try{ top:calc(var(--nav-h) + 10px + 44px + 12px + 95px + 12px); height:42px; }
-  .brand-btn{ padding:0 15px 0 11px; gap:6px; }
-  .brand-lab{ font-size:14px; }
+  .brand-try{ top:calc(var(--nav-h) + 10px + 44px + 12px + 95px + 12px); width:44px; height:44px; }
+  .brand-lab{ font-size:calc(44px * .0943); }
 }
 </style>
 <link rel="stylesheet" href="talk-modal.css?v=10">
