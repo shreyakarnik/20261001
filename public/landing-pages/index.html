@@ -792,6 +792,7 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(13,34,54,.62); }
   backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
   font-size:clamp(13px,1.05vw,16px); font-weight:500; letter-spacing:.03em; color:var(--sky-ink); margin-bottom:24px; }
 .hero-badge svg{ width:18px; height:18px; flex:0 0 auto; }
+.hero-badge span{ text-wrap:balance; }
 .hero .hero-sub{ max-width:470px; font-size:clamp(14px,1.15vw,17px); line-height:1.7; font-weight:400; }
 .hero-ctas{ display:flex; align-items:center; gap:14px; margin-top:30px; position:relative; z-index:3; }
 .btn-talk{ display:inline-flex; align-items:center; padding:16px 34px; border-radius:14px; background:#c00022; color:#fff;
@@ -817,7 +818,9 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(13,34,54,.62); }
 /* the copy block sits centred in the frame, set in from the left edge */
 .hero{ justify-content:center; }
 body[data-layout-hero] .hero .hero-top{ padding-top:calc(var(--nav-h) * .6); margin-left:calc(6.5vw - var(--pad)); max-width:min(600px,40vw); }
-.hero h1.h-hero{ font-size:clamp(32px,3.8vw,62px); }
+.hero h1.h-hero{ font-size:clamp(41px,5.08vw,82.8px); }
+@media (max-aspect-ratio:155/100){ .hero h1.h-hero{ font-size:clamp(37.2px,4.42vw,72px); } }   /* squarer windows: the kiosk stands closer, so the line stops short of it */
+@media (min-width:821px){ .hero h1.h-hero{ width:max-content; } }   /* always its two lines, even where it outgrows the copy's column */
 /* navigation: five destinations, a search button and a call to action */
 .nav-links{ gap:clamp(16px,2vw,34px); }
 .nav-link{ font-size:14px; font-weight:500; letter-spacing:-.005em; text-transform:none; height:18px; line-height:18px; }
@@ -1084,20 +1087,20 @@ body.flat-scene #vignette{ opacity:0 !important; transition:opacity .6s; }
 }
 /* ---- UL / NAMA: the white certification badge, fixed on screen, shown only
    while one of the kiosks holds the shot */
-.certs{ position:fixed; left:var(--certs-x, auto); right:auto; bottom:calc(28px + 7vh); z-index:44; width:84px; transform:translateX(-50%);   /* centred under the search button (--certs-x, set by script) */
+.certs{ position:fixed; left:var(--certs-x, auto); right:auto; bottom:144px; z-index:44; width:84px; transform:translateX(-50%);   /* centred under the search button (--certs-x, set by script) */
   opacity:0; visibility:hidden; pointer-events:none; transition:opacity .45s, visibility 0s .45s; }
 .certs.on{ opacity:1; visibility:visible; transition:opacity .45s, visibility 0s; }
 /* the cookie banner takes the same corner: the seal waits until it has been answered */
 body:has(.pfx-cookie.on) .certs{ opacity:0; visibility:hidden; }
-.certs .seal20{ width:100%; height:auto; display:block; margin-bottom:30px; filter:drop-shadow(0 2px 10px rgba(0,0,0,.45)); }
+.certs .seal20{ width:100%; height:auto; display:block; margin-bottom:26px; filter:drop-shadow(0 2px 10px rgba(0,0,0,.45)); }
 .certs img{ width:100%; height:auto; display:block; filter:drop-shadow(0 2px 10px rgba(0,0,0,.45)); }
 @media (max-width:820px){
-  .certs{ top:calc(var(--nav-h) + 10px); bottom:auto; left:auto; right:16px; width:54px; transform:none; }
+  .certs{ top:calc(var(--nav-h) + 10px); bottom:auto; left:auto; right:calc(var(--pad) - 2px); width:54px; transform:none; }
 }
 /* ---- "As Seen On", the PFX home page's rules verbatim; it takes the footer's
    lead row (spanning the grid, ruled off from the index below) */
-.foot .seenon{
-  grid-column:1 / -1; min-width:0; padding:36px 0 34px; margin-bottom:8px; border-bottom:1px solid var(--line-soft);
+.press .seenon{
+  min-width:0; padding:36px 0 34px;
   font-family:'Inter',system-ui,-apple-system,sans-serif;
 }
 .seenon-eyebrow{
@@ -1180,7 +1183,7 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
    type, sage-grey reading text, the red accent, and a soft dark halo */
 /* the headline keeps the indoor kiosk's type (.k2-title: bold, sentence case,
    tight tracking) and only changes colour for the night */
-#lessons > .k2-copy .k2-title{ color:var(--bone); text-shadow:0 2px 34px rgba(3,6,8,.72); }
+#lessons > .k2-copy .k2-title{ max-width:7.2em; color:var(--bone); text-shadow:0 2px 34px rgba(3,6,8,.72); }
 #lessons > .k2-copy .k2-sub{ color:#e4e9e5; font-weight:400; text-shadow:0 1px 20px rgba(3,6,8,.88); }
 #lessons > .k2-copy .hero-badge{ color:var(--bone); border-color:var(--line); background:rgba(5,7,10,.55); }
 #lessons > .k2-copy .hero-badge svg{ color:#fff; }
@@ -1241,6 +1244,7 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
   /* the same type in all three */
   .hero h1.h-hero, .k2-title, #lessons > .k2-copy .k2-title, #pathways > .k2-copy .k2-title{
     font-size:clamp(26px,7.4vw,34px) !important; line-height:1.06 !important; margin-bottom:14px !important; color:#fff !important; text-shadow:none !important; }
+  .hero h1.h-hero{ font-size:clamp(30.7px,9.9vw,45.6px) !important; }   /* the hero's own headline runs larger */
   .hero .hero-sub, .k2-sub, #lessons > .k2-copy .k2-sub, #pathways > .k2-copy .k2-sub{
     font-size:14px !important; line-height:1.6 !important; color:rgba(223,231,224,.82) !important; font-weight:400 !important; text-shadow:none !important; max-width:none; }
   .hero-badge, #lessons > .k2-copy .hero-badge, #pathways > .k2-copy .hero-badge{
@@ -1258,6 +1262,216 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
   .seenon-card .seenon-mark{ display:none; }
 }
 .seenon-mark--top{ display:none; }
+/* ---- "As Seen On", straight after the hero */
+.press{ position:relative; z-index:10; padding:clamp(20px,5vh,60px) var(--pad) 0; }
+.press .seenon-card{ background:rgba(5,7,10,.6); }
+/* ---- proof: real operators and the ROI calculator, on the FAQ's dark ground */
+.proof, .outd{ position:relative; z-index:10; font-family:'Inter',system-ui,-apple-system,sans-serif; color:#fff; }
+.proof{ padding:clamp(30px,6vh,70px) 6.5vw clamp(70px,12vh,140px); }
+.proof::before, .outd::before{ content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(rgba(4,7,10,0), rgba(4,7,10,.95) 9%, rgba(4,7,10,.95) 91%, rgba(4,7,10,0)); }
+.proof .eyebrow{ margin-bottom:12px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:rgba(223,231,224,.82); }
+.proof h2{ margin:0; max-width:20ch; font-weight:600; font-size:clamp(30px,3.4vw,52px); line-height:1.08; letter-spacing:-.02em; color:#fff; text-wrap:balance; }
+.proof-head{ display:grid; grid-template-columns:1fr auto; align-items:end; column-gap:40px; margin-bottom:clamp(28px,5vh,48px); }
+.proof-head .eyebrow{ grid-column:1 / -1; }
+.proof-head .arrowlink{ margin:0; white-space:nowrap; }
+.cust-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,3vw,44px); }
+.cust-pic{ position:relative; display:block; aspect-ratio:16/10; overflow:hidden; background:#14171b; }
+.cust-pic img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s var(--ease-out); }
+.cust-pic:hover img{ transform:scale(1.03); }
+.cust-play{ position:absolute; right:16px; bottom:16px; width:46px; height:46px; display:grid; place-items:center; border-radius:50%; background:#c00022; color:#fff; }
+.cust-pic:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+.cust{ display:flex; flex-direction:column; }
+.cust blockquote{ flex:1 0 auto; margin:24px 0 0; max-width:34ch; font-size:clamp(20px,1.75vw,27px); line-height:1.42; letter-spacing:-.01em; color:#fff; text-wrap:pretty; }
+.cust h3{ margin:26px 0 0; font-size:clamp(20px,1.6vw,24px); line-height:1.3; font-weight:700; color:#fff; text-transform:none; letter-spacing:-.01em; }
+.cust-who{ margin:6px 0 0; font-size:15px; line-height:1.55; color:#fff; }
+.cust-loc{ margin:0; font-size:15px; line-height:1.55; color:rgba(223,231,224,.82); }
+.roi-band{ display:flex; align-items:center; justify-content:space-between; gap:32px 60px; margin-top:clamp(56px,10vh,110px); padding-top:clamp(32px,5vh,52px);
+  border-top:1px solid rgba(223,231,224,.22); }
+.roi-band h2{ max-width:none; }
+.roi-band p{ margin:14px 0 0; max-width:56ch; font-size:clamp(15px,1.12vw,18px); line-height:1.65; color:rgba(223,231,224,.82); }
+.roi-band .btn-talk{ flex:0 0 auto; white-space:nowrap; }
+/* ---- the Outdoor Kiosk, in the indoor and ATM kiosks' copy style */
+.outd{ padding:clamp(90px,14vh,160px) 6.5vw; }
+.outd-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:clamp(28px,5vw,90px); align-items:center; }
+.outd .k2-title{ color:#fff; }
+.outd .k2-sub{ color:rgba(255,255,255,.86); }
+.outd-pic{ display:block; width:100%; height:auto; max-height:78vh; object-fit:cover; }
+/* ---- the brush: a white circle at the hero's bottom right that opens into a
+   panel for restyling the 3-D kiosk */
+/* (script moves it to the end of <body>, above the film grain and vignette, so its
+   white stays pure). It is the third of the corner's seals: it stands under them and
+   comes and goes with them, on the outdoor kiosk only (.on, set in updateCerts) */
+.brand-try{ position:fixed; z-index:62; left:calc(var(--certs-x, 93vw) - 32px); bottom:54px; width:64px; height:64px; color:#000; font-family:'Inter',system-ui,sans-serif;
+  opacity:0; visibility:hidden; transition:opacity .45s, visibility 0s .45s; }
+.brand-try.on, .brand-try.open{ opacity:1; visibility:visible; transition:opacity .45s, visibility 0s; }
+.brand-try[hidden]{ display:none; }
+body:has(.pfx-cookie.on) .brand-try:not(.open){ opacity:0; visibility:hidden; }
+body:has(.brand-try.wrapped) .certs:not(.solo){ opacity:0; visibility:hidden; }
+@media (min-width:821px){ .certs.solo{ bottom:54px; } }   /* no button under them on the later kiosks */
+.brand-btn{ position:absolute; inset:0; padding:0; display:grid; place-items:center; border:0; border-radius:50% !important;   /* the site squares every button */
+  background:#fff; color:#000; cursor:pointer; }
+.brand-lab{ position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); padding-left:.2em; font-size:calc(84px * .0943); font-weight:600; line-height:1.2; letter-spacing:.2em;   /* the size of the seal's "Built to last": .0943 of the seal's width */
+  text-transform:uppercase; white-space:nowrap; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+.brand-btn svg{ transition:transform .3s var(--ease-out); }
+.brand-btn:hover svg{ transform:rotate(-12deg); }
+/* the panel, with the "Let's Talk" form's card and fields: it takes the place of the hero's
+   copy, on the left, so the kiosk it restyles stays in full view */
+.brand-panel{ position:fixed; left:6.5vw; top:calc(50% + var(--nav-h) * .5); transform:translateY(-50%); box-sizing:border-box; width:min(392px, 40vw); max-height:calc(100svh - var(--nav-h) - 24px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.25) transparent;
+  padding:26px 28px 28px; border-radius:24px; border:0;
+  background:rgba(14,16,19,.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:#fff;
+  display:grid; grid-template-columns:2fr 3fr; gap:18px 24px;
+  clip-path:circle(0 at 0 50%); visibility:hidden; opacity:0; transition:clip-path .45s var(--ease-out), opacity .15s .3s, visibility 0s .45s; }
+.brand-try.open .brand-panel{ clip-path:circle(150% at 0 50%); visibility:visible; opacity:1; transition:clip-path .55s var(--ease-out), opacity .12s, visibility 0s; }
+#hero .hero-top{ transition:opacity .35s, visibility 0s; }
+body:has(.brand-try.open) #hero .hero-top{ opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s .25s; }
+/* the title and the X stay put when the panel has to scroll */
+.bp-title{ grid-column:1 / -1; grid-row:1; position:sticky; top:0; z-index:2; margin:0 -33px; padding:21px 33px 12px; background:#0e1013; font-size:min(27px, (100vw - 182px) / 8.63); font-weight:700; line-height:1.3; letter-spacing:-.015em; color:#fff; }
+.bp-close{ grid-column:1 / -1; grid-row:1; justify-self:end; align-self:start; position:sticky; top:16px; z-index:3; display:grid; place-items:center; width:44px; min-height:44px; margin:16px -16px 0 0; padding:0; border:0; background:none; color:#fff; cursor:pointer; }   /* an x: closes without saving */
+.bp-min{ display:none; }
+.bp-f{ min-width:0; }
+.bp-wide{ grid-column:1 / -1; }
+.bp-f{ position:relative; }
+.bp-link{ position:absolute; right:-10px; top:-12px; min-height:40px; padding:0 10px; border:0; background:none; color:#fff; font:500 13px/1 'Inter',system-ui,sans-serif; text-decoration:underline; text-underline-offset:4px; opacity:.85; cursor:pointer; }
+.bp-link[hidden], .bp-hint[hidden]{ display:none; }
+.bp-hint{ position:absolute; right:0; top:0; font-size:13px; line-height:1.4; color:rgba(223,231,224,.75); }
+.bp-link:hover{ opacity:1; }
+#brandTag:disabled{ opacity:.35; }
+.bp-f > label, .bp-f > span{ display:block; margin-bottom:4px; font-size:13px; font-weight:400; line-height:1.4; color:#fff; }
+.bp-f > input[type="text"]{ width:100%; box-sizing:border-box; padding:8px 0; border:0; border-bottom:1px solid rgba(223,231,224,.22); border-radius:0; background:transparent;
+  color:#fff; font:400 16px/1.4 'Inter',system-ui,sans-serif; outline:0; transition:border-color .2s; }
+.bp-f > input[type="text"]:focus{ border-bottom-color:#fff; }
+.bp-f > input[type="text"]::placeholder{ color:rgba(223,231,224,.62); }
+.brand-sw{ display:flex; margin-left:-7px; }
+.brand-sw button, .bp-any{ position:relative; width:40px; height:40px; padding:0; display:grid; place-items:center; background:none; border:0; cursor:pointer; }
+.brand-sw i{ display:block; width:24px; height:24px; border-radius:50%; background:var(--c); transition:box-shadow .2s; }
+.bp-any i{ background:conic-gradient(#e33,#ec3,#3b5,#3bd,#54d,#d3a,#e33); }
+.bp-any.on i{ background:var(--c); }
+.bp-any input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.brand-sw button[aria-pressed="true"] i, .bp-any.on i{ box-shadow:0 0 0 2px #0e1013, 0 0 0 4px #fff; }
+.bp-chips{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:4px; }
+.bp-chips--1{ grid-template-columns:1fr; }
+.bp-chips--2{ grid-template-columns:1fr 1fr; }
+.bp-chips--3{ grid-template-columns:repeat(3,1fr); }
+.bp-note{ margin:8px 0 0; font-size:13px; line-height:1.45; color:rgba(223,231,224,.75); }
+.bp-note:empty{ display:none; }
+.bp-chips button{ min-height:40px; padding:0 4px; border:0; background:#2b2e2d; color:#fff; font:500 13px/1 'Inter',system-ui,sans-serif; cursor:pointer; transition:background .2s, color .2s; }
+.bp-chips button:hover{ background:#3a3e3c; }
+.bp-chips button[aria-pressed="true"]{ background:#c00022; }
+/* Save and Start over: always in reach at the panel's foot, even when it scrolls */
+.bp-foot{ grid-column:1 / -1; position:sticky; bottom:0; z-index:2; display:grid; grid-template-columns:1fr 1fr auto; gap:8px; margin:0 -33px; padding:10px 33px 28px; background:#0e1013; }
+.bp-foot button{ min-height:44px; padding:0 8px; border:0; color:#fff; font:700 14px/1 'Inter',system-ui,sans-serif; cursor:pointer; transition:background .2s; }
+.bp-save{ background:#c00022; }
+.bp-save:hover{ background:#a80f22; }
+.bp-reset{ background:none; box-shadow:inset 0 0 0 1px rgba(223,231,224,.3); }
+.bp-reset:hover{ background:#2b2e2d; }
+.bp-foot .bp-share{ flex-wrap:wrap; align-content:center; justify-content:flex-end; margin:0 0 0 calc(16 * var(--u,1px)); padding:0; background:none; color:#dfe7e0; font-size:calc(12 * var(--u,1px)); font-weight:500; letter-spacing:.2em; text-transform:uppercase; }   /* the hero's Explore Kiosks link, as a button */
+.bp-said{ grid-column:1 / -1; margin:0; font-size:13px; line-height:1.4; color:rgba(223,231,224,.85); }
+.bp-said:empty{ display:none; }
+/* sharing: the picture on its own stage, where it can go beside it. One text size
+   throughout, but for the title */
+.ks{ width:min(880px, calc(100vw - 48px)); max-width:none; max-height:calc(100svh - 48px); margin:auto; padding:0; border:0; border-radius:24px; overflow:auto; background:#0e1013; color:#fff; font:400 15px/1.5 'Inter',system-ui,sans-serif; }
+.ks::backdrop{ background:rgba(0,0,0,.78); }
+.ks p{ margin:0; }
+.ks button{ font:500 15px/1 'Inter',system-ui,sans-serif; color:#fff; cursor:pointer; border:0; }
+.ks-in{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); grid-template-rows:auto auto 1fr; }
+.ks-pic{ grid-row:1 / -1; display:grid; place-items:center; height:min(620px, calc(100svh - 48px)); padding:32px; background:#1a1d21; }
+.ks-pic img{ display:block; min-height:0; max-width:100%; max-height:100%; box-shadow:0 18px 50px rgba(0,0,0,.5); }
+.ks-top, .ks-size, .ks-acts{ margin:0 36px; }
+.ks-top{ display:grid; grid-template-columns:1fr auto; align-items:center; padding-top:28px; }
+.ks-title{ font-size:24px; font-weight:600; line-height:1.2; letter-spacing:-.01em; }
+.ks-tip{ grid-column:1 / -1; margin-top:6px !important; max-width:30ch; color:rgba(223,231,224,.72); }
+.ks .ks-link{ min-width:44px; min-height:44px; padding:0; background:none; text-align:left; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; }
+.ks .ks-link{ opacity:.85; }
+.ks .ks-link:hover{ opacity:1; }
+.ks-size{ margin-top:32px; padding-top:24px; border-top:1px solid rgba(223,231,224,.14); }
+/* the two pictures themselves, small: pick one */
+.ks-size > div{ display:flex; align-items:flex-end; gap:24px; margin:14px 0 0 5px; }
+.ks .ks-size button{ display:grid; justify-items:center; gap:12px; padding:0; background:none; color:rgba(223,231,224,.72); transition:color .2s; }
+.ks-size img{ display:block; width:84px; height:auto; opacity:.5; outline:1px solid rgba(223,231,224,.25); outline-offset:3px; transition:opacity .2s, outline-color .2s; }
+.ks-size button:hover img{ opacity:.8; }
+.ks .ks-size button[aria-pressed="true"]{ color:#fff; }
+.ks-size button[aria-pressed="true"] img{ opacity:1; outline:2px solid #fff; }
+.ks .ks-size button:focus-visible{ outline-offset:8px; }
+.ks-acts{ align-self:end; display:grid; gap:10px; padding-bottom:20px; }
+.ks .ks-go{ min-height:54px; background:#c00022; font-weight:600; }
+.ks .ks-go:hover{ background:#a80f22; }
+.ks-more{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ks-more[hidden]{ display:none; }
+.ks-more button{ min-height:48px; background:none; box-shadow:inset 0 0 0 1px rgba(223,231,224,.3); }
+.ks-more button:hover{ background:#2b2e2d; }
+.ks-note{ min-height:1.5em; color:rgba(223,231,224,.72); }
+.ks button:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+@media (max-width:700px){
+  .ks{ width:calc(100vw - 24px); max-height:calc(100svh - 24px); }
+  .ks-in{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; }
+  .ks-top, .ks-size, .ks-acts{ margin:0 20px; }
+  .ks-top{ order:-1; padding:12px 0 16px; }
+  .ks-title{ font-size:21px; }
+  .ks-tip{ margin-top:0 !important; max-width:none; }
+  .ks-pic{ grid-row:auto; height:min(380px, 43svh); padding:16px; }
+  .ks-size{ margin-top:0; padding-top:14px; border-top:0; }
+  .ks-size > div{ align-items:center; gap:28px; margin:10px 0 0 5px; }
+  .ks .ks-size button{ grid-auto-flow:column; align-items:center; min-height:72px; }
+  .ks-size img{ width:38px; }
+  .ks-acts{ padding:18px 0 8px; }
+}
+.brand-btn:focus-visible, .brand-panel button:focus-visible, .bp-any:focus-within{ outline:2px solid #fff; outline-offset:2px; }
+/* on a computer the whole panel is drawn larger, as far as the window's width and height allow (--u is one of its pixels) */
+@media (min-width:821px){
+  .brand-panel{ --u:clamp(.92px, min(.1vw, (100svh - var(--nav-h) - 28px) / 764), 1.16px);
+    width:min(540px, 40vw); padding:0 calc(54 * var(--u)); gap:calc(18 * var(--u)) calc(24 * var(--u)); }   /* 44 clear above and below, 54 at the sides */
+  .bp-title{ margin:0 calc(-54 * var(--u)); padding:calc(34 * var(--u)) calc(54 * var(--u)) calc(8 * var(--u)); font-size:min(calc(34 * var(--u)), calc((40vw - 178 * var(--u)) / 8.63)); }   /* title to options = options to buttons: 40 */
+  .bp-close{ margin:calc(35 * var(--u)) -16px 0 0; top:calc(35 * var(--u)); min-height:calc(44 * var(--u)); }
+  .bp-f > label, .bp-f > span, .bp-note, .bp-chips button{ font-size:calc(13 * var(--u)); }
+  .bp-f > label, .bp-f > span{ margin-bottom:calc(4 * var(--u)); }
+  .bp-f > input[type="text"]{ padding:calc(5 * var(--u)) 0 calc(6 * var(--u)); font-size:calc(16 * var(--u)); }
+  .brand-sw{ margin-left:calc(-7 * var(--u)); }
+  .brand-sw button, .bp-any{ width:calc(40 * var(--u)); height:calc(40 * var(--u)); }
+  .brand-sw i{ width:calc(25 * var(--u)); height:calc(25 * var(--u)); }
+  .bp-chips{ gap:calc(8 * var(--u)); margin-top:calc(4 * var(--u)); }
+  .bp-chips button{ min-height:calc(40 * var(--u)); }
+  .bp-note{ margin-top:calc(8 * var(--u)); }
+  .bp-link, .bp-hint{ font-size:calc(13 * var(--u)); }
+  .bp-foot{ gap:calc(8 * var(--u)); margin:calc(14 * var(--u)) calc(-54 * var(--u)) 0; padding:calc(8 * var(--u)) calc(54 * var(--u)) calc(44 * var(--u)); }
+  .bp-foot button{ min-height:calc(42 * var(--u)); font-size:calc(14 * var(--u)); }
+}
+@media (prefers-reduced-motion: reduce){ .brand-try, .brand-panel, .brand-try.open .brand-panel, .brand-btn svg{ transition:none; } }
+@media (max-width:820px){
+  .proof, .outd{ padding-left:var(--pad); padding-right:var(--pad); }
+  .proof-head{ grid-template-columns:1fr; row-gap:20px; }
+  .cust-grid, .outd-grid{ grid-template-columns:1fr; }
+  .cust-grid{ row-gap:52px; }
+  .roi-band{ flex-direction:column; align-items:flex-start; }
+  /* phones: under the seals, top right; the panel still opens at the foot of the screen */
+  .brand-try{ left:auto; right:var(--pad); top:calc(var(--nav-h) + 10px + 54px + 26px + 117px + 22px); bottom:auto; width:50px; height:50px; }
+  .brand-lab{ top:calc(100% + 6px); font-size:calc(54px * .0943); }
+  body:has(.brand-try.open) .certs, .brand-try.open .brand-btn{ opacity:0; visibility:hidden; }
+  .brand-panel{ left:auto; top:auto; transform:none; right:var(--pad); bottom:calc(var(--m-cta) + 12px); width:calc(100vw - 2 * var(--pad)); max-height:62svh; padding:0 33px; gap:16px 20px;
+    clip-path:circle(0 at calc(100% - 25px) 0); }
+  .brand-try.open .brand-panel{ clip-path:circle(150% at calc(100% - 25px) 0); }
+  .bp-chips--4{ grid-template-columns:1fr 1fr; }
+  .bp-chips--2{ grid-template-columns:auto auto; }
+  .bp-chips--2 button{ padding:0; font-size:12px; line-height:1.2; }
+  .bp-foot::before{ content:''; position:absolute; left:0; right:0; bottom:100%; height:26px; pointer-events:none; background:linear-gradient(rgba(14,16,19,0), #0e1013); }   /* more to scroll to */
+  .bp-foot{ margin-top:14px; }
+  /* an arrow to tuck the settings away and see the whole kiosk */
+  .bp-min{ display:grid; place-items:center; width:44px; min-height:44px; padding:0; }
+  .bp-title{ line-height:32px; }
+  .bp-min{ grid-column:1 / -1; grid-row:1; justify-self:end; align-self:start; position:sticky; top:16px; z-index:3; margin:16px 28px 0 0; border:0; background:none; color:#fff; cursor:pointer; }
+  .bp-min svg{ transition:transform .25s; }
+  .brand-panel.min .bp-min svg{ transform:rotate(180deg); }
+  .brand-panel.min{ overflow:hidden; }
+  .brand-panel.min .bp-title{ padding-bottom:21px; }
+  .brand-panel.min > :not(.bp-title):not(.bp-min):not(.bp-close){ display:none; }
+}
+/* the smallest phones: a tighter column of seals, clear of the headline */
+@media (max-width:350px){
+  .certs{ width:44px; right:var(--pad); }
+  .certs .seal20{ margin-bottom:12px; }
+  .brand-try{ top:calc(var(--nav-h) + 10px + 44px + 12px + 95px + 12px); width:44px; height:44px; }
+  .brand-lab{ font-size:calc(44px * .0943); }
+}
 </style>
 <link rel="stylesheet" href="talk-modal.css?v=10">
 <link rel="stylesheet" href="pfx-site.css?v=25">
@@ -1310,12 +1524,12 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
 <section class="hero" id="hero" data-cam="0">
   <div class="hero-top">
     <h1 class="display h-hero">
-      <span class="mask-line"><span data-cms="hero.line1" data-cms-label="Hero: Headline line 1" data-cms-max="24">Your Pizzeria</span></span>
+      <span class="mask-line"><span data-cms="hero.line1" data-cms-label="Hero: Headline line 1" data-cms-max="24">Your Pizzeria,</span></span>
       <span class="mask-line"><span data-cms="hero.line2" data-cms-label="Hero: Headline line 2" data-cms-max="24">Now Automated.</span></span>
     </h1>
     <div class="hero-badge" data-rv="up">
       <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 14.5L7.5 9.5L11 13L17.5 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/><path d="M12.8 6H18V11.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg>
-      <span data-cms="hero.badge" data-cms-label="Hero: Badge" data-cms-max="48">500K+ Pizzas Served in Under a Year</span>
+      <span data-cms="hero.badge" data-cms-label="Hero: Badge" data-cms-max="48">500K+ PizzaForno Pizzas Served in Under a Year</span>
     </div>
     <p class="hero-sub body" data-rv="up" data-cms="hero.sub" data-cms-label="Hero: Paragraph" data-cms-max="190">PFX gives independent operators, regional chains, and franchisors
       a white-label pizza vending platform, your recipes, your brand, your pricing, 24/7.</p>
@@ -1327,9 +1541,126 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
 
   <div class="hero-spacer"></div>
 
+  <!-- the brush: opens a panel that restyles the 3-D kiosk (shown by script once the kiosk is ready) -->
+  <div class="brand-try" id="brandTry" hidden>
+    <div class="brand-panel" id="brandPanel" role="group" aria-labelledby="brandTitle">
+      <p class="bp-title" id="brandTitle">Design Your Kiosk</p>
+      <button type="button" class="bp-min" aria-label="Minimize" aria-expanded="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button type="button" class="bp-close" aria-label="Close without saving"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="bp-f bp-wide"><label for="brandName">Name</label>
+        <input id="brandName" type="text" maxlength="16" placeholder="Pizzeria" autocomplete="off" spellcheck="false" aria-describedby="nameNote">
+        <button type="button" class="bp-link bp-addtag">Add tagline</button>
+        <p class="bp-note" id="nameNote" role="status"></p></div>
+      <div class="bp-f bp-wide" id="tagRow" hidden><label for="brandTag">Tagline</label>
+        <input id="brandTag" type="text" maxlength="28" placeholder="That&rsquo;s always open" autocomplete="off" spellcheck="false" aria-describedby="tagNote">
+        <button type="button" class="bp-link bp-notag" aria-label="Remove the tagline">Remove</button>
+        <p class="bp-note" id="tagNote" role="status"></p></div>
+      <div class="bp-f bp-wide"><span>Font</span>
+        <div class="bp-chips bp-chips--3" role="group" aria-label="Font of the name and tagline">
+          <button type="button" data-face="clean" aria-pressed="true">Clean</button>
+          <button type="button" data-face="classic" aria-pressed="false">Classic</button>
+          <button type="button" data-face="playful" aria-pressed="false">Playful</button>
+        </div></div>
+      <div class="bp-f bp-wide"><span>Color</span>
+        <div class="brand-sw" role="group" aria-label="Kiosk color">
+          <button type="button" data-brand="" aria-pressed="true" aria-label="Red" title="Red" style="--c:#c00022"><i></i></button>
+          <button type="button" data-brand="#17704a" aria-pressed="false" aria-label="Green" title="Green" style="--c:#17704a"><i></i></button>
+          <button type="button" data-brand="#1b57a6" aria-pressed="false" aria-label="Blue" title="Blue" style="--c:#1b57a6"><i></i></button>
+          <button type="button" data-brand="#e08a12" aria-pressed="false" aria-label="Orange" title="Orange" style="--c:#e08a12"><i></i></button>
+          <label class="bp-any" title="Pick any color"><input type="color" id="brandAny" value="#6b3fa0" aria-label="Pick any color"><i></i></label>
+        </div></div>
+      <div class="bp-f bp-wide"><span>Your logo</span>
+        <small class="bp-hint" id="logoHint">PNG, 1200 &times; 400 px</small>
+        <button type="button" class="bp-link bp-nologo" aria-label="Remove your logo" hidden>Remove</button>
+        <div class="bp-chips bp-chips--1">
+          <button type="button" class="bp-logo" aria-describedby="logoHint logoNote">Upload an image</button>
+          <input type="file" id="brandLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="Your logo" hidden>
+        </div>
+        <p class="bp-note" id="logoNote" role="status"></p></div>
+      <div class="bp-f bp-wide"><span>Side wrap</span>
+        <small class="bp-hint" id="wrapHint">2600 &times; 2200 px</small>
+        <button type="button" class="bp-link bp-nowrap" aria-label="Remove the side wrap" hidden>Remove</button>
+        <div class="bp-chips bp-chips--2">
+          <button type="button" class="bp-same" aria-pressed="false">Same as name</button>
+          <button type="button" class="bp-wrap" aria-describedby="wrapHint wrapNote">Upload an image</button>
+          <input type="file" id="brandWrap" accept="image/png,image/jpeg,image/webp" aria-label="Side wrap" hidden>
+        </div>
+        <p class="bp-note" id="wrapNote" role="status"></p></div>
+      <div class="bp-f bp-wide"><span>Add</span>
+        <div class="bp-chips bp-chips--4" role="group" aria-label="Add to the kiosk">
+          <button type="button" data-add="awning" aria-pressed="false">Awning</button>
+          <button type="button" data-add="neon" aria-pressed="false">Neon sign</button>
+          <button type="button" data-add="lights" aria-pressed="false">Lights</button>
+          <button type="button" data-add="plants" aria-pressed="false">Planters</button>
+        </div></div>
+      <div class="bp-foot">
+        <button type="button" class="bp-save">Save</button>
+        <button type="button" class="bp-reset">Start over</button>
+        <button type="button" class="arrowlink bp-share" data-cursor><span>Share</span><span class="ar"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span></button>
+        <p class="bp-said" role="status"></p>
+      </div>
+    </div>
+    <dialog class="ks" id="kioskShare" aria-labelledby="ksTitle">
+      <div class="ks-in">
+        <div class="ks-pic"><img alt="Your kiosk, ready to share"></div>
+        <div class="ks-top">
+          <p class="ks-title" id="ksTitle">Share Your Kiosk</p><button type="button" class="ks-link ks-close">Close</button>
+          <p class="ks-tip"></p>
+        </div>
+        <div class="ks-size"><p>Size</p>
+          <div role="group" aria-label="Picture size">
+            <button type="button" data-size="post" aria-pressed="true"><img alt=""><span>Post</span></button>
+            <button type="button" data-size="story" aria-pressed="false"><img alt=""><span>Story</span></button>
+          </div></div>
+        <div class="ks-acts">
+          <button type="button" class="ks-go">Save image</button>
+          <div class="ks-more" hidden>
+            <button type="button" class="ks-save">Save image</button>
+            <button type="button" class="ks-copy">Copy caption</button>
+          </div>
+          <p class="ks-note" role="status"></p>
+        </div>
+      </div>
+    </dialog>
+    <button type="button" class="brand-btn" aria-expanded="false" aria-controls="brandPanel" aria-label="Customize your kiosk" data-cursor>
+      <svg viewBox="336 282 692 692" width="24" height="24" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M571 584 727 742M571 584C558 576 540 576 526 591L358 757 551 951 721 781C732 770 733 755 727 742M571 584 583 571C591 563 602 563 611 569 634 584 662 582 691 564 739 531 763 466 802 420 855 362 909 315 986 305 1000 303 1006 311 1005 324 996 390 964 435 893 503 844 548 776 568 742 630 726 658 728 680 741 700 746 709 746 722 738 731L727 742M509 614 650 754M401 792 450 742M444 833 533 742M496 891 521 867"/></svg><span class="brand-lab">Customize</span>
+    </button>
+  </div>
+</section>
 
+<!-- ============================================================ as seen on -->
+<section class="press" id="press" aria-label="As seen on">
+  <!-- "As Seen On", exactly as on the PFX home page (markup, logos and loop script) -->
+  <div class="seenon" id="case-study">
+    <img class="seenon-mark seenon-mark--top" src="Images/pizzaforno-mark.png?v=2" alt="" aria-hidden="true">
+    <h2 class="seenon-eyebrow">As Seen On</h2>
+    <div class="seenon-card">
+      <img class="seenon-mark" src="Images/pizzaforno-mark.png?v=2" alt="PizzaForno">
 
-
+      <div class="seenon-logos">
+        <div class="seenon-track">
+          <div class="seenon-set">
+            <a class="seenon-press-logo" href="https://www.thrillist.com/news/nation/pizzaforno-is-rolling-out-pizza-making-kiosks" target="_blank" rel="noopener"><img src="Images/press/thrillist.png" alt="Thrillist"></a>
+            <a class="seenon-press-logo" href="https://www.qsrmagazine.com/news/pizzaforno-sees-growth-spurt-in-first-half-of-2024/" target="_blank" rel="noopener"><img src="Images/press/qsr.svg" alt="QSR"></a>
+            <a class="seenon-press-logo" href="https://curiocity.com/pizzaforno-calgary/" target="_blank" rel="noopener"><img src="Images/press/curiocity.svg" alt="Curiocity" class="logo-sm"></a>
+            <a class="seenon-press-logo" href="https://www.ctvnews.ca/kitchener/article/pizza-vending-machine-at-university-of-guelph-goes-viral-thanks-to-pizza-cam/" target="_blank" rel="noopener"><img src="Images/press/ctv.png" alt="CTV News"></a>
+            <a class="seenon-press-logo" href="https://www.vendingtimes.com/news/pizza-vending-at-ontario-university-goes-viral/" target="_blank" rel="noopener"><img src="Images/press/vendingtimes.png" alt="Vending Times"></a>
+            <a class="seenon-press-logo" href="https://retail-insider.com/retail-insider/2020/05/automated-pizza-oven-concept-pizzaforno-plans-to-open-thousands-of-locations/" target="_blank" rel="noopener"><img src="Images/press/retailinsider.png" alt="Retail Insider" class="logo-xl"></a>
+            <a class="seenon-press-logo" href="https://fox40.com/news/local-news/sacramento-county/pizzaforno-vending-machine-california/" target="_blank" rel="noopener"><img src="Images/press/fox40.png" alt="Fox40"></a>
+          </div>
+          <!-- Second copy of the set so the scroll loops seamlessly; filled in by the script below. -->
+          <div class="seenon-set" aria-hidden="true"></div>
+        </div>
+      </div>
+      <script>
+        (function(){
+          var sets = document.querySelectorAll('.seenon-set');
+          sets[1].innerHTML = sets[0].innerHTML;
+          sets[1].querySelectorAll('a').forEach(function(a){ a.tabIndex = -1; });
+        })();
+      </script>
+    </div>
+  </div>
 </section>
 
 <!-- ============================================================ chapter I -->
@@ -1351,7 +1682,7 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
       <div class="gcard" data-cursor><span class="k" data-cms-auto="index">01</span><h3 data-cms-f="title" data-cms-label="Title" data-cms-max="34">Commercial Grade</h3><p data-cms-f="text" data-cms-label="Text" data-cms-max="90">NAMA &amp; UL Certified, Built to Last</p><i class="bar"></i></div>
       <div class="gcard" data-cursor><span class="k" data-cms-auto="index">02</span><h3 data-cms-f="title" data-cms-label="Title" data-cms-max="34">Your Branding</h3><p data-cms-f="text" data-cms-label="Text" data-cms-max="90">Full Custom Wrap With Your Colors, Logo, and Messaging.</p><i class="bar"></i></div>
       <div class="gcard" data-cursor><span class="k" data-cms-auto="index">03</span><h3 data-cms-f="title" data-cms-label="Title" data-cms-max="34">No Franchise Fees</h3><p data-cms-f="text" data-cms-label="Text" data-cms-max="90">Buy the Equipment, Keep the Profits.</p><i class="bar"></i></div>
-      <div class="gcard" data-cursor><span class="k" data-cms-auto="index">04</span><h3 data-cms-f="title" data-cms-label="Title" data-cms-max="34">Customised Recipe Testing</h3><p data-cms-f="text" data-cms-label="Text" data-cms-max="90">Your Pizzas are Tested to Ensure Perfect Baking And Customer Satisfaction.</p><i class="bar"></i></div>
+      <div class="gcard" data-cursor><span class="k" data-cms-auto="index">04</span><h3 data-cms-f="title" data-cms-label="Title" data-cms-max="34">Custom Recipe Testing</h3><p data-cms-f="text" data-cms-label="Text" data-cms-max="90">Your Pizzas are Tested to Ensure Perfect Baking And Customer Satisfaction.</p><i class="bar"></i></div>
       <div class="gcard" data-cursor><span class="k" data-cms-auto="index">05</span><h3 data-cms-f="title" data-cms-label="Title" data-cms-max="34">Your Recipes &amp; Ingredients</h3><p data-cms-f="text" data-cms-label="Text" data-cms-max="90">Your Dough, Sauce, Cheese, Toppings, Completely Made By You.</p><i class="bar"></i></div>
       <div class="gcard" data-cursor><span class="k" data-cms-auto="index">06</span><h3 data-cms-f="title" data-cms-label="Title" data-cms-max="34">Your Pricing &amp; Menu</h3><p data-cms-f="text" data-cms-label="Text" data-cms-max="90">Set Prices, Run Seasonal Specials, Update Remotely.</p><i class="bar"></i></div>
       <div class="gcard" data-cursor><span class="k" data-cms-auto="index">07</span><h3 data-cms-f="title" data-cms-label="Title" data-cms-max="34">Your Operations</h3><p data-cms-f="text" data-cms-label="Text" data-cms-max="90">You Prep, Stock, And Manage On Your Schedule, No Third Party Involvement.</p><i class="bar"></i></div>
@@ -1359,6 +1690,50 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
     </div>
   </div>
 </section>
+
+<!-- ============================================================ proof
+     Real operators, then the ROI calculator. Ordinary page content: the camera
+     waits while it scrolls by (see HOLD in measure()), then the walk goes on. -->
+<div class="proof" id="proof">
+  <section class="proof-sec" id="customers" aria-labelledby="custTitle">
+    <div class="proof-head">
+      <div class="eyebrow">Real Operators</div>
+      <h2 id="custTitle" data-cms="customers.title" data-cms-label="Customers: Heading" data-cms-max="60">Already Open Under Their Own Brands</h2>
+      <a class="arrowlink" href="/testimonials" data-cursor><span>Read Their Stories</span><span class="ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span></a>
+    </div>
+    <div class="cust-grid">
+      <article class="cust">
+        <a class="cust-pic" href="https://youtu.be/STCAMJAnbsk" target="_blank" rel="noopener" aria-label="Watch Pizza 13&rsquo;s story on YouTube" data-cursor>
+          <img src="Images/kiosks/customer-pizza13.jpg" alt="The Pizza 13 Outdoor Kiosk on opening day in Bathurst, New Brunswick" width="1100" height="513" loading="lazy">
+          <span class="cust-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </a>
+        <blockquote>&ldquo;The best way to have more sales is to carry on selling through the night when you&rsquo;re closed. It&rsquo;s like having another restaurant, but not actually having to be there.&rdquo;</blockquote>
+        <h3>Pizza 13</h3>
+        <p class="cust-who">Antoine Attard, Owner</p>
+        <p class="cust-loc">Bathurst, New Brunswick, Canada</p>
+      </article>
+      <article class="cust">
+        <a class="cust-pic" href="https://youtu.be/rpFps0Y71wo" target="_blank" rel="noopener" aria-label="Watch Speedy Pie&rsquo;s story on YouTube" data-cursor>
+          <img src="Images/kiosks/customer-speedypie.jpg" alt="The Speedy Pie Outdoor Kiosk in Bettendorf, Iowa" width="1000" height="913" loading="lazy">
+          <span class="cust-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </a>
+        <blockquote>&ldquo;On the machine side of things, we were overwhelmed. We were restocking the machine 3&ndash;4 times a day. We did 185 pizzas in one day.&rdquo;</blockquote>
+        <h3>Speedy Pie</h3>
+        <p class="cust-who">David &amp; Savannah Necker, Owners</p>
+        <p class="cust-loc">Quad Cities, USA</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="proof-sec roi-band" id="roi" aria-labelledby="roiTitle">
+    <div>
+      <div class="eyebrow">ROI Calculator</div>
+      <h2 id="roiTitle" data-cms="roi.title" data-cms-label="ROI section: Heading" data-cms-max="50">See What a Kiosk Could Earn You</h2>
+      <p data-cms="roi.body" data-cms-label="ROI section: Paragraph" data-cms-max="160">Put in your own prices, sales and costs, and see how long a kiosk could take to pay for itself.</p>
+    </div>
+    <a class="btn-talk" href="/roicalculator" data-cursor>Try the ROI Calculator</a>
+  </section>
+</div>
 
 <!-- ============================================================ chapter II -->
 <section class="sec" id="pathways" data-cam="2">
@@ -1402,7 +1777,7 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
 <!-- ============================================================ chapter III -->
 <section class="sec" id="lessons" data-cam="3">
   <div class="k2-copy" id="k3Copy" aria-hidden="true">
-    <h2 class="k2-title" data-cms="atm.title" data-cms-label="ATM kiosk section: Heading" data-cms-max="48">A Pizzeria in a Fraction of the Space</h2>
+    <h2 class="k2-title" data-cms="atm.title" data-cms-label="ATM kiosk section: Heading" data-cms-max="48">A Pizzeria in&nbsp;a&nbsp;Fraction of&nbsp;the&nbsp;Space</h2>
     <div class="hero-badge">
       <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2v16M3.07 6l13.86 8M3.07 14l13.86-8"/><path d="M7.8 3.4 10 5.2l2.2-1.8M7.8 16.6 10 14.8l2.2 1.8M3.3 8.6l2.75.5-.98 2.6M16.7 11.4l-2.75-.5.98-2.6M3.3 11.4l2.75-.5-.98-2.6M16.7 8.6l-2.75.5.98 2.6"/></g></svg>
       <span data-cms="atm.badge" data-cms-label="ATM kiosk section: Badge" data-cms-max="44">All-Weather Kiosks</span>
@@ -1413,6 +1788,25 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
       <a class="btn-talk" href="/contact" data-talk-trigger data-cursor>Let&rsquo;s Talk!</a>
       <a class="arrowlink" href="/kiosk-atm" data-cursor><span>ATM Kiosk</span><span class="ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span></a>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================ outdoor kiosk -->
+<section class="outd" id="outdoor" aria-labelledby="outTitle">
+  <div class="outd-grid">
+    <div class="outd-copy">
+      <h2 class="k2-title" id="outTitle" data-cms="outdoor.title" data-cms-label="Outdoor kiosk section: Heading" data-cms-max="48">A Pizzeria That Stands On Its Own</h2>
+      <div class="hero-badge">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 9.2 10 3.5l7 5.7M5 8v8.5h10V8M8.4 16.5v-4.6h3.2v4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-cms="outdoor.badge" data-cms-label="Outdoor kiosk section: Badge" data-cms-max="44">Built for Every Season</span>
+      </div>
+      <p class="k2-sub" data-cms="outdoor.sub" data-cms-label="Outdoor kiosk section: Paragraph" data-cms-max="200">The Outdoor Kiosk is freestanding and weatherproof, and fits in about a parking spot. It&rsquo;s the model both Pizza 13 and Speedy Pie run.</p>
+      <div class="hero-ctas">
+        <a class="btn-talk" href="/contact" data-talk-trigger data-cursor>Let&rsquo;s Talk!</a>
+        <a class="arrowlink" href="/kiosk-outdoor" data-cursor><span>Outdoor Kiosk</span><span class="ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span></a>
+      </div>
+    </div>
+    <img class="outd-pic" src="Images/kiosks/outdoor-hero-square.jpg" alt="Speedy Pie&rsquo;s Outdoor Kiosk, standing on its own in a parking lot" width="1000" height="1000" loading="lazy">
   </div>
 </section>
 
@@ -1429,9 +1823,9 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
       <div class="faq-grid">
         <div class="feature-head">
           <div class="eyebrow">Learn More</div>
-          <h2 data-cms="faq.title" data-cms-label="FAQs: Heading" data-cms-max="30">FAQ&rsquo;s</h2>
+          <h2 data-cms="faq.title" data-cms-label="FAQs: Heading" data-cms-max="30">FAQs</h2>
           <p class="sub" data-cms="faq.sub" data-cms-label="FAQs: Subheading" data-cms-max="80">Read Through Some of Our Frequently Asked Questions</p>
-          <a href="/kiosk-outdoor" class="explore-link" data-cursor>Explore Specs
+          <a href="/faq" class="explore-link" data-cursor>See All FAQs
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
           </a>
         </div>
@@ -1465,7 +1859,7 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
             <button type="button" class="faq-q">How long does it take to fulfill an order?
               <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
-            <div class="faq-a"><p>As each kiosk is custom-built to order, the minimum lead time for fulfilment is approximately 3 weeks. This allows us the time needed to manufacture and prepare your kiosk before delivery.</p></div>
+            <div class="faq-a"><p>As each kiosk is custom-built to order, the minimum lead time for fulfillment is approximately 3 weeks. This allows us the time needed to manufacture and prepare your kiosk before delivery.</p></div>
           </div>
       </div>
       </div>
@@ -1475,39 +1869,6 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
 
 <!-- ============================================================ footer -->
 <footer class="foot" data-cam="4">
-  <div class="foot-grid">
-    <!-- "As Seen On", exactly as on the PFX home page (markup, logos and loop script) -->
-    <div class="seenon" id="case-study">
-      <img class="seenon-mark seenon-mark--top" src="Images/pizzaforno-mark.png?v=2" alt="" aria-hidden="true">
-      <h2 class="seenon-eyebrow">As Seen On</h2>
-      <div class="seenon-card">
-        <img class="seenon-mark" src="Images/pizzaforno-mark.png?v=2" alt="PizzaForno">
-
-        <div class="seenon-logos">
-          <div class="seenon-track">
-            <div class="seenon-set">
-              <a class="seenon-press-logo" href="https://www.thrillist.com/news/nation/pizzaforno-is-rolling-out-pizza-making-kiosks" target="_blank" rel="noopener"><img src="Images/press/thrillist.png" alt="Thrillist"></a>
-              <a class="seenon-press-logo" href="https://www.qsrmagazine.com/news/pizzaforno-sees-growth-spurt-in-first-half-of-2024/" target="_blank" rel="noopener"><img src="Images/press/qsr.svg" alt="QSR"></a>
-              <a class="seenon-press-logo" href="https://curiocity.com/pizzaforno-calgary/" target="_blank" rel="noopener"><img src="Images/press/curiocity.svg" alt="Curiocity" class="logo-sm"></a>
-              <a class="seenon-press-logo" href="https://www.ctvnews.ca/kitchener/article/pizza-vending-machine-at-university-of-guelph-goes-viral-thanks-to-pizza-cam/" target="_blank" rel="noopener"><img src="Images/press/ctv.png" alt="CTV News"></a>
-              <a class="seenon-press-logo" href="https://www.vendingtimes.com/news/pizza-vending-at-ontario-university-goes-viral/" target="_blank" rel="noopener"><img src="Images/press/vendingtimes.png" alt="Vending Times"></a>
-              <a class="seenon-press-logo" href="https://retail-insider.com/retail-insider/2020/05/automated-pizza-oven-concept-pizzaforno-plans-to-open-thousands-of-locations/" target="_blank" rel="noopener"><img src="Images/press/retailinsider.png" alt="Retail Insider" class="logo-xl"></a>
-              <a class="seenon-press-logo" href="https://fox40.com/news/local-news/sacramento-county/pizzaforno-vending-machine-california/" target="_blank" rel="noopener"><img src="Images/press/fox40.png" alt="Fox40"></a>
-            </div>
-            <!-- Second copy of the set so the scroll loops seamlessly; filled in by the script below. -->
-            <div class="seenon-set" aria-hidden="true"></div>
-          </div>
-        </div>
-        <script>
-          (function(){
-            var sets = document.querySelectorAll('.seenon-set');
-            sets[1].innerHTML = sets[0].innerHTML;
-            sets[1].querySelectorAll('a').forEach(function(a){ a.tabIndex = -1; });
-          })();
-        </script>
-      </div>
-    </div>
-  </div>
   <!-- the PFX site's footer: logo and socials on the left, links and legal on the right.
        Its "#" placeholder links point at #top here, which is where "#" lands anyway
        (a bare "#" trips the page's in-page link handler). -->
@@ -1549,9 +1910,9 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
 <div class="certs" id="certs"><svg class="seal20" viewBox="0 0 327.13 327.59" role="img" aria-label="Operating since 20+ years" fill="#fff" font-family="Inter, system-ui, sans-serif"><g font-size="30" font-weight="600"><text transform="translate(22.27 105.86) rotate(-57.55)">O</text><text transform="translate(37.89 82.41) rotate(-47.63)">P</text><text transform="translate(54.77 64.59) rotate(-38.61)">E</text><text transform="translate(73.26 50.28) rotate(-29.52)">R</text><text transform="translate(94.92 38.41) rotate(-19.7)">A</text><text transform="translate(118.01 30.44) rotate(-10.78)">T</text><text transform="translate(142.82 26.44) rotate(-3.45)">I</text><text transform="translate(156.72 25.76) rotate(.76)">N</text><text transform="translate(184.65 26.39) rotate(10.46)">G</text><text transform="translate(224.07 36.28) rotate(25.41)">S</text><text transform="translate(246.21 47.58) rotate(32.72)">I</text><text transform="translate(257.75 54.84) rotate(40.58)">N</text><text transform="translate(278.61 73.35) rotate(50.94)">C</text><text transform="translate(295.32 94.88) rotate(60.49)">E</text></g><text transform="translate(69.89 184)" font-size="98.63" font-weight="700">20+</text><text transform="translate(89.25 245.18)" font-size="35" font-weight="600" letter-spacing="7">YEARS</text><path d="M5.7,141.65c-1.4,8.48-2.15,17.18-2.15,26.05,0,87.48,70.91,158.39,158.39,158.39s158.39-70.91,158.39-158.39c0-8.87-.74-17.58-2.15-26.05" fill="none" stroke="#fff" stroke-width="2.98"/></svg><img src="assets/cert-badge.png" alt="Built to last: NAMA Certified and UL Listed, tested and proven" width="321" height="693"></div>
 
 <script src="assets/three.min.js"></script>
-<script src="assets/kiosk-photo.js?v=3"></script>
-<script src="assets/kiosk-indoor-photo.js?v=7"></script>
-<script src="assets/kiosk-atm-photo.js?v=7"></script>
+<script src="assets/kiosk-photo.js?v=4"></script>
+<script src="assets/kiosk-indoor-photo.js?v=8"></script>
+<script src="assets/kiosk-atm-photo.js?v=8"></script>
 <script>
 /* =====================================================================
    PFX — the campus walk, rendered live in WebGL.
@@ -1665,53 +2026,6 @@ function normalFromHeight(hc, strength) {
 
 /* ------------------------------------------------------- 2 · surfaces */
 /* long, wet, board-formed concrete — the sanctuary walls */
-function texWall() {
-  const W = 1024, H = 1024;
-  const c = cvs(W, H), x = c.getContext('2d');
-  x.fillStyle = '#10161a'; x.fillRect(0, 0, W, H);
-
-  /* mottling */
-  x.globalCompositeOperation = 'overlay'; x.globalAlpha = .82;
-  x.drawImage(fbmCanvas(W, H, 41, 6, 3, 1), 0, 0);
-  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
-
-  /* board-form seams every sixth */
-  const rnd = mulberry32(7);
-  for (let i = 1; i < 6; i++) {
-    const y = (H / 6) * i;
-    x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0, y - 1.5, W, 3);
-    x.fillStyle = 'rgba(190,205,205,.05)'; x.fillRect(0, y + 2, W, 2);
-  }
-  /* form-tie dimples */
-  for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) {
-    const cx2 = (W / 4) * (j + .5) + (rnd() - .5) * 14, cy = (H / 6) * (i + .5);
-    const g = x.createRadialGradient(cx2, cy, 1, cx2, cy, 11);
-    g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.7, 'rgba(0,0,0,.18)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = g; x.beginPath(); x.arc(cx2, cy, 11, 0, TAU); x.fill();
-  }
-  /* rain streaks running the full height */
-  for (let i = 0; i < 190; i++) {
-    const sx = rnd() * W, w = .6 + rnd() * 3.4, top = rnd() * H * .5, len = H * (.4 + rnd() * .7);
-    const g = x.createLinearGradient(0, top, 0, top + len);
-    const dark = rnd() > .45;
-    g.addColorStop(0, 'rgba(0,0,0,0)');
-    g.addColorStop(.25, dark ? 'rgba(0,0,0,.20)' : 'rgba(170,195,200,.045)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = g; x.fillRect(sx, top, w, len);
-  }
-  /* fine tooth */
-  x.globalAlpha = .16; x.globalCompositeOperation = 'overlay';
-  x.drawImage(fbmCanvas(512, 512, 91, 3, 128, 1.4), 0, 0, W, H);
-  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
-
-  /* height for the normal map: seams + streaks only */
-  const h = cvs(W, H), hx = h.getContext('2d');
-  hx.fillStyle = '#808080'; hx.fillRect(0, 0, W, H);
-  hx.globalAlpha = .5; hx.drawImage(fbmCanvas(W, H, 41, 5, 6, 1), 0, 0); hx.globalAlpha = 1;
-  for (let i = 1; i < 6; i++) { hx.fillStyle = '#2a2a2a'; hx.fillRect(0, (H / 6) * i - 2, W, 4); }
-  return { map: c, normal: normalFromHeight(h, 2.0) };
-}
-
 /* wet slate paving — big slabs, tight joints, standing water */
 function texFloor() {
   const W = 1024, H = 1024;
@@ -1742,13 +2056,7 @@ function texFloor() {
     hx.beginPath(); hx.moveTo(i * S, 0); hx.lineTo(i * S, H); hx.stroke();
     hx.beginPath(); hx.moveTo(0, i * S); hx.lineTo(W, i * S); hx.stroke();
   }
-  /* roughness: mostly glass, drier patches where the rain missed */
-  const r = cvs(512, 512), rx = r.getContext('2d');
-  rx.fillStyle = '#1c1c1c'; rx.fillRect(0, 0, 512, 512);
-  rx.globalAlpha = .95; rx.globalCompositeOperation = 'lighten';
-  rx.drawImage(fbmCanvas(512, 512, 77, 4, 3, 1.5), 0, 0);
-  rx.globalAlpha = 1; rx.globalCompositeOperation = 'source-over';
-  return { map: c, normal: normalFromHeight(h, 1.5), rough: r };
+  return { map: c, normal: normalFromHeight(h, 1.5) };
 }
 
 /* --------------------------------------------------------- timber · cedar
@@ -2710,6 +3018,7 @@ const PERF = { scale: 1, acc: 0, n: 0, rose: false, locked: qs('adapt', '1') ===
 function initGL() {
   if (qs('nogl', '0') !== '0' || !window.THREE) throw new Error('webgl disabled');
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !WANT_POST, alpha: false, powerPreference: 'high-performance' });
+  renderer.debug.checkShaderErrors = qs('debug', '0') !== '0';   /* reading every shader's log stalls the load; ?debug=1 turns it back on */
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, DPR_CAP));
   /* updateStyle stays on: the stylesheet sizes the canvas at 100% of the
      initial containing block, which is the very box that runs wide on a
@@ -2933,7 +3242,8 @@ function mergeGeos(list) {
 /* ========================================================== 5 · the world */
 const WORLD = {};
 const K2 = (() => { const el = document.getElementById('k2Copy'); return el ? { el: el, k: -1 } : null; })();
-const INQ = document.getElementById('inquiry');
+const INQ = document.getElementById('outdoor') || document.getElementById('inquiry');   /* the first section after the ATM kiosk */
+const PROOF = document.getElementById('proof');
 const TK = (() => { const el = document.getElementById('tkCopy'); return el ? { el: el, k: -1 } : null; })();
 const GATE_CARDS = document.querySelector('#gate .gate-cards');
 const K3 = (() => { const el = document.getElementById('k3Copy'); return el ? { el: el, k: -1 } : null; })();                 /* named handles the page can animate */
@@ -2950,13 +3260,6 @@ const STAIR_W   = 8.4;
 const HALL_Z    = -44;            /* the hall's centre line                   */
 
 function buildShell() {
-  const wallT = texWall();
-  const wallMap = tx(wallT.map, { wrap: THREE.RepeatWrapping, repeat: [4, 1.4] });
-  const wallNrm = tx(wallT.normal, { wrap: THREE.RepeatWrapping, repeat: [4, 1.4], srgb: false });
-  const wallMat = new THREE.MeshStandardMaterial({
-    map: wallMap, normalMap: wallNrm, normalScale: new THREE.Vector2(.85, .85),
-    roughness: .78, metalness: .05, color: 0x525c60
-  });
   /* The court used to be a roofless box. It is now an open mountain approach:
      nothing encloses the frame but the night, the ridge and the fog. */
 
@@ -2994,18 +3297,6 @@ function buildShell() {
   /* campus paving: the same limestone as the steps, a shade darker */
   const floorMat = surface(lib('limestone', () => texStone(211, { base: [214, 207, 192], moss: 0, relief: 1.4 })),
     [40, 40], { color: 0x2c2c2d, normal: .25, metalness: 0 });
-  const nightFloor = new THREE.MeshStandardMaterial({
-    map: tx(fT.map, { wrap: THREE.RepeatWrapping, repeat: [7, 7], aniso: 16 }),
-    normalMap: tx(fT.normal, { wrap: THREE.RepeatWrapping, repeat: [7, 7], srgb: false, aniso: 16 }),
-    roughnessMap: tx(fT.rough, { wrap: THREE.RepeatWrapping, repeat: [3.4, 3.4], srgb: false }),
-    normalScale: new THREE.Vector2(.30, .30),
-    /* The court used to carry a planar mirror and this was tuned to feed it —
-       near-polished, and metal enough to hold a reflection. With the mirror
-       gone those numbers only made the paving read as sheet metal, so it goes
-       back to being wet stone: rough, barely metallic, and lit rather than
-       reflecting. */
-    roughness: .74, metalness: .06, color: 0x69757a
-  });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), floorMat);
   floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -18); floor.receiveShadow = true;
   scene.add(floor);
@@ -3753,11 +4044,13 @@ function renderReflection(layer, Y, floorMat) {
   REFL.tm.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(v.projectionMatrix).multiply(v.matrixWorldInverse);
   renderOffscreen(REFL.rt, v, null);
 }
-/* the kiosk's silhouette from the main camera, for the depth of field */
+/* the kiosk's silhouette from the main camera, for the depth of field. At the frame's own
+   size and multisampled: the composite cuts the kiosk out with it, so any step in it shows
+   as a jagged roofline. One flat channel and no depth, so it stays cheap */
 const MASK = { rt: null, mat: new THREE.MeshBasicMaterial({ color: 0xffffff }), cam: null };
 function renderMask(layer) {
-  const w = Math.max(2, POST.scene.width >> 1), h = Math.max(2, POST.scene.height >> 1);
-  if (!MASK.rt) MASK.rt = new THREE.WebGLRenderTarget(w, h);
+  const w = Math.max(2, POST.scene.width), h = Math.max(2, POST.scene.height);
+  if (!MASK.rt) MASK.rt = new THREE.WebGLRenderTarget(w, h, { format: THREE.RedFormat, depthBuffer: false, samples: POST.scene.samples });
   else if (MASK.rt.width !== w || MASK.rt.height !== h) MASK.rt.setSize(w, h);
   const keep = camera.layers.mask; camera.layers.set(layer);
   renderOffscreen(MASK.rt, camera, MASK.mat);
@@ -3783,17 +4076,108 @@ const KIOSK_NOISE =
   '  return mix(mix(mix(h3_(i), h3_(i + vec3(1,0,0)), f.x), mix(h3_(i + vec3(0,1,0)), h3_(i + vec3(1,1,0)), f.x), f.y),\n' +
   '             mix(mix(h3_(i + vec3(0,0,1)), h3_(i + vec3(1,0,1)), f.x), mix(h3_(i + vec3(0,1,1)), h3_(i + vec3(1,1,1)), f.x), f.y), f.z); }\n';
 const kioskMatBase = (...a) => kioskMat(...a);
+/* the hero kiosk's brand colour: w = 1 turns every red in its wrap (lettering
+   and shading included, by how bright it is) into rgb; whites, steel and the
+   lightbox have no red cast and stay as they are */
+const BRAND = { uBrand: { value: new THREE.Vector4(0, 0, 0, 0) }, uLed: { value: 0 }, uWrapOn: { value: 0 } };
+const BRAND_GLSL = ' float rd_ = smoothstep(.45, .75, (c.r - max(c.g, c.b)) / max(c.r, .001));\n' +
+  ' float wr_ = 0.0;\n' +   /* 1 where the visitor's own wrap covers the face */
+  ' if (uBrand.w > 0.0) { float lo = min(c.g, c.b);\n' +
+  '   c.rgb = mix(c.rgb, uBrand.rgb * (c.r / .80) + lo * .25, rd_ * uBrand.w); }\n';
+const KIOSK_FN =
+  /* a joint between two panels: a dark hairline with a faint lit lip */
+  'void seam_(inout vec3 c, float d, float px_){ c *= 1.0 - .70 * (1.0 - smoothstep(.0028, .0028 + px_, abs(d)));\n' +
+  '  c *= 1.0 + .22 * (1.0 - smoothstep(.002, .002 + px_, abs(d + .007 + px_))); }\n' +
+  /* checker-plate tread */
+  'float tread_(vec2 q){ q /= .030; vec2 i = floor(q), f = fract(q) - .5; float s = mod(i.x + i.y, 2.0) * 2.0 - 1.0;\n' +
+  '  return 1.0 - smoothstep(.6, 1.15, length(vec2((f.x + s * f.y) / .60, (f.x - s * f.y) / .17))); }\n' +
+  /* the surroundings a glossy face mirrors: night sky over a dark ground, one big
+     softbox high on the left and a narrow one on the right; b blurs them */
+  'vec3 env_(vec3 R, float b){ vec3 e = mix(vec3(.010, .011, .013), vec3(.050, .062, .085), smoothstep(-.25 - b, .55 + b, R.y));\n' +
+  '  float a = smoothstep(-b - .02, b + .02, .34 - abs(R.x + .50)) * smoothstep(-b - .02, b + .02, .26 - abs(R.y - .46)) * step(0.0, R.z + .4);\n' +
+  '  float s = smoothstep(-b - .02, b + .02, .13 - abs(R.z - .30)) * smoothstep(-b - .02, b + .02, .42 - abs(R.y - .40)) * step(0.0, R.x);\n' +
+  '  return e + vec3(1.0, .97, .92) * 1.5 * a + vec3(.80, .90, 1.0) * .75 * s; }\n';
+
+/* Light for the hero kiosk, worked in linear light in kiosk space (metres):
+     key    a large soft lamp up to the front left, with real shadows: the roof's
+            overhang, and the alcove's own frame, whose edges soften with distance
+     fill   a weaker, cooler one off to the right, for the long wall
+     sky    a little ambient from above and off the ground, darkened in corners,
+            under the eaves and at the foot (ambient occlusion)
+     sign   ORDER HERE, as a small warm panel of light inside the alcove
+     screen the display's own cool glow
+   then a satin coat over the wrap that mirrors the surroundings (env_). Faces already past 1.0 are lit signs: left alone. */
+const heroLight = d => { const f = v => v.toFixed(5), W2 = d.W / 2, D2 = d.D / 2, XI = W2 - d.POST, ZB = D2 - d.A, RX = W2 + d.S, ZF = D2 + d.F, X0 = XI;
+  const SX = -X0 + .21 * 2 * X0, SY = d.FLOOR + .886 * (d.CEIL - d.FLOOR), TX = -X0 + .262 * 2 * X0, TY = d.FLOOR + .631 * (d.CEIL - d.FLOOR);
+  return ' if (max(c.r, max(c.g, c.b)) < 1.02) {\n' +
+  '   vec3 A_ = pow(max(c.rgb, 0.0), vec3(2.2)); A_ = max(mix(vec3(dot(A_, vec3(.3, .5, .2))), A_, 1.0 + .26 * rd_), 0.0); if (uBrand.w < .5) A_.b += .018 * A_.r * rd_; vec3 V = normalize(vV), L_ = vec3(0.0);\n' +
+  '   bool rf = p.y > ' + f(d.BODY) + ' + .0005;\n' +
+  '   bool inA = !rf && abs(p.x) < ' + f(XI + .004) + ' && p.z > ' + f(ZB - .02) + ' && p.z < ' + f(D2 - .004) + ' && p.y > ' + f(d.FLOOR - .02) + ';\n' +
+  '   float coat = max(rd_, wr_);\n' +
+  '   float stl = (p.y < ' + f(d.FLOOR + .004) + ' && p.y > .0 && p.z > ' + f(ZB) + ' && abs(p.x) < ' + f(XI) + ') ? 1.0 - rd_ : 0.0;\n' +
+  /* a surface is never dead flat: a slow ripple and a fine peel, seen only in the reflections */
+  '   vec3 m = normalize(n + sin(p.yzx * 5.3 + 1.7 * sin(p.zxy * 3.1)) * .011 + (vn3_(p * 60.0) - .5) * .014);\n' +
+  /* key, and what stands in its way */
+  '   vec3 k = vec3(-2.7, 4.1, 5.4) - p; float kd = length(k); k /= kd; float sh = 1.0;\n' +
+  '   if (!rf && k.z > .01) {\n' +
+  '     if (inA) { float t = (' + f(D2) + ' - p.z) / k.z; vec3 h = p + k * t; float w = .012 + .13 * t;\n' +
+  '       sh *= smoothstep(-w, w, ' + f(XI) + ' - h.x) * smoothstep(-w, w, h.x + ' + f(XI) + ') * smoothstep(-w, w, ' + f(d.CEIL) + ' - h.y); }\n' +
+  '     float t = max(' + f(ZF) + ' - p.z, 0.0) / k.z; float w = .012 + .12 * t; sh *= smoothstep(-w, w, ' + f(d.BODY) + ' - (p.y + k.y * t)); }\n' +
+  '   L_ += vec3(1.0, .975, .95) * 44.0 / (kd * kd) * max(dot(n, k), 0.0) * sh;\n' +
+  /* fill */
+  '   vec3 q = vec3(5.6, 3.1, -.9) - p; float qd = length(q); q /= qd; float fs = inA ? .25 : 1.0;\n' +
+  '   if (!rf && n.x > .5 && !inA) { float t = (' + f(RX) + ' - p.x) / q.x; float w = .02 + .30 * t; fs *= mix(.25, 1.0, smoothstep(-w, w, ' + f(d.BODY) + ' - (p.y + q.y * t))); }\n' +
+  '   L_ += vec3(.93, .97, 1.06) * 16.0 / (qd * qd) * max(dot(n, q), 0.0) * fs;\n' +
+  /* ambient, occluded */
+  '   float ao = 1.0;\n' +
+  '   if (inA) { if (abs(n.x) < .5) ao *= 1.0 - .50 * exp(-(' + f(XI) + ' - abs(p.x)) / .14); if (n.y < .5) ao *= 1.0 - .45 * exp(-(p.y - ' + f(d.FLOOR) + ') / .16);\n' +
+  '     if (n.y > -.5) ao *= 1.0 - .55 * exp(-(' + f(d.CEIL) + ' - p.y) / .18); if (n.z < .5) ao *= 1.0 - .50 * exp(-(p.z - ' + f(ZB) + ') / .15);\n' +
+  '     ao *= mix(.42, .95, smoothstep(' + f(ZB) + ', ' + f(D2) + ', p.z)); }\n' +
+  '   else if (!rf) { ao *= 1.0 - .55 * exp(-max(p.y, 0.0) / .13); ao *= 1.0 - .50 * exp(-(' + f(d.BODY) + ' - p.y) / .13); }\n' +
+  '   vec3 amb = mix(vec3(.050, .046, .042), vec3(.115, .135, .175), n.y * .5 + .5) * ao;\n' +
+  '   L_ = L_ * mix(1.0, ao, .45) + amb;\n' +
+  /* the sign and the screen */
+  '   if (p.z > ' + f(ZB - .001) + ' && !rf && (inA || n.z < .5)) {\n' +
+  '     vec3 o = vec3(clamp(p.x, ' + f(SX - .33) + ', ' + f(SX + .33) + '), clamp(p.y, ' + f(SY - .07) + ', ' + f(SY + .07) + '), ' + f(ZB + .07) + ') - p; float l2 = dot(o, o); vec3 u = o / sqrt(l2 + 1e-5);\n' +
+  '     L_ += vec3(1.0, .70, .40) * .115 * (max(dot(n, u), 0.0) * .9 + .1) / (l2 + .050) * (n.z > .5 ? .55 : 1.0);\n' +
+  '     if (inA) L_ += vec3(1.0, .80, .58) * .95 * (max(dot(n, u), 0.0) * .7 + .3) / (l2 * .7 + .46) * (n.x > .5 ? 1.7 : n.z > .5 ? .45 : 1.0);\n' +   /* its wider wash, strongest on the panel beside it */
+  '     o = vec3(' + f(TX) + ', ' + f(TY) + ', ' + f(ZB + .05) + ') - p; l2 = dot(o, o); u = o / sqrt(l2 + 1e-5);\n' +
+  '     L_ += vec3(.72, .86, 1.0) * .040 * max(dot(n, u), 0.0) / (l2 + .06); }\n' +
+  /* the coat */
+  '   float nv = max(dot(m, V), 0.0), fr = pow(1.0 - nv, 5.0); vec3 H = normalize(k + V), R = reflect(-V, m);\n' +
+  '   float e = mix(26.0, 60.0, stl); vec3 F = mix(vec3(mix(.040, .005, coat)), A_ * 1.1 + .10, stl * .8); F += (1.0 - F) * fr * mix(.28, .05, coat);\n' +
+  '   vec3 sp = F * pow(max(dot(m, H), 0.0), e) * (e + 8.0) / 25.0 * 26.0 / (kd * kd) * max(dot(n, k), 0.0) * sh;\n' +
+  '   sp += F * env_(R, mix(.42, .22, stl)) * (inA ? .30 : 1.0) * mix(1.0, ao, .8) * mix(1.0, .35, coat);\n' +
+  '   vec3 o = A_ * L_ * (1.0 + .85 * wr_) * (1.0 + .05 * (vn3_(p * 5.0) - .5)) + sp;\n' +
+  /* eased outer corners catch a little light */
+  '   float bd = 1.0; if (!rf && !inA) { if (abs(n.x) > .5) bd = min(' + f(D2) + ' - abs(p.z), 1.0); else if (abs(n.z) > .5) bd = ' + f(W2) + ' - abs(p.x); }\n' +
+  '   o += (A_ * .55 + .02) * (1.0 - smoothstep(.003, .016, bd)) * (.25 + .75 * sh) * smoothstep(0.0, .5, p.y);\n' +
+  '   if (uLed > 0.0 && !rf && !inA) o += A_ * 1.1 * uLed * exp(-(' + f(d.BODY) + ' - p.y) / .30);\n' +
+  /* exposure with a soft shoulder, back to display values */
+  '   o *= 1.30; o = o * (1.0 + o * .12) / (1.0 + o * .30); c.rgb = pow(o, vec3(1.0 / 2.2)); }\n'; };
+/* the few joints a built unit shows: the service door, the roof's metal edge,
+   and the step's tread plate. The walls themselves are seamless. */
+const kioskDetail = d => { const f = v => v.toFixed(5), D2 = d.D / 2, XI = d.W / 2 - d.POST, ZB = D2 - d.A, ZF = D2 + d.F;
+  return ' { float px_ = max(length(fwidth(p)) * .7, 1e-5);\n' +
+  '   if (n.z > .5 && p.z > ' + f(ZB - .001) + ' && p.z < ' + f(ZB + .004) + ') { vec2 o = abs(vec2(p.x + ' + f(XI) + ', p.y - ' + f(d.FLOOR) + ') - vec2(1.385, .80)) - vec2(.315, .785); seam_(c.rgb, max(o.x, o.y), px_); }\n' +
+  '   if (p.y > ' + f(d.BODY) + ' + .0005 && abs(n.y) < .5) { float tp = ' + f(d.TOP) + ' + ' + f(d.HB - d.TOP) + ' * (' + f(ZF) + ' - p.z) / ' + f(d.D + d.F + d.B) + ' - p.y;\n' +
+  '     if (tp < .013) c.rgb *= 1.18; else c.rgb *= 1.0 - .40 * (1.0 - smoothstep(.0, .012, tp - .013));\n' +
+  '     c.rgb *= 1.0 - .35 * (1.0 - smoothstep(.0, .020, p.y - ' + f(d.BODY) + ')); }\n' +
+  '   if (p.y < ' + f(d.FLOOR + .004) + ' && (n.z > .5 ? p.x > ' + f(22 / d.PXM - d.W / 2) + ' && p.x < ' + f((d.HOLE_R || 573) / d.PXM - d.W / 2) + ' : abs(p.x) < ' + f(XI) + ') && p.z > ' + f(ZB) + ') { float t = tread_(n.z > .5 ? p.xy : p.xz) * (1.0 - smoothstep(.010, .022, px_));\n' +
+  '     c.rgb *= .74 + .30 * t; }\n' +
+  ' }\n'; };
 /* opt.lit: a block of GLSL (from kioskLight) that lights the face; it runs
    after the face's colour and before any rim line, and gets the view
    direction in kiosk space as vV */
 function kioskMat(maps, body, o) {
   o = o || {};
-  if (o.lit) {
-    const r = body.indexOf(RIM);
-    body = r < 0 ? body + '\n' + o.lit : body.slice(0, r) + '\n' + o.lit + body.slice(r);
+  {
+    const add = '\n' + (o.brand ? BRAND_GLSL + (o.wrap || '') : '') + (o.lit || '') + (o.brand ? o.detail || '' : ''), r = body.indexOf(RIM);
+    body = r < 0 ? body + add : body.slice(0, r) + add + body.slice(r);
   }
   const uniforms = {};
   Object.keys(maps).forEach(k => { uniforms[k] = { value: maps[k] }; });
+  if (o.brand) Object.assign(uniforms, BRAND);
   return new THREE.ShaderMaterial({
     uniforms: uniforms,
     vertexShader: 'varying vec3 vP; varying vec3 vN; varying vec3 vV;\nvoid main(){ vP = position; vN = normal;\n' +
@@ -3803,7 +4187,7 @@ function kioskMat(maps, body, o) {
       ' gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     extensions: { derivatives: true },                                /* fwidth, for the rim line */
     fragmentShader: Object.keys(maps).map(k => 'uniform sampler2D ' + k + ';').join('\n') +
-      '\nvarying vec3 vP; varying vec3 vN; varying vec3 vV;\n' + (o.lit ? KIOSK_NOISE : '') +
+      '\nvarying vec3 vP; varying vec3 vN; varying vec3 vV;\n' + (o.brand ? 'uniform vec4 uBrand; uniform float uLed, uWrapOn;\n' : '') + (o.lit ? KIOSK_NOISE : '') + (o.brand ? KIOSK_FN : '') +
       'void main(){ vec3 p = vP; vec3 n = normalize(vN); vec4 c;\n' + body +
       (o.cutout ? '\n if (c.a < 0.5) discard;' : '') + '\n gl_FragColor = vec4(c.rgb * 0.78, 0.0); }',
     side: o.side || THREE.FrontSide
@@ -3912,7 +4296,7 @@ function pizzaArt(i) {
 }
 function kioskScreen(CW, CH) {                                  /* canvas size: match the screen's shape */
   const base = cvs(CW, CH), c = cvs(CW, CH), x = c.getContext('2d');
-  let b = base.getContext('2d');
+  let b = base.getContext('2d'), logo = 'Your Pizzeria';
   const tall = CW / CH < .8, COLS = CW / CH > 1.1 ? 4 : 3, SHOWN = COLS * 2;
   const tex = new THREE.CanvasTexture(c);
   tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = Math.min(8, maxAniso);   /* fine print, seen small: mipmaps keep it from shimmering */
@@ -3956,9 +4340,9 @@ function kioskScreen(CW, CH) {                                  /* canvas size: 
     b.fillStyle = '#fff'; rr(b, G, G, LW, HH, U); b.fill();
     b.strokeStyle = '#3a3c40'; b.lineWidth = Math.max(1, .22 * U); rr(b, G + .6 * U, G + .6 * U, LW - 1.2 * U, HH - 1.2 * U, .7 * U); b.stroke();
     b.textAlign = 'center'; b.textBaseline = 'middle'; b.fillStyle = INK;
-    let fs = 5.6 * U; b.font = 'italic 600 ' + fs + 'px Georgia, serif';
-    const lw = b.measureText('Your Pizzeria').width, lm = LW - 4 * U; if (lw > lm) { fs *= lm / lw; b.font = 'italic 600 ' + fs + 'px Georgia, serif'; }
-    b.fillText('Your Pizzeria', G + LW / 2, G + HH * .52);
+    let fs = 5.6 * U; b.font = '700 ' + fs + FONT;
+    const lw = b.measureText(logo).width, lm = LW - 4 * U; if (lw > lm) { fs *= lm / lw; b.font = '700 ' + fs + FONT; }
+    b.fillText(logo, G + LW / 2, G + HH * .52);
     /* happy-hour banner, pizzas running off its right end */
     b.save(); rr(b, BX, G, BW, HH, U); b.clip(); slate(BX, G, BW, HH);
     for (let k = 0; k < 3; k++) pie(LIST[k + 1], BX + BW * (.74 + k * .15), G + HH * (k % 2 ? .3 : .72), HH * .52);
@@ -4045,7 +4429,8 @@ function kioskScreen(CW, CH) {                                  /* canvas size: 
   paintBase(); draw(0);
   /* set again once the page's own face has arrived */
   if (document.fonts && document.fonts.load) Promise.all(['500', '600', '700', '800'].map(w => document.fonts.load(w + ' 20px Inter'))).then(() => { paintBase(); state = ''; draw(0); }, () => {});
-  return { tex: tex, canvas: c, tick(now) { draw(now / 1000); } };
+  return { tex: tex, canvas: c, tick(now) { draw(now / 1000); },
+    name(s) { logo = s || 'Your Pizzeria'; paintBase(); state = ''; } };
 }
 
 /* Product lighting for the hero kiosk. Its faces are the render's own pixels,
@@ -4106,9 +4491,127 @@ function kioskLight(d) {
     '       c.rgb += base * vec3(1.0, .75, .5) * spill + vec3(.22, .14, .07) * spill * .5; }\n' +
     '   } }\n';
 }
+/* many small parts as one mesh (position and normal only, which is all kioskMat reads) */
+function mergeGeo(list) {
+  const P = [], N = [];
+  list.forEach(q => { const t = q.index ? q.toNonIndexed() : q; P.push(t.attributes.position.array); N.push(t.attributes.normal.array); });
+  const join = a => { const o = new Float32Array(a.reduce((n, v) => n + v.length, 0)); let k = 0; a.forEach(v => { o.set(v, k); k += v.length; }); return o; };
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(join(P), 3)); out.setAttribute('normal', new THREE.BufferAttribute(join(N), 3));
+  return out;
+}
+const boxAt = (w, h, dp, x, y, z) => new THREE.BoxGeometry(w, h, dp).translate(x, y, z);
+/* a round bar from a to b */
+function barAt(a, b, rad, seg) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), L = A.distanceTo(B);
+  return new THREE.CylinderGeometry(rad, rad, L, seg || 12).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()))
+    .translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2);
+}
+/* the fittings a real unit carries: the service door's pull handle, lock and
+   hinges, two vents above the screen, the camera and the speaker */
+function kioskHardware(g, d, kioskMat) {
+  const XI = d.W / 2 - d.POST, D2 = d.D / 2, zW = D2 - d.A + .002, FL = d.FLOOR, CE = d.CEIL;
+  const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; g.add(m); return m; };
+  const flat = (hexStr, o) => kioskMat({}, ' c = ' + kcol(hexStr) + ';', Object.assign({ detail: '' }, o));
+  const steel = flat('#b9bec4'), dark = flat('#17191c');
+  const wx = u => -XI + u, wy = v => FL + v;                        /* metres in from the wall's left, up from the floor */
+  /* door: pull handle on its standoffs, lock, three hinges */
+  const hx = wx(1.135), hy = wy(.86);
+  add(mergeGeo([barAt([hx, hy - .17, zW + .05], [hx, hy + .17, zW + .05], .011),
+    barAt([hx, hy - .13, zW], [hx, hy - .13, zW + .05], .008), barAt([hx, hy + .13, zW], [hx, hy + .13, zW + .05], .008),
+    barAt([hx, hy - .255, zW], [hx, hy - .255, zW + .012], .021, 24)].concat([.25, .8, 1.35].map(v => barAt([wx(1.708), wy(v) - .05, zW + .008], [wx(1.708), wy(v) + .05, zW + .008], .011)))), steel);
+  add(mergeGeo([boxAt(.004, .016, .004, hx, hy - .255, zW + .0125)]), dark);
+  /* fans and speaker: drawn, then cut out round their outline */
+  const decal = (w, h, x, y, z, draw, clip) => { const S = 256, c = cvs(Math.round(S * w / h), S); draw(c.getContext('2d'), c.width, S);
+    const t = tx(c), m = kioskMat({ uM: t }, ' c = texture2D(uM, vec2((p.x - ' + (x - w / 2).toFixed(5) + ') / ' + w.toFixed(5) + ', (p.y - ' + (y - h / 2).toFixed(5) + ') / ' + h.toFixed(5) + '));' + (clip || ''), { detail: '', cutout: true });
+    add(new THREE.PlaneGeometry(w, h).translate(x, y, z), m); };
+  const fan = (x, w, S) => { x.translate(S / 2, S / 2);
+    const disc = (r, f) => { x.fillStyle = f; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); };
+    disc(124, '#8f959b'); disc(112, '#2b2e32'); disc(106, '#0b0c0d');
+    for (let k = 0; k < 5; k++) { x.save(); x.rotate(k * TAU / 5); x.fillStyle = '#26292d'; x.beginPath(); x.moveTo(10, 0); x.quadraticCurveTo(50, -58, 98, -30); x.quadraticCurveTo(86, 14, 10, 14); x.fill(); x.restore(); }
+    x.strokeStyle = '#a9afb5'; x.lineWidth = 6; [34, 60, 86].forEach(r => { x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); });
+    x.lineWidth = 7; for (let k = 0; k < 4; k++) { x.beginPath(); const a = TAU / 8 + k * TAU / 4; x.moveTo(0, 0); x.lineTo(Math.cos(a) * 114, Math.sin(a) * 114); x.stroke(); }
+    disc(17, '#a9afb5'); };
+  /* the vents sit over the screen, behind the ORDER HERE sign: it hangs in front of
+     them, so they are cut off along its top edge (px 94 to 89 of the wall's 1300) */
+  const signTop = ' if (p.y < ' + FL.toFixed(5) + ' + (1.0 - (94.3 - .0125 * (p.x + ' + XI.toFixed(5) + ') / ' + (2 * XI).toFixed(5) + ' * 1200.0) / 1300.0) * ' + (CE - FL).toFixed(5) + ') c.a = 0.0;';
+  [.27, .65].forEach(u => decal(.115, .115, wx(u), wy(1.662), zW + .004, fan, signTop));
+  decal(.15, .05, wx(.832), wy(.60), zW + .004, (x, w, S) => { x.fillStyle = '#1c1e21'; x.fillRect(0, 0, w, S); x.fillStyle = '#6d7278';
+    for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) { x.beginPath(); x.arc((i + .5) * w / 12, (j + .5) * S / 4, 15, 0, 7); x.fill(); } });
+  /* the machine's intake grille: pressed steel along the foot of the ordering panel,
+     floor to 12 cm up, from the wall's corner to the panel's own joint (px 451 of 1200) */
+  decal(.672, .112, wx(.348), wy(.066), zW + .005, (x, w, S) => {
+    const bg = x.createLinearGradient(0, 0, 0, S); bg.addColorStop(0, '#f4f6f8'); bg.addColorStop(1, '#dfe3e6'); x.fillStyle = bg; x.fillRect(0, 0, w, S);
+    const rows = 6, rh = (S - 28) / rows, cols = Math.round((w - 28) / 56), cw = (w - 28) / cols;
+    x.lineCap = 'round';
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {            /* each louvre: a raised lit lip over a dark slot, rows leaning alternately */
+      const cx = 14 + (i + .5) * cw, cy = 14 + (j + .5) * rh, dx = cw * .32, dy = (j % 2 ? 1 : -1) * rh * .17;
+      x.lineWidth = rh * .30; x.strokeStyle = '#1a1c1f'; x.beginPath(); x.moveTo(cx - dx, cy - dy + rh * .08); x.lineTo(cx + dx, cy + dy + rh * .08); x.stroke();
+      x.lineWidth = rh * .16; x.strokeStyle = '#ffffff'; x.beginPath(); x.moveTo(cx - dx, cy - dy - rh * .22); x.lineTo(cx + dx, cy + dy - rh * .22); x.stroke(); }
+    x.lineWidth = 6; x.strokeStyle = '#33363a'; x.strokeRect(3, 3, w - 6, S - 6); x.lineWidth = 4; x.strokeStyle = '#d5d9dc'; x.strokeRect(9, 9, w - 18, S - 18); });
+  /* the camera: a white dome on its ring */
+  add(new THREE.CylinderGeometry(.044, .050, .022, 28).rotateX(Math.PI / 2).translate(wx(1.26), wy(1.705), zW + .011), flat('#d9dcdf'));
+  add(new THREE.SphereGeometry(.033, 24, 16).translate(wx(1.26), wy(1.705), zW + .022), dark);
+  add(new THREE.SphereGeometry(.006, 10, 8).translate(wx(1.245), wy(1.722), zW + .050), kioskMat({}, ' c = vec4(1.2, 1.25, 1.3, 1.0);', { detail: '' }));
+  /* the reader's ready light */
+  add(new THREE.SphereGeometry(.006, 10, 8).translate(wx(.905), wy(.945), zW + .016), kioskMat({}, ' c = vec4(.25, 1.30, .45, 1.0);', { detail: '' }));
+}
+/* what the brush panel can add: each is built once and shown on request */
+function kioskExtras(g, d, kioskMat) {
+  const W2 = d.W / 2, D2 = d.D / 2, RX = W2 + d.S, zf = D2 + d.F, X = WORLD.kioskExtras = {};
+  const soft = ' { c.rgb *= .42 + .62 * max(dot(n, normalize(vec3(-.36, .40, .84))), 0.0) + .10 * n.x + .08 * n.y; }\n';
+  const mat = (src, o) => kioskMat({}, src, Object.assign({ detail: '', finish: '', lit: soft }, o));
+  const group = k => { const q = new THREE.Group(); q.visible = false; g.add(q); X[k] = q; return (geo, m) => { const o = new THREE.Mesh(geo, m); o.castShadow = true; q.add(o); return o; }; };
+  const glow = (add, w, h, x, y, z, a, b) => { const m = add(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx(texGlow(a, b)), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
+    m.castShadow = false; m.position.set(x, y, z); m.renderOrder = 3; return m; };
+  /* awning: brand stripes and white, a straight slope with a scalloped hem */
+  { const add = group('awning'), n = 11, w = 2 * RX / n, y0 = d.BODY + .05, y1 = y0 - .17, z0 = zf + .004, z1 = zf + .40;
+    const tones = [[], []];
+    for (let i = 0; i < n; i++) { const x0 = -RX + i * w, sh = new THREE.Shape();
+      const slope = new THREE.PlaneGeometry(w, Math.hypot(z1 - z0, y0 - y1)).rotateX(-Math.PI / 2 + Math.atan2(y0 - y1, z1 - z0)).translate(x0 + w / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+      sh.moveTo(0, 0); sh.lineTo(0, -.055); sh.absarc(w / 2, -.055, w / 2, Math.PI, 0, false); sh.lineTo(w, 0); sh.closePath();
+      tones[i % 2].push(slope, new THREE.ShapeGeometry(sh, 14).translate(x0, y1, z1)); }
+    add(mergeGeo(tones[0]), mat(' c = vec4(.84, .05, .12, 1.0); if (n.y < -.01) c.rgb *= .5;', { side: THREE.DoubleSide }));
+    add(mergeGeo(tones[1]), mat(' c = vec4(.93, .91, .87, 1.0);', { side: THREE.DoubleSide }));
+    add(mergeGeo([barAt([-RX, y1, z1 - .006], [RX, y1, z1 - .006], .009), barAt([-RX + .01, y0, z0], [-RX + .01, y1, z1], .009), barAt([RX - .01, y0, z0], [RX - .01, y1, z1], .009)]), mat(' c = ' + kcol('#c3c7cb') + ';')); }
+  /* a neon PIZZA sign standing on the roof, drawn in real tubes */
+  { const add = group('neon'), H = .235, z = zf - .16, y0 = d.TOP + .045, tubes = [], slice = [], R = .0115;
+    const run = (out, pts, ox, sx) => { const P = pts.map(q => [ox + q[0] * sx, y0 + q[1] * H, z]);
+      P.forEach((q, i) => { out.push(new THREE.SphereGeometry(R, 10, 8).translate(...q)); if (i) out.push(barAt(P[i - 1], q, R, 10)); }); };
+    const arc = (cx, cy, rx, ry, a, b, k) => Array.from({ length: k + 1 }, (_, i) => [cx + rx * Math.cos(a + (b - a) * i / k), cy + ry * Math.sin(a + (b - a) * i / k)]);
+    const w = .155, gp = .065; let x = -.30;
+    run(tubes, [[0, 0], [0, 1], [.5, 1]].concat(arc(.5, .74, .5, .26, Math.PI / 2, -Math.PI / 2, 12), [[0, .48]]), x, w); x += w + gp;
+    run(tubes, [[0, 0], [0, 1]], x, w); x += gp;
+    [0, 1].forEach(() => { run(tubes, [[0, 1], [1, 1], [0, 0], [1, 0]], x, w); x += w + gp; });
+    run(tubes, [[0, 0], [.5, 1], [1, 0]], x, w); run(tubes, [[.2, .36], [.8, .36]], x, w);
+    run(slice, [[0, .86], [.5, -.02], [1, .86]], -.58, .20); run(slice, arc(.5, .86, .56, .16, Math.PI, 0, 14), -.58, .20);
+    [[.36, .70], [.64, .66], [.5, .36]].forEach(q => run(slice, arc(q[0], q[1], .085, .07, 0, TAU, 10), -.58, .20));
+    const lit = c => mat(' c = vec4(' + c + ', 1.0);', { lit: ' ', brand: false });
+    add(mergeGeo(tubes), lit('1.45, .62, .50')); add(mergeGeo(slice), lit('1.45, 1.05, .45'));
+    add(mergeGeo([boxAt(1.26, .022, .03, 0, y0 - .035, z)].concat([-.55, 0, .55].map(px => boxAt(.018, .09, .018, px, y0 - .075, z)))), mat(' c = ' + kcol('#2a2d31') + ';'));
+    glow(add, 2.1, .78, .02, y0 + .12, z - .02, 'rgba(255,90,60,.55)', 'rgba(255,60,40,.16)'); }
+  /* a light strip tucked under the roof's edge (its wash is uLed) */
+  { const add = group('lights'), y = d.BODY - .012, L = mat(' c = vec4(1.32, 1.26, 1.12, 1.0);', { lit: ' ', brand: false });
+    add(mergeGeo([boxAt(2 * RX - .06, .02, .02, 0, y, zf - .03), boxAt(.02, .02, d.D + d.F, RX - .03, y, d.F / 2)]), L); }
+  /* a pair of planters at the front */
+  { const add = group('plants'), pots = [], balls = [], stems = [];
+    [[-W2 - .24, D2 + .12], [W2 + .34, D2 + .30]].forEach(([x, z]) => {
+      pots.push(boxAt(.34, .36, .34, x, .18, z), boxAt(.38, .04, .38, x, .37, z)); stems.push(barAt([x, .36, z], [x, .80, z], .016));
+      [[.56, .185], [.92, .135]].forEach(([y, rad]) => { const b = new THREE.IcosahedronGeometry(rad, 12), pa = b.attributes.position;
+        for (let k = 0; k < pa.count; k++) { const a = pa.getX(k), c = pa.getY(k), e = pa.getZ(k), q = 1 + .05 * Math.sin(a * 90 + c * 40) * Math.sin(c * 80 + e * 50) + .035 * Math.sin(e * 120 + a * 70); pa.setXYZ(k, a * q, c * q, e * q); }
+        balls.push(b.translate(x, y, z)); }); });
+    add(mergeGeo(pots), mat(' c = ' + kcol('#34373b') + ';')); add(mergeGeo(stems), mat(' c = ' + kcol('#4a3526') + ';'));
+    add(mergeGeo(balls), mat(' float l = vn3_(p * 70.0) * .6 + vn3_(p * 150.0) * .4; c = vec4(mix(vec3(.035, .10, .03), vec3(.24, .42, .13), l * l * 1.25), 1.0);')); }
+  /* the visitor's own logo, on the header in place of the lettering */
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ uniforms: { uM: { value: null } }, transparent: true, depthWrite: false,
+      blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+      vertexShader: 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform sampler2D uM; varying vec2 vUv;\nvoid main(){ vec4 t = texture2D(uM, vUv); gl_FragColor = vec4(t.rgb * .80, t.a); }' }));
+    m.position.set(0, d.BODY + .187, zf + .003); m.visible = false; g.add(m); X.logo = m; }
+}
 function makeKiosk(d, T) {
-  const LIGHT = kioskLight(d);
-  const kioskMat = (maps, src, o) => kioskMatBase(maps, src, Object.assign({ lit: LIGHT }, o));   /* every face gets the product lighting */
+  const LIGHT = heroLight(d);
+  const kioskMat = (maps, src, o) => kioskMatBase(maps, src, Object.assign({ lit: LIGHT, brand: true, detail: kioskDetail(d) }, o));   /* every face gets the product lighting, and takes the brand colour */
   const g = new THREE.Group();
   const W = d.W, D = d.D, F = d.F, S = d.S, B = d.B, A = d.A, PST = d.POST;
   const FL = d.FLOOR, CE = d.CEIL, BODY = d.BODY, TOP = d.TOP, HB = d.HB;
@@ -4131,8 +4634,11 @@ function makeKiosk(d, T) {
 
   /* ---- the tiled "Pizzeria that's Always Open" wall (+x) */
   add(new THREE.PlaneGeometry(D, BODY).rotateY(Math.PI / 2).translate(W / 2 + .003, BODY / 2, 0),
-    kioskMat({ uM: T.side }, ' c = texture2D(uM, vec2((' + f(D / 2) + ' - p.z) / ' + f(D) + ', p.y / ' + f(BODY) + '));\n' +
-      RIM + rimLine('p.z + ' + f(D / 2), '.85')));
+    WORLD.kioskWrap = kioskMat({ uM: T.side, uW: null }, ' vec2 wq = vec2((' + f(D / 2) + ' - p.z) / ' + f(D) + ', p.y / ' + f(BODY) + ');\n' +
+      /* under a visitor's wrap the wall is bare, so a see-through PNG shows the kiosk's colour */
+      ' c = uWrapOn > 0.0 ? ' + kcol(RED) + ' : texture2D(uM, wq);\n' +
+      RIM + rimLine('p.z + ' + f(D / 2), '.22'),
+      { wrap: ' if (uWrapOn > 0.0) { vec4 w = texture2D(uW, wq); c.rgb = mix(c.rgb, w.rgb, w.a); wr_ = w.a; rd_ *= 1.0 - w.a; }\n' }));
   /* the other two outside walls are never in the hero's view: plain red */
   add(new THREE.PlaneGeometry(D, BODY).rotateY(-Math.PI / 2).translate(-W / 2 - .003, BODY / 2, 0), flat(RED));
   add(new THREE.PlaneGeometry(W, BODY).rotateY(Math.PI).translate(0, BODY / 2, -D / 2 - .003), flat(RED));
@@ -4232,17 +4738,18 @@ function makeKiosk(d, T) {
       const y = pa.getY(k); if (y > BODY + 1e-4) pa.setY(k, BODY + (y - BODY) / (TOP - BODY) * (topAt(pa.getZ(k)) - BODY));
     } }
   roofGeo.computeVertexNormals();
+  WORLD.kioskHeader = T.roofFront;
   add(roofGeo, kioskMat({ uF: T.roofFront, uS: T.roofSide },
     ' float v = (p.y - ' + f(BODY) + ') / ' + f(TOP - BODY) + ';\n' +
-    ' if (n.z > 0.55) c = texture2D(uF, vec2((p.x + ' + f(RX) + ') / ' + f(2 * RX) + ', min(v, .90)));   /* clear of the render\'s pale edge highlight */\n' +
+    ' if (n.z > 0.55) { float u = (p.x + ' + f(RX) + ') / ' + f(2 * RX) + '; c = texture2D(uF, vec2(u, min(v, .90 - .22 * smoothstep(.95, .985, u)))); }   /* clear of the render\'s pale edge highlight, which dips at the right */\n' +
     ' else if (n.x > 0.6) c = texture2D(uS, vec2((' + f(zf) + ' - p.z) / ' + f(zf - zb) + ', v));\n' +
     ' else if (n.y > 0.5) c = ' + kcol(ROOF_TOP) + ';\n' +
     ' else if (n.y < -0.5) c = ' + kcol(ROOF_UNDER) + ';\n' +
     ' else c = ' + kcol(ROOF_SIDE) + ';\n' + RIM +
     /* the slab's top edge, level at the front and falling to the back */
     ' float top = ' + f(TOP) + ' + ' + f(HB - TOP) + ' * (' + f(zf) + ' - p.z) / ' + f(zf - zb) + ';\n' +
-    ' if (n.y < 0.5) {\n' + rimLine('top - p.y', '.90') + ' }\n' +
-    ' if (n.x > 0.6) {\n' + rimLine('p.z - ' + f(zb), '.85') + ' }'));
+    ' if (n.y < 0.5) {\n' + rimLine('top - p.y', '.22') + ' }\n' +
+    ' if (n.x > 0.6) {\n' + rimLine('p.z - ' + f(zb), '.22') + ' }'));
 
   /* (no valance: the roof sits straight on the red header and the tiled wall) */
 
@@ -4258,6 +4765,9 @@ function makeKiosk(d, T) {
       const y0 = FL + (1 - v1 / 1300) * (CE - FL), y1 = FL + (1 - v0 / 1300) * (CE - FL);
       add(new THREE.BoxGeometry(x1 - x0, y1 - y0, dep).translate((x0 + x1) / 2, (y0 + y1) / 2, zW + dep / 2), hw);
     }); }
+
+  kioskHardware(g, d, kioskMat);
+  kioskExtras(g, d, kioskMat);
 
   /* everything built so far is the kiosk proper: it goes on layer 1 too, which
      the floor reflection and the depth-of-field mask render (glows excluded) */
@@ -4290,25 +4800,59 @@ function makeKiosk(d, T) {
 
   g.position.set(KIOSK.x, KIOSK.y, KIOSK.z); g.rotation.y = KIOSK.ry;
   scene.add(g); WORLD.kiosk = g;
+  /* the lamp beside it hangs from the scene, not the kiosk: hiding a light changes how many
+     there are, and every material in the campus would be rebuilt in the middle of the scroll.
+     It follows the kiosk and goes dark with it instead (updateWorld) */
+  g.updateMatrixWorld(true);
+  { const L = []; g.traverse(o => { if (o.isPointLight) L.push(o); });
+    L.forEach(o => { scene.attach(o); o.userData.dx = o.position.x - g.position.x; o.userData.full = o.intensity; }); WORLD.kioskLamps = L; }
 
+  /* the light that falls on the ground round the kiosk (12 m square): the key lamp with
+     the kiosk's soft shadow, and the sign's spill. None of it moves, so it is worked
+     out once, into a small picture, instead of on every frame */
+  const groundLight = () => {
+    const m = new THREE.ShaderMaterial({ vertexShader: QUAD_VS, depthTest: false, depthWrite: false, fragmentShader: 'varying vec2 vUv;\n' + KIOSK_NOISE +
+        /* how far the ray from g toward l runs inside a box: 0 is clear */
+        'float hit_(vec3 g, vec3 l, vec3 lo, vec3 hi){ vec3 a = (lo - g) / l, b = (hi - g) / l, mn = min(a, b), mx = max(a, b); return max(min(mx.x, min(mx.y, mx.z)) - max(max(mn.x, max(mn.y, mn.z)), 0.0), 0.0); }\n' +
+        'void main(){ vec3 g = vec3((vUv.x - .5) * 12.0, 0.001, (vUv.y - .5) * 12.0);\n' +
+        /* the key lamp, sampled across its face so the kiosk's shadow softens as it runs out */
+        ' vec3 K = vec3(-2.7, 4.1, 5.4); float j = h3_(vec3(floor(g.xz * 42.0), 1.0)), lit = 0.0;\n' +
+        ' for (int i = 0; i < 24; i++) { float a = (float(i) + j) * 2.39996, r = sqrt((float(i) + .5) / 24.0) * .75; vec3 l = K + vec3(cos(a) * r, sin(a) * r * .6, cos(a) * r * .5) - g;\n' +
+        '   float o = hit_(g, l, vec3(' + f(-W / 2) + ', 0.0, ' + f(-D / 2) + '), vec3(' + f(W / 2) + ', ' + f(BODY) + ', ' + f(D / 2) + ')) + hit_(g, l, vec3(' + f(-W / 2 - S) + ', ' + f(BODY) + ', ' + f(-D / 2 - B) + '), vec3(' + f(W / 2 + S) + ', ' + f(TOP) + ', ' + f(D / 2 + F) + '));\n' +
+        '   lit += (1.0 - smoothstep(0.0, .02, o)) / 24.0; }\n' +
+        ' vec3 l = K - g; float l2 = dot(l, l); float key = 30.0 / l2 * l.y / sqrt(l2) * lit;\n' +
+        /* the sign's warmth falling out through the opening */
+        ' vec3 o = vec3(' + f(-(W / 2 - PST) + .42 * (W / 2 - PST)) + ', 1.72, ' + f(D / 2 - A) + ') - g; float h = g.x + o.x * clamp((g.z - ' + f(D / 2) + ') / max(g.z - ' + f(D / 2 - A) + ', .01), 0.0, 1.0);\n' +
+        ' float w = step(' + f(D / 2) + ', g.z) * smoothstep(-.12, .12, ' + f(W / 2 - PST) + ' - abs(h)) / (dot(o, o) + .2);\n' +
+        ' vec3 L = vec3(1.0, .965, .90) * key + vec3(1.0, .68, .38) * .9 * w + vec3(.05, .06, .08);\n' +
+        ' gl_FragColor = vec4(L, 1.0); }' });
+    const rt = new THREE.WebGLRenderTarget(512, 512, { type: THREE.HalfFloatType, depthBuffer: false }), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m), sc = new THREE.Scene();
+    q.frustumCulled = false; sc.add(q); renderer.setRenderTarget(rt); renderer.render(sc, new THREE.Camera()); renderer.setRenderTarget(null);
+    m.dispose(); q.geometry.dispose(); return rt.texture;
+  };
   /* the floor under and around it, in one pass: a faint pool of the key light
      (from the left, in front), cut by a tight contact shadow at the base, and
      the kiosk's own reflection (REFL, rendered each frame in the hero),
      blurring and fading as it leaves the base */
   { const pool = new THREE.ShaderMaterial({
-      uniforms: { tR: { value: null }, uTM: { value: REFL.tm }, uOn: { value: 0 } },
+      uniforms: { tR: { value: null }, tL: { value: groundLight() }, uTM: { value: REFL.tm }, uOn: { value: 0 } },
       vertexShader: 'uniform mat4 uTM; varying vec4 vR; varying vec3 vP;\nvoid main(){ vP = position;\n' +
         ' vec4 w = modelMatrix * vec4(position, 1.0); vR = uTM * w; gl_Position = projectionMatrix * viewMatrix * w; }',
-      fragmentShader: 'uniform sampler2D tR; uniform float uOn; varying vec4 vR; varying vec3 vP;\nvoid main(){\n' +
-        ' float dOut = length(vec2(max(abs(vP.x) - ' + f(W / 2) + ', 0.0), max(abs(vP.z) - ' + f(D / 2) + ', 0.0)));\n' +
-        ' vec2 kc = vP.xz - vec2(-.6, 1.4);\n' +
-        ' float light = .06 * exp(-dot(kc, kc) / 6.0) * max(1.0 - .92 * exp(-dOut / .05) - .45 * exp(-dOut / .35), 0.0);\n' +
-        ' vec3 r = uOn > 0.0 ? texture2D(tR, vR.xy / vR.w, dOut * 3.0).rgb * 1.6 * exp(-dOut / 1.5) * uOn : vec3(0.0);\n' +
-        ' gl_FragColor = vec4(vec3(.85, .88, .95) * light + r, 0.0); }'
+      fragmentShader: 'uniform sampler2D tR, tL; uniform float uOn; varying vec4 vR; varying vec3 vP;\n' + KIOSK_NOISE +
+        'void main(){ vec3 g = vec3(vP.x, 0.001, vP.z);\n' +
+        ' float dOut = length(vec2(max(abs(g.x) - ' + f(W / 2) + ', 0.0), max(abs(g.z) - ' + f(D / 2) + ', 0.0)));\n' +
+        /* asphalt: dark, with aggregate and damp patches */
+        ' float ag = vn3_(vec3(g.xz * 95.0, 2.0)) * .6 + vn3_(vec3(g.xz * 34.0, 5.0)) * .4, dm = smoothstep(.35, .70, vn3_(vec3(g.xz * 1.3, 9.0)) * .7 + vn3_(vec3(g.xz * 3.7, 4.0)) * .3);\n' +
+        ' vec3 A = vec3(.020, .0205, .022) * (.45 + 1.1 * ag) * mix(1.0, .6, dm);\n' +
+        ' vec3 L = texture2D(tL, g.xz / 12.0 + .5).rgb;\n' +
+        ' L *= (1.0 - .88 * exp(-dOut / .045)) * (1.0 - .50 * exp(-dOut / .28));\n' +
+        ' vec3 c = pow(A * L, vec3(1.0 / 2.2)) * .80;\n' +
+        ' vec3 r = uOn > 0.0 ? texture2D(tR, vR.xy / vR.w + (ag - .5) * .004, 1.0 + dOut * 3.0).rgb * mix(.75, 1.5, dm) * exp(-dOut / 1.3) * uOn : vec3(0.0);\n' +
+        ' gl_FragColor = vec4(c * smoothstep(5.8, 1.4, length(g.xz - vec2(0.0, .5))) + r * .8, 0.0); }'
     });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(12, 12).rotateX(-Math.PI / 2), pool);
     m.position.y = .004; g.add(m); WORLD.kioskFloor = pool; }
-  placeKiosk();
+  placeKiosk(); wireBrand();
   if (WANT_SHADOW && WORLD.key) WORLD.key.shadow.needsUpdate = true;
 }
 /* The forecourt: a broad raised plaza in front of the flight, level with the
@@ -6074,8 +6618,10 @@ function initPost() {
   const w = renderer.domElement.width, h = renderer.domElement.height;
   const O = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false };
   POST.scene = new THREE.WebGLRenderTarget(w, h, Object.assign({}, O, { depthBuffer: true, samples: LOW ? 2 : 4 }));
-  let lw = Math.max(2, w >> 1), lh = Math.max(2, h >> 1);
-  const N = 4;
+  /* the glow starts at a quarter of the frame: it is a wide, soft blur, and half
+     resolution cost four times as much for the same look */
+  let lw = Math.max(2, w >> 2), lh = Math.max(2, h >> 2);
+  const N = 3;
   for (let i = 0; i < N; i++) {
     POST.levels.push({ a: new THREE.WebGLRenderTarget(lw, lh, O), b: new THREE.WebGLRenderTarget(lw, lh, O), w: lw, h: lh });
     lw = Math.max(2, lw >> 1); lh = Math.max(2, lh >> 1);
@@ -6102,17 +6648,32 @@ function initPost() {
       ' c += texture2D(tS, vUv - uDir*3.2307692308).rgb * 0.0702702703;\n' +
       ' gl_FragColor = vec4(c, 1.0); }'
   });
+  /* depth of field (the hero): everything but the kiosk (tM), softly out of focus, at
+     half size. Taps that land on the kiosk are left out, so it never bleeds into the
+     blur; alpha says whether there was anything left to blur */
+  POST.dof = new THREE.WebGLRenderTarget(Math.max(2, w >> 1), Math.max(2, h >> 1), O);
+  POST.dofMat = new THREE.ShaderMaterial({
+    uniforms: { tS: { value: null }, tM: { value: null }, uRes: { value: new THREE.Vector2(w, h) }, uDof: { value: 0 } },
+    vertexShader: QUAD_VS,
+    fragmentShader:
+      'uniform sampler2D tS, tM; uniform vec2 uRes; uniform float uDof; varying vec2 vUv;\n' +
+      'void main(){ vec3 acc = vec3(0.0); float ws = 0.0;\n' +
+      ' for (int i = 0; i < 14; i++) { float fi = float(i); float rr = sqrt((fi + .5) / 14.0); float a = fi * 2.39996;\n' +
+      '   vec2 o = vec2(cos(a), sin(a)) * rr * uDof * 5.0 / uRes; float w = 1.0 - texture2D(tM, vUv + o).r;\n' +
+      '   if (w > 0.0) { acc += texture2D(tS, vUv + o).rgb * w; ws += w; } }\n' +
+      ' gl_FragColor = ws > 0.5 ? vec4(acc / ws, 1.0) : vec4(0.0); }'
+  });
   POST.comp = new THREE.ShaderMaterial({
     uniforms: {
       tS: { value: null }, tB: { value: null }, uRes: { value: new THREE.Vector2(w, h) },
       uT: { value: 0 }, uBloom: { value: .26 }, uCA: { value: .35 }, uGrain: { value: .007 },
       uVig: { value: .55 }, uExp: { value: .62 }, uFade: { value: 1 }, uSat: { value: 1.05 }, uTint: { value: 1 },
-      tM: { value: null }, uDof: { value: 0 }, uDim: { value: 0 }
+      tM: { value: null }, tD: { value: POST.dof.texture }, uDof: { value: 0 }, uDim: { value: 0 }
     },
     vertexShader: QUAD_VS,
     fragmentShader:
       'uniform sampler2D tS; uniform sampler2D tB; uniform vec2 uRes;\n' +
-      'uniform float uT, uBloom, uCA, uGrain, uVig, uExp, uFade, uSat, uTint, uDof, uDim; uniform sampler2D tM;\n' +
+      'uniform float uT, uBloom, uCA, uGrain, uVig, uExp, uFade, uSat, uTint, uDof, uDim; uniform sampler2D tM, tD;\n' +
       'varying vec2 vUv;\n' +
       'vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }\n' +
       'void main(){\n' +
@@ -6123,15 +6684,10 @@ function initPost() {
       ' c.r = texture2D(tS, vUv + d*ca).r;\n' +
       ' c.g = texture2D(tS, vUv).g;\n' +
       ' c.b = texture2D(tS, vUv - d*ca).b;\n' +
-      /* depth of field (the hero): everything but the kiosk (tM) softly out of focus;
-         taps that land on the kiosk are left out, so it never bleeds into the blur */
       ' vec3 s0c = s0.rgb;\n' +
-      ' if (uDof > 0.001) { float k0 = texture2D(tM, vUv).r;\n' +
-      '   if (k0 < 0.5) { vec3 acc = vec3(0.0); float ws = 0.0;\n' +
-      '     for (int i = 0; i < 14; i++) { float fi = float(i); float rr = sqrt((fi + .5) / 14.0); float a = fi * 2.39996;\n' +
-      '       vec2 o = vec2(cos(a), sin(a)) * rr * uDof * 5.0 / uRes; float w = 1.0 - texture2D(tM, vUv + o).r;\n' +
-      '       acc += texture2D(tS, vUv + o).rgb * w; ws += w; }\n' +
-      '     if (ws > 0.5) { vec3 bl = acc / ws; c = mix(c, bl, uDof); s0c = mix(s0c, bl, uDof); } } }\n' +
+      ' float mk = sqrt(texture2D(tM, vUv).r);\n' +   /* 1 = kiosk; its edge pixels are already part background, hence the root */
+      ' if (uDof > 0.001 && mk < 0.999) { vec4 bl = texture2D(tD, vUv); float q = uDof * (1.0 - mk);\n' +
+      '   if (bl.a > 0.02) { bl.rgb /= bl.a; c = mix(c, bl.rgb, q); s0c = mix(s0c, bl.rgb, q); } }\n' +
       ' c += texture2D(tB, vUv).rgb * uBloom;\n' +
       ' c *= uExp;\n' +
       ' c = aces(c);\n' +
@@ -6153,7 +6709,7 @@ function initPost() {
       /* sky pixels skip the grade entirely and keep their authored colour */
       ' e = mix(s0c * uFade + (g-0.5)*uGrain*0.5, e, m);\n' +
       /* the hero: a dark veil over everything but the kiosk, so the campus behind sits back */
-      ' if (uDim > 0.001) e *= 1.0 - uDim * (1.0 - texture2D(tM, vUv).r);\n' +
+      ' if (uDim > 0.001) e *= 1.0 - uDim * (1.0 - mk);\n' +
       ' gl_FragColor = vec4( e, 1.0 );\n' +
       '}'
   });
@@ -6165,7 +6721,8 @@ function pass(mat, target, additive) {
   renderer.render(POST.qScene, POST.cam);
 }
 function renderPost() {
-  const L = POST.levels;
+  const L = POST.levels, C = POST.comp.uniforms;
+  if (C.uDof.value > .001) { const D = POST.dofMat.uniforms; D.tS.value = POST.scene.texture; D.tM.value = C.tM.value; D.uDof.value = C.uDof.value; D.uRes.value.copy(C.uRes.value); pass(POST.dofMat, POST.dof); }
   POST.bright.uniforms.tS.value = POST.scene.texture;
   pass(POST.bright, L[0].a);
   for (let i = 0; i < L.length; i++) {
@@ -6229,6 +6786,25 @@ function fitAspect(p, t, fov, k) {
   p.addScaledVector(_d, nf * 8.2);
   p.y += nf * 1.1;
   return fov * (1 + nf * .40);
+}
+/* For the shared picture only (the page keeps its own view). Upright lines stay upright: looking up at the kiosk makes its corners lean in, so the
+   camera is held level and the frame slid up instead, as an architectural lens does. The
+   kiosk keeps its place and its angle */
+function shiftLens(cam) {
+  if (cam.shiftY !== undefined) return cam;
+  cam.shiftY = 0;
+  cam.updateProjectionMatrix = function () {
+    THREE.PerspectiveCamera.prototype.updateProjectionMatrix.call(this);
+    if (!this.shiftY) return;
+    const e = this.projectionMatrix.elements; e[9] += this.shiftY * e[5];
+    this.projectionMatrixInverse.copy(this.projectionMatrix).invert();
+  };
+  return cam;
+}
+function aimLevel(cam, p, t) {
+  shiftLens(cam);
+  cam.position.copy(p); cam.lookAt(t.x, p.y, t.z);
+  cam.shiftY = (t.y - p.y) / Math.hypot(t.x - p.x, t.z - p.z);
 }
 function applyCamera() {
   const sp = clamp(RIG.smooth, 0, PATH[PATH.length - 1].at);
@@ -6347,7 +6923,14 @@ function frameKioskOnPhone() {
 /* ============================================== 9 · scroll ↔ chapters */
 const SECS = [].slice.call(document.querySelectorAll('[data-cam]'));
 let anchors = [], maxScroll = 1, activeSec = 0;
+/* the operators and ROI sections sit between chapters I and II but belong to
+   neither: the walk stops at chapter I for as long as they take to scroll by,
+   so chapter II keeps its own timing. HOLD is their height; held() takes it
+   back out of a scroll position or anchor beyond chapter I. */
+let HOLD = 0;
+const held = y => y <= anchors[1] ? y : Math.max(anchors[1], y - HOLD);
 function measure() {
+  HOLD = PROOF ? PROOF.offsetHeight : 0;
   maxScroll = Math.max(1, document.documentElement.scrollHeight - vpH());
   anchors = SECS.map((el, i) => {
     if (i === 0) return 0;
@@ -6358,8 +6941,11 @@ function measure() {
 }
 function progressFor(y) {
   if (y <= anchors[0]) return 0;
-  for (let i = 0; i < anchors.length - 1; i++)
-    if (y <= anchors[i + 1]) return i + (y - anchors[i]) / (anchors[i + 1] - anchors[i]);
+  y = held(y);
+  for (let i = 0; i < anchors.length - 1; i++) {
+    const a = held(anchors[i]), b = held(anchors[i + 1]);
+    if (y <= b) return i + (y - a) / (b - a);
+  }
   return anchors.length - 1;
 }
 
@@ -6597,15 +7183,19 @@ function wireNav() {
      form and the FAQ are ordinary sections and are read off the document. */
   const atProgress = p => {
     const i = Math.min(Math.floor(p), anchors.length - 2), f = p - i;
-    return anchors[i] + f * (anchors[i + 1] - anchors[i]);
+    const a = held(anchors[i]), b = held(anchors[i + 1]), y = a + f * (b - a);
+    return y > anchors[1] ? y + HOLD : y;
   };
   const atElement = sel => { const el = $(sel); return el ? el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 84) : 0; };
   const STOPS = [
     { name: 'Hero',                      y: () => 0 },
     { name: 'Your Brand. Your Business', y: () => anchors[1] },
+    { name: 'Operators',                 y: () => atElement('#customers') },
+    { name: 'ROI Calculator',            y: () => atElement('#roi') },
     { name: 'Turnkey Model',             y: () => atProgress(1.66) },   /* the turnkey copy holds ~1.55 – 1.76, once the brand cards are gone */
     { name: 'Indoor Kiosk',              y: () => atProgress(2.06) },   /* the indoor kiosk copy holds 1.98 – 2.30 */
     { name: 'ATM Kiosk',                 y: () => anchors[3] },         /* the front-on ATM shot */
+    { name: 'Outdoor Kiosk',             y: () => atElement('#outdoor') },
     { name: 'Inquiry Form',              y: () => atElement('#inquiry') },
     { name: 'FAQ',                       y: () => atElement('#faq') }
   ];
@@ -6869,25 +7459,69 @@ function renderCards(rt) {
 }
 
 /* ==================================================== 13 · the machine */
+/* Getting the later chapters ready. The browser prepares a material the first time
+   it is drawn, which used to stop the scroll for up to a second as each kiosk came
+   into view. Once the hero has settled, the rest are drawn one at a time, between
+   frames and only while the page is at rest, into a tiny hidden buffer, so they are ready before anyone reaches them. */
+function warmUp() {
+  const rt = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType, samples: POST.scene ? POST.scene.samples : 0 }), cam = new THREE.PerspectiveCamera(), K = 31, todo = [], seen = [new Set(), new Set()];
+  const lights = [], OL = WORLD.outdoorLights;
+  const under = (o, g) => { for (; o; o = o.parent) if (o === g) return true; return false; };
+  cam.layers.set(K);
+  /* materials are built per number of lights: once for the walk, and the terrace's again
+     for its own night set (see WORLD._out) */
+  scene.traverse(o => {
+    if (o.isLight) { lights.push([o, OL && under(o, OL) ? 1 : 0]); return; }
+    const m = o.material; if (!m || Array.isArray(m) || !(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
+    const key = m.uuid + (o.receiveShadow ? 's' : '') + (o.isInstancedMesh ? 'i' : '') + Object.keys(o.geometry.attributes).join();
+    const add = n => { if (!seen[n].has(key)) { seen[n].add(key); todo.push([o, n]); } };
+    add(0);
+    if (WORLD.outdoor && under(o, WORLD.outdoor)) add(1);
+  });
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 400 }) : f => setTimeout(f, 60);
+  const draw = ([o, night]) => {
+    const up = [], fc = o.frustumCulled, fog = scene.fog, ov = OL && OL.visible;
+    for (let q = o; q; q = q.parent) { up.push([q, q.visible]); q.visible = true; }
+    lights.forEach(([l, n]) => { if (n === night) l.layers.enable(K); else l.layers.disable(K); });
+    if (OL) OL.visible = !!night; if (night) scene.fog = OUT_FOG;
+    o.frustumCulled = false; o.layers.enable(K);
+    renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null);
+    o.layers.disable(K); o.frustumCulled = fc; scene.fog = fog; if (OL) OL.visible = ov;
+    up.forEach(([q, v]) => { q.visible = v; });
+  };
+  const step = () => {
+    if (document.hidden || WORLD._out) { setTimeout(step, 1000); return; }   /* already on the terrace: leave its lights alone */
+    if (!REST.on) { setTimeout(step, 200); return; }                         /* only while nothing moves; a scroll or the pointer pauses it */
+    const t0 = performance.now();
+    while (todo.length && performance.now() - t0 < 5) draw(todo.shift());
+    if (todo.length) idle(step); else rt.dispose();
+  };
+  idle(step);
+}
+
 let running = false, tPrev = 0, clock = 0, fadeIn = 0;
 const INTRO = { t0: 0 };
 
+function sizePost() {
+  const pw = renderer.domElement.width, ph = renderer.domElement.height;
+  if (WANT_POST && POST.scene) {
+    POST.scene.setSize(pw, ph);
+    POST.comp.uniforms.uRes.value.set(pw, ph);
+    POST.dof.setSize(Math.max(2, pw >> 1), Math.max(2, ph >> 1));
+    let lw = Math.max(2, pw >> 2), lh = Math.max(2, ph >> 2);
+    POST.levels.forEach(L => { L.a.setSize(lw, lh); L.b.setSize(lw, lh); L.w = lw; L.h = lh; lw = Math.max(2, lw >> 1); lh = Math.max(2, lh >> 1); });
+  }
+}
 function resize() {
   const w = vpW(), h = vpH();
   document.documentElement.style.setProperty('--vw', w + 'px');
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, DPR_CAP) * PERF.scale);
   renderer.setSize(w, h, true);
   camera.aspect = w / h; camera.updateProjectionMatrix();
-  const pw = renderer.domElement.width, ph = renderer.domElement.height;
-  if (WANT_POST && POST.scene) {
-    POST.scene.setSize(pw, ph);
-    POST.comp.uniforms.uRes.value.set(pw, ph);
-    let lw = Math.max(2, pw >> 1), lh = Math.max(2, ph >> 1);
-    POST.levels.forEach(L => { L.a.setSize(lw, lh); L.b.setSize(lw, lh); L.w = lw; L.h = lh; lw = Math.max(2, lw >> 1); lh = Math.max(2, lh >> 1); });
-  }
+  sizePost();
   /* multisampling is the first thing to go when the budget tightens */
   if (POST.scene) {
-    const want = LOW ? 2 : PERF.scale > .95 ? 4 : 2;   /* 4x at full resolution keeps moving edges from crawling; phones keep 2x, or the roof edge breaks into dashes */
+    const want = LOW || renderer.getPixelRatio() > 1.4 ? 2 : 4;   /* it is the dearest thing in the frame: 2x is plenty on a sharp (retina) screen, ordinary ones need 4x to keep moving edges from crawling */
     if (POST.scene.samples !== want) { POST.scene.samples = want; POST.scene.dispose(); }
   }
   CARDS.forEach(C => { C.dirty = true; });
@@ -6902,20 +7536,22 @@ function resize() {
 }
 
 /* UL / NAMA in the corner: on while the hero, indoor or ATM kiosk holds the shot */
-const CERTS = document.getElementById('certs');
+const CERTS = document.getElementById('certs'), BRUSH = document.getElementById('brandTry');
 /* desktop: the seal sits on the same vertical line as the nav's search button */
 function placeCerts() {
   const b = document.getElementById('siteSearchBtn');
   if (!CERTS || !b) return;
   const r = b.getBoundingClientRect();
-  if (r.width) CERTS.style.setProperty('--certs-x', (r.left + r.width / 2) + 'px');
+  if (r.width) document.documentElement.style.setProperty('--certs-x', (r.left + r.width / 2) + 'px');
 }
-addEventListener('resize', placeCerts, { passive: true });
+/* (again once the nav has settled: crossing between the phone and desktop menus moves the button) */
+let certsWait = 0;
+addEventListener('resize', () => { placeCerts(); clearTimeout(certsWait); certsWait = setTimeout(placeCerts, 450); }, { passive: true });
 addEventListener('load', placeCerts);
 placeCerts();
 /* ...but never over the inquiry form, the FAQ or the footer: the camera can
    still be on a kiosk while those scroll into view */
-const CERTS_AVOID = [document.getElementById('inquiry'), document.getElementById('faq')]
+const CERTS_AVOID = [document.getElementById('press'), PROOF, document.getElementById('outdoor'), document.getElementById('inquiry'), document.getElementById('faq')]
   .concat(Array.from(document.querySelectorAll('footer, .pfx-footer'))).filter(Boolean);
 function certsCovered() {
   return CERTS_AVOID.some(el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && r.bottom > 0; });
@@ -6926,7 +7562,14 @@ function updateCerts() {
      kiosk): the hero, the indoor kiosk's hold, and the ATM once the turn is done */
   const sm = RIG.smooth;
   const onKiosk = sm < .5 || (sm > 1.9 && sm < 2.12) || (sm > 2.45 && sm < 3.42);
-  CERTS.classList.toggle('on', onKiosk && RIG.intro > .9 && !certsCovered());
+  const on = onKiosk && RIG.intro > .9 && !certsCovered();
+  const first = sm < .5;                        /* the outdoor kiosk, the one that can be restyled */
+  if (on) CERTS.classList.toggle('solo', !first);
+  CERTS.classList.toggle('on', on);
+  if (BRUSH) {                                  /* the Customize button joins the group there only */
+    BRUSH.classList.toggle('on', on && first);
+    if (!(on && first) && WORLD.kioskOpen && (sm > 1 || !BRUSH.querySelector('input:focus'))) WORLD.shutBrush();
+  }
 }
 function updateWorld(dt) {
   WORLD.uT.value = clock;
@@ -7003,6 +7646,7 @@ function updateWorld(dt) {
       if (WANT_SHADOW && WORLD.key) WORLD.key.shadow.needsUpdate = true;
     }
     WORLD.kiosk.visible = kd < .999;
+    WORLD.kioskLamps.forEach(o => { o.position.x = kx + o.userData.dx; o.intensity = WORLD.kiosk.visible ? o.userData.full : 0; });
     /* its ordering screen plays only while the kiosk is in the shot */
     if (WORLD.kioskScreen && RIG.smooth < 1.3) WORLD.kioskScreen.tick(performance.now());
   }
@@ -7068,10 +7712,10 @@ function updateWorld(dt) {
     }
   }
   /* the turnkey block holds the climb: in only once the "Your Brand" cards
-     have scrolled off the top, so the two never share the screen; out at the
+     and the operators and ROI sections after them have scrolled off the top, so the two never share the screen; out at the
      top of the steps, before the indoor kiosk's copy arrives */
   if (TK) {
-    const gb = GATE_CARDS ? GATE_CARDS.getBoundingClientRect().bottom : -1;
+    const ge = PROOF || GATE_CARDS, gb = ge ? ge.getBoundingClientRect().bottom : -1;
     const k = smooth(vpH() * .12, -vpH() * .04, gb) * smooth(1.2, 1.3, RIG.smooth) * (1 - smooth(1.76, 1.85, RIG.smooth));
     const nar = vpW() <= 820;   /* re-place when the layout crosses the phone breakpoint, not only when k moves */
     if (Math.abs(k - TK.k) > .001 || TK.nar !== nar) {
@@ -7096,6 +7740,301 @@ function updateWorld(dt) {
   updateLeaves(dt);
   updateWisps(dt);
   if (CARDS.length) CARDS.forEach(C => { const u = C.cam.userData; u.push = damp(u.push, u.want, 3.4, dt); });
+}
+
+/* The brush: restyles the hero kiosk (name, colour, side wrap, add-ons, logo); the
+   name also goes on every kiosk's screen. Nothing is sent anywhere, the visitor's
+   images included: Save keeps the design in this browser tab (sessionStorage), so it
+   is back if they leave the page and return, and it is gone once the tab is closed. */
+function wireBrand() {
+  const box = document.getElementById('brandTry'), tex = WORLD.kioskHeader, X = WORLD.kioskExtras;
+  if (!box || !tex || !tex.image) return;
+  const $ = q => box.querySelector(q), $$ = q => [].slice.call(box.querySelectorAll(q));
+  const input = $('#brandName'), tag = $('#brandTag'), sw = $$('[data-brand]'), any = $('#brandAny'), adds = $$('[data-add]');
+  const logoBtn = $('.bp-logo'), file = $('#brandLogo'), btn = $('.brand-btn'), art = tex.image;
+  const press = (b, on) => b.setAttribute('aria-pressed', String(on));
+  const relight = () => { if (WANT_SHADOW && WORLD.key) WORLD.key.shadow.needsUpdate = true; };
+  const c = cvs(art.width, art.height), x = c.getContext('2d');
+  /* the header: its own art, or its bare rows with the visitor's name (or nothing, under a logo) */
+  /* the sign's three faces. Clean is Inter, as the sign comes; the other two are only
+     fetched once picked. Classic has the painted signs' hard shadow, down and to the left */
+  const FACES = { clean: null,
+    classic: { font: 'Sekuya', src: 'assets/fonts/sekuya-latin.woff2', up: true, drop: 1 },
+    playful: { font: 'Pacifico', src: 'assets/fonts/pacifico-latin.woff2', bold: .025 } };
+  const faceBtns = $$('[data-face]'); let face = 'clean';
+  const setFace = k => { const F = FACES[k]; if (F === undefined) return;
+    face = k; faceBtns.forEach(b => press(b, b.dataset.face === k));
+    if (F && !F.load) { F.load = new FontFace(F.font, 'url(' + F.src + ')').load().then(o => { document.fonts.add(o); F.ready = true; }, () => { F.load = null; }); }
+    if (F && !F.ready) F.load.then(() => { if (face === k && F.ready) apply(); }); else apply(); };
+  faceBtns.forEach(b => b.addEventListener('click', () => setFace(b.dataset.face)));
+  /* a line of lettering, as large as its box (centre x, top, width, height) allows */
+  const letter = (F, s, cx, top, w, h) => {
+    if (F.up) s = s.toUpperCase();
+    const K = 1.06; w /= K; x.save(); x.translate(cx, 0); x.scale(K, 1);   /* the art is drawn 6% narrow for the face it lies on */
+    if ('letterSpacing' in x) x.letterSpacing = '0px';
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
+    const set = f => { x.font = '400 ' + f + 'px "' + F.font + '", Inter, system-ui, sans-serif'; return x.measureText(s); };
+    let m = set(100); const f = 100 * Math.min(w / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight), h / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent));
+    m = set(f);
+    const X0 = (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, Y0 = top + (h + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    if (F.drop) { x.fillStyle = '#45050a'; x.fillText(s, X0 - f * .085, Y0 + f * .1); }
+    x.fillStyle = '#f6f1ea'; x.fillText(s, X0, Y0);
+    if (F.bold) { x.strokeStyle = '#f6f1ea'; x.lineWidth = f * F.bold; x.strokeText(s, X0, Y0); }
+    x.restore();
+  };
+  /* a design starts with the name alone, centered and larger; the tagline is there to add.
+     (as-is: nobody has designed anything, so the sign keeps its own art) */
+  const tagOff = $('.bp-notag'), tagOn = $('.bp-addtag'), tagRow = $('#tagRow'); let noTag = true, asIs = true;
+  const setTag = off => { noTag = off; tagRow.hidden = off; tagOn.hidden = !off; $('.bp-same').textContent = off ? 'Same as name' : 'Same as name & tagline'; };
+  tagOn.addEventListener('click', () => { setTag(false); apply(); tag.focus(); });
+  tagOff.addEventListener('click', () => { setTag(true); apply(); tagOn.focus(); });
+  /* names and taglines we won't put on a kiosk. The list is kept encoded so the words
+     themselves aren't in the page: [anywhere in a word, at its start, the whole word only,
+     fine after all]. It reads through the usual dodges: sh1t, f*ck, f.u.c.k, fuuuck */
+  const [BAD, BAD_AT, BAD_IS, FINE] = JSON.parse(atob('W1siZnVjayIsInNoaXQiLCJjdW50IiwibmlnZ2VyIiwibmlnZ2EiLCJmYWdnb3QiLCJiaXRjaCIsImFzc2hvbGUiLCJhcnNlaG9sZSIsImR1bWJhc3MiLCJqYWNrYXNzIiwiYmFzdGFyZCIsIndob3JlIiwic2x1dCIsInB1c3N5IiwidmFnaW5hIiwiaGl0bGVyIiwicmV0YXJkIiwidHJhbm55IiwiY29ja3N1Y2siLCJibG93am9iIiwiaGFuZGpvYiIsIndldGJhY2siLCJwZWRvcGhpbCIsInBhZWRvcGhpbCIsImJvbGxvY2siLCJqZXJrb2ZmIiwiZGlja2hlYWQiLCJjdW1zaG90IiwibWFzdHVyYmF0Iiwib3JnYXNtIiwiZ2Vub2NpZGUiLCJob2xvY2F1c3QiLCJ0ZXJyb3Jpc3QiLCJyYWdoZWFkIiwidG93ZWxoZWFkIiwia2trIiwicGVuZGVqbyIsIm1pZXJkYSIsImNhYnJvbiIsIm1hcmljb24iLCJ2YWZmYW5jdWxvIiwic3Ryb256byIsInN0cm9uemEiLCJtaW5jaGlhIiwiY29nbGlvbiIsImVuY3VsZXIiLCJ0YWJhcm5hayIsInNhbG9wZSIsImNvbm5hcmQiLCJtZXJkZSIsImZhdGFzcyIsInNtYXJ0YXNzIiwia2lja2FzcyIsImFzc2hhdCIsImJ1dHRob2xlIiwiYnV0dGZhY2UiLCJidXR0aGVhZCJdLFsid2FuayIsInR3YXQiLCJyYXBpc3QiLCJraWtlIiwiaml6eiIsInBvcm4iLCJtb2xlc3QiLCJwZW5pcyIsImRpbGRvIiwicHV0YWluIiwicHV0dGFuYSIsImdlbml0YWwiLCJpbmNlc3QiLCJqaWhhZCJdLFsiZnVrIiwiZnVjIiwiZmNrIiwiZmN1ayIsImZhZyIsImZhZ3MiLCJuYXppIiwibmF6aXMiLCJjaGluayIsImNoaW5rcyIsImdvb2siLCJnb29rcyIsInNwaWMiLCJzcGljcyIsImNvb24iLCJjb29ucyIsInBha2kiLCJwYWtpcyIsIndvcCIsIndvcHMiLCJkYWdvIiwiZGFnb3MiLCJkeWtlIiwiZHlrZXMiLCJob21vIiwiaG9tb3MiLCJuZWdybyIsIm5lZ3JvZXMiLCJwZWRvIiwicGVkb3MiLCJyYXBlIiwicmFwZWQiLCJyYXBlcyIsInNleCIsImNvY2siLCJjb2NrcyIsInRpdCIsInRpdHMiLCJ0aXR0aWVzIiwiYm9vYiIsImJvb2JzIiwiY3VtIiwiYW5hbCIsImFudXMiLCJwaXNzIiwicGlzc2VkIiwidHVyZCIsInR1cmRzIiwicG9vcCIsInBvbyIsImNyYXAiLCJwdWtlIiwidm9taXQiLCJkaWFycmhlYSIsImRpYXJyaG9lYSIsImZlY2VzIiwiaG9lIiwiaG9lcyIsInRob3QiLCJoZWlsIiwic3Vja3MiLCJzY2FtIiwicHV0YSIsInB1dGFzIiwicHV0byIsImNhenpvIiwiY3VsbyIsIm1lcmRhIiwia3lzIiwic3RmdSIsImFzcyIsImFzc2VzIiwiYnV0dCIsImJ1dHRzIl0sWyJzaGlpdGFrZSIsInNoaXRha2UiLCJtYXRzdXNoaXRhIiwic2N1bnRob3JwZSIsInB1c3N5Y2F0Il1d'));
+  const AS = { a: '[a4@*#]', b: '[b8]', e: '[e3*#]', g: '[g9]', i: '[i1!|*#]', o: '[o0*#]', s: '[s5$]', t: '[t7]', u: '[uv*#]' };
+  const any1 = l => '(?:' + l.map(w => w.split('').map(k => (AS[k] || k) + '+').join('')).join('|') + ')';
+  const RUDE = new RegExp(any1(BAD) + '|(?:^|[^a-z0-9])(?:' + any1(BAD_AT) + '|' + any1(BAD_IS) + '(?![a-z0-9]))');
+  const rude = t => {
+    let v = t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u200b-\u200f\u2060\ufeff\u00ad]/g, '');
+    FINE.forEach(w => { v = v.split(w).join(' '); });
+    /* single letters spaced or dotted out are read as one word */
+    return RUDE.test(v) || RUDE.test(v.replace(/(^|[^a-z0-9])((?:[a-z0-9@$!*][^a-z0-9@$!*]+){2,}[a-z0-9@$!*])(?![a-z0-9])/g, (m, a, b) => a + b.replace(/[^a-z0-9@$!*]/g, '')));
+  };
+  const nameNote = $('#nameNote'), tagNote = $('#tagNote');
+  const clean = (o, n, what) => { const v = o.value.trim(), no = !!v && rude(v), say = no ? 'We can\u2019t put that on a kiosk. Please try another ' + what + '.' : '';
+    if (n.textContent !== say) n.textContent = say; o.setAttribute('aria-invalid', String(no)); return no ? '' : v; };
+  const nameOf = () => clean(input, nameNote, 'name'), tagOf = () => noTag ? '' : clean(tag, tagNote, 'tagline');
+  const paint = (name, line) => {
+    const F = FACES[face] && FACES[face].ready ? FACES[face] : null;
+    const logo = X.logo.visible;
+    if (asIs) { tex.image = art; tex.needsUpdate = true; return; }
+    x.globalCompositeOperation = 'source-over'; x.drawImage(art, 0, 0);
+    /* lift the lettering off: the header's own bare rows, above and below it, blended across */
+    const L = 425, R = 1600, T = 46, B = 284, m = cvs(R - L, B - T), mx = m.getContext('2d');
+    mx.drawImage(art, L, B, R - L, 3, 0, 0, R - L, B - T);
+    mx.globalCompositeOperation = 'destination-in';
+    const g = mx.createLinearGradient(0, 0, 0, B - T); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); mx.fillStyle = g; mx.fillRect(0, 0, R - L, B - T);
+    x.drawImage(art, L, T, R - L, 3, L, T, R - L, B - T); x.drawImage(m, L, T);
+    if (!logo && F && noTag) letter(F, name || 'Pizzeria', 1010, F.drop ? 76 : 44, 1500, F.drop ? 172 : 240);
+    else if (!logo && F) {
+      letter(F, name || 'Pizzeria', 1010, F.drop ? 54 : 40, 1400, F.drop ? 122 : 166);
+      letter(F, line || 'That\u2019s always open', 1010, F.drop ? 216 : 218, 1200, F.drop ? 46 : 74);
+    } else if (!logo) {
+      x.fillStyle = '#430005'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      const word = (s, y, size, max, sp) => { let f = size; if ('letterSpacing' in x) x.letterSpacing = sp + 'px'; x.font = '800 ' + f + 'px Inter, system-ui, sans-serif';
+        const w = x.measureText(s).width; if (w > max) { f *= max / w; x.font = '800 ' + f + 'px Inter, system-ui, sans-serif'; } x.fillText(s, 1010, y - (size - f) * (noTag ? .364 : .3)); };
+      if (noTag) word((name || 'Pizzeria').toUpperCase(), 249, 230, 1500, 2);
+      else word((name || 'Pizzeria').toUpperCase(), 190, 168, 1500, 2), word((line || 'That\u2019s always open').toUpperCase(), 264, 58, 1300, 10);
+    }
+    tex.image = c; tex.needsUpdate = true;
+  };
+  let wait = 0;
+  const apply = () => { const n = nameOf(), t = tagOf(); paint(n, t); if (same) sameWrap(n, t); [WORLD.kioskScreen, WORLD.kioskInScreen, WORLD.kioskAtmScreen].forEach(s => s && s.name(n)); };
+  [input, tag].forEach(o => {
+    o.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(apply, 120); });
+    o.addEventListener('keydown', e => { if (e.key === 'Enter') o.blur(); });
+  });
+
+  const colour = h => { const v = BRAND.uBrand.value, own = sw.some(o => o.dataset.brand === h);
+    sw.forEach(o => press(o, o.dataset.brand === h));
+    any.parentNode.classList.toggle('on', !own); if (!own) any.parentNode.style.setProperty('--c', h);
+    if (h) { const n = parseInt(h.slice(1), 16); v.set((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255, 1); } else v.w = 0; };
+  sw.forEach(b => b.addEventListener('click', () => colour(b.dataset.brand)));
+  any.addEventListener('input', () => colour(any.value));
+
+  /* the side wrap: the visitor's image, filled to the wall's own shape (2.436 x 2.06 m,
+     so 2600 x 2200 px) and laid on the 3-D wall; on a phone the panel is then minimized, as it covers that wall */
+  const WR = { w: 2600, h: 2200 }, wrapBtn = $('.bp-wrap'), wrapOff = $('.bp-nowrap'), wrapFile = $('#brandWrap'), note = $('#wrapNote');
+  const SIZE = WR.w + ' \u00d7 ' + WR.h + ' px', wrapHint = $('#wrapHint'), sameBtn = $('.bp-same');
+  let same = false;                                            /* the wrap is the name and tagline, kept in step with them */
+  const wrapUp = own => { wrapOff.hidden = !own; wrapHint.hidden = own; wrapBtn.textContent = own ? 'Change image' : 'Upload an image'; if (!own) note.textContent = ''; };
+  const noWrap = () => { same = false; press(sameBtn, false); BRAND.uWrapOn.value = 0; box.classList.remove('wrapped'); wrapUp(false); wrapFile.value = ''; };
+  const layWrap = wc => { const u = WORLD.kioskWrap.uniforms.uW; if (u.value) u.value.dispose(); u.value = tx(wc, { srgb: false, aniso: 16 });
+    BRAND.uWrapOn.value = 1; box.classList.add('wrapped'); };
+  /* the name in the sign's own lettering, on as many lines as makes it largest, over the tagline */
+  const sameWrap = (name, line) => {
+    const W = 1820, H = 1540, F = FACES[face] && FACES[face].ready ? FACES[face] : null, up = !F || F.up, wc = cvs(W, H), y = wc.getContext('2d');
+    const font = f => F ? '400 ' + f + 'px "' + F.font + '", Inter, system-ui, sans-serif' : '800 ' + f + 'px Inter, system-ui, sans-serif';
+    const cap = t => up ? t.toUpperCase() : t, fit = (ls, w, h, lead) => { y.font = font(100); const m = ls.map(l => y.measureText(l));
+      const a = Math.max(...m.map(o => o.actualBoundingBoxAscent)), b = Math.max(...m.map(o => o.actualBoundingBoxDescent));
+      const f = Math.min(w / Math.max(...m.map(o => o.width)), h / (a + b + (ls.length - 1) * lead * 100)); return { ls, f: f * 100, a: a * f, b: b * f, step: lead * 100 * f }; };
+    const words = cap(name || 'Pizzeria').split(/\s+/), ways = [[words.join(' ')]], lead = F && !F.up ? 1.15 : .98;
+    for (let i = 1; i < words.length; i++) { ways.push([words.slice(0, i).join(' '), words.slice(i).join(' ')]);
+      for (let j = i + 1; j < words.length; j++) ways.push([words.slice(0, i).join(' '), words.slice(i, j).join(' '), words.slice(j).join(' ')]); }
+    const N = ways.map(l => fit(l, 1480, 860, lead)).sort((p, q) => q.f - p.f)[0];
+    const T = noTag ? null : fit([cap(line || 'That\u2019s always open')], 1300, Math.min(120, N.f * .42), 1);
+    const nh = N.a + N.b + (N.ls.length - 1) * N.step, gap = T ? Math.max(60, N.f * .2) : 0, top = (H - nh - gap - (T ? T.a + T.b : 0)) / 2;
+    y.textAlign = 'center'; y.textBaseline = 'alphabetic'; y.lineJoin = 'round';
+    const put = (t, f, at) => { y.font = font(f);
+      if (!F) { y.fillStyle = 'rgba(0,0,0,.66)'; y.fillText(t, W / 2, at); return; }   /* Clean is dark on the kiosk's own color, as on the sign */
+      if (F.drop) { y.fillStyle = 'rgba(0,0,0,.7)'; y.fillText(t, W / 2 - f * .085, at + f * .1); }
+      y.fillStyle = '#f6f1ea'; y.fillText(t, W / 2, at); if (F.bold) { y.strokeStyle = '#f6f1ea'; y.lineWidth = f * F.bold; y.strokeText(t, W / 2, at); } };
+    N.ls.forEach((t, i) => put(t, N.f, top + N.a + i * N.step));
+    if (T) put(T.ls[0], T.f, top + nh + gap + T.a);
+    layWrap(wc);
+  };
+  const setSame = on => { if (!on) { noWrap(); return; } wrapUp(false); same = true; press(sameBtn, true); apply(); };
+  sameBtn.addEventListener('click', () => { const on = !same; setSame(on); if (on && innerWidth <= 820) tuck(true); });   /* phones: the settings cover that wall */
+  wrapBtn.addEventListener('click', () => { wrapFile.value = ''; wrapFile.click(); });
+  wrapOff.addEventListener('click', () => { noWrap(); wrapBtn.focus(); });
+  let wrapArt = null, logoArt = null;                           /* the two images as drawn, for Save */
+  const putWrap = (url, back) => {                              /* back: a saved design coming back */
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url);
+      const iw = img.naturalWidth, ih = img.naturalHeight, cw = 1820, ch = 1540, k = Math.max(cw / iw, ch / ih), wc = cvs(cw, ch), wx = wc.getContext('2d'); wrapArt = wc;
+      wx.imageSmoothingQuality = 'high'; wx.drawImage(img, (cw - iw * k) / 2, (ch - ih * k) / 2, iw * k, ih * k);
+      same = false; press(sameBtn, false); layWrap(wc); wrapUp(true); if (back) return;
+      const off = iw / ih / (WR.w / WR.h);
+      note.textContent = off > 1.03 || off < .97 ? 'Your image is ' + iw + ' \u00d7 ' + ih + ' px, so we cropped it to fit. Use ' + SIZE + ' to show all of it.'
+        : iw < 1200 ? 'This image is small, so it may look blurry. Best size: ' + SIZE + '.' : '';
+      if (innerWidth <= 820) tuck(true); };
+    img.onerror = () => { URL.revokeObjectURL(url); note.textContent = 'We couldn\u2019t open that file. Please try a JPG or PNG.'; };
+    img.src = url;
+  };
+  wrapFile.addEventListener('change', () => { const f = wrapFile.files[0]; if (f) putWrap(URL.createObjectURL(f)); });
+
+  const extra = (b, on) => { const k = b.dataset.add; X[k].visible = on; press(b, on); if (k === 'lights') BRAND.uLed.value = on ? 1 : 0; relight(); };
+  adds.forEach(b => b.addEventListener('click', () => extra(b, !X[b.dataset.add].visible)));
+
+  const logoOff = $('.bp-nologo'), logoNote = $('#logoNote'), LSIZE = '1200 \u00d7 400 px', logoHint = $('#logoHint');
+  const logoUp = own => { logoOff.hidden = !own; logoHint.hidden = own; logoBtn.textContent = own ? 'Change image' : 'Upload an image'; };
+  const noLogo = () => { X.logo.visible = false; logoUp(false); file.value = ''; logoNote.textContent = ''; };
+  logoBtn.addEventListener('click', () => { file.value = ''; file.click(); });
+  logoOff.addEventListener('click', () => { noLogo(); apply(); logoBtn.focus(); });
+  const putLogo = (url, vector) => {
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url);
+      const iw = img.naturalWidth || 600, ih = img.naturalHeight || 300, k = Math.min(1024 / iw, 512 / ih), lc = cvs(Math.max(1, Math.round(iw * k)), Math.max(1, Math.round(ih * k)));
+      lc.getContext('2d').drawImage(img, 0, 0, lc.width, lc.height); logoArt = lc;
+      const u = X.logo.material.uniforms.uM; if (u.value) u.value.dispose(); u.value = tx(lc, { srgb: false });
+      const h = Math.min(.29, 1.7 * lc.height / lc.width); X.logo.scale.set(h * lc.width / lc.height, h, 1);
+      X.logo.visible = true; logoUp(true); apply();
+      logoNote.textContent = iw < 400 && !vector ? 'This logo is small, so it may look blurry. Best size: ' + LSIZE + '.' : ''; };
+    img.onerror = () => { URL.revokeObjectURL(url); logoNote.textContent = 'We couldn\u2019t open that file. Please try a PNG or JPG.'; };
+    img.src = url;
+  };
+  file.addEventListener('change', () => { const f = file.files[0]; if (f) putLogo(URL.createObjectURL(f), f.type === 'image/svg+xml'); });
+
+  /* Save: the design goes into this tab's own storage. Images are kept as they were
+     drawn, smaller if the browser has no room for them at full size */
+  const KEY = 'pfx-kiosk', save = $('.bp-save'), said = $('.bp-said');
+  /* a reload starts afresh; going to another page of the site and back keeps the design */
+  try { const nav = performance.getEntriesByType('navigation')[0]; if (nav && nav.type === 'reload') sessionStorage.removeItem(KEY); } catch (e) {}
+  const pack = (c, k, q) => { const o = cvs(Math.round(c.width * k), Math.round(c.height * k)), y = o.getContext('2d'); y.drawImage(c, 0, 0, o.width, o.height);
+    const d = o.toDataURL('image/webp', q); if (d.indexOf('data:image/webp') === 0) return d;
+    const a = y.getImageData(0, 0, o.width, o.height).data; for (let i = 3; i < a.length; i += 400) if (a[i] < 250) return d;   /* see-through: stays a PNG */
+    return o.toDataURL('image/jpeg', q); };
+  let savedT = 0, kept = null;
+  save.addEventListener('click', () => {
+    const on = sw.find(o => o.getAttribute('aria-pressed') === 'true');
+    const d = { name: nameOf(), tag: tagOf(), noTag, same, face, color: on ? on.dataset.brand : any.value, adds: adds.filter(b => X[b.dataset.add].visible).map(b => b.dataset.add) };
+    const hasW = BRAND.uWrapOn.value > 0 && !same && wrapArt, hasL = X.logo.visible && logoArt;
+    const ok = [[1, .86], [.6, .8], [.35, .75]].some(([k, q]) => {
+      if (hasW) d.wrap = pack(wrapArt, k, q); if (hasL) d.logo = pack(logoArt, k, .92);
+      try { sessionStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; }
+    });
+    kept = d; clearTimeout(savedT);
+    if (!ok) { said.textContent = 'Your browser wouldn\u2019t let us save this, but your design stays until you leave this page.'; return; }
+    said.textContent = ''; save.textContent = 'Saved';
+    savedT = setTimeout(() => { if (WORLD.kioskOpen) open(false); save.textContent = 'Save'; }, 900);
+  });
+  /* Share: a branded picture of the design, made here in the browser (nothing is uploaded).
+     A phone hands it to its own share menu, the only way a website can reach Instagram or a
+     story; a computer saves it */
+  const ks = $('#kioskShare'), k$ = q => ks.querySelector(q), pic = k$('.ks-pic img'), ksTip = k$('.ks-tip'), ksNote = k$('.ks-note');
+  const SAYS = ['My Take On A', '24/7 Pizzeria.'], CAPTION = SAYS.join(' ') + ' Design yours at poweredbypfx.com';
+  /* top: the logo and the name; line: the first headline baseline; foot: the address under it */
+  const SIZES = { post: { W: 1080, H: 1350, share: .74, cy: .425, top: 76, line: 1096, foot: 1238, big: 63, small: 20.25, own: 37.5, M: 74 },
+    story: { W: 1080, H: 1920, share: .878, cy: .434, top: 74, line: 1522, foot: 1766, big: 118, small: 27, own: 62, M: 63 } };
+  /* the PFX logo with its line (PFX logo types-01.svg), its black parts white for the dark picture.
+     Drawn rather than loaded: the line is live Inter, which an SVG loaded as an image can't use */
+  const MARK = { art: [
+      ['#fff', 'M713,257c-15.68-26.39-38.53-46.84-68.51-61.37-29.95-14.5-66.61-21.77-109.88-21.77h-159.11v525.19h103.46v-166.27h74.2c34.24,0,63.14-5.34,86.7-16.04,23.54-10.7,42.32-24.87,56.36-42.48,14.02-17.58,24.26-37.19,30.67-58.86,6.44-21.64,9.65-43.17,9.65-64.58,0-36.14-7.85-67.43-23.56-93.84ZM629.17,377.25c-2.62,9.03-6.9,17.71-12.86,26.03-5.95,8.34-14.14,15.25-24.61,20.71-10.47,5.47-23.54,8.19-39.24,8.19h-73.48v-158.39h74.2c18.07,0,32.47,3.08,43.17,9.27,10.7,6.19,18.66,13.81,23.9,22.84,5.24,9.03,8.68,17.94,10.34,26.74,1.67,8.8,2.52,15.81,2.52,21.05,0,6.67-1.33,14.53-3.93,23.56Z'],
+      ['#fff', 'M1088.56,378.53h-210.8v-104.75h142.99l-65.35-99.92h-181.11v525.19h103.46v-220.63h210.8l31.77-51.44-31.77-48.46Z'],
+      ['#c00022', 'M1503.61,173.86l-126.56,204.2-59.6-93.04,60.57-111.16h125.59Z'],
+      ['#c00022', 'M1331.82,436.38l-61.39,97.28-104.34,165.29h-132l165.01-262.54v-.03l-165.01-262.52h132l165.73,262.52Z'],
+      ['#c00022', 'M1503.61,698.95h-125.59l-56.87-104.41,51.82-80.93,8.14-12.34,122.51,197.68Z']],
+    line: [['PIZZA ', 0, .1], ['A', 323.22, .08], ['U', 390.89, .1], ['T', 462.91, .07], ['OM', 524.84, .1], ['A', 685.91, .01], ['TION EXPER', 747.85, .1], ['T', 1340.23, .1], ['S', 1404.59, .1]] };
+  const stamp = (y, left, top, w) => { const k = w / 1460; y.save(); y.translate(left - 230 * k, top - 173 * k); y.scale(k, k);
+    MARK.art.forEach(([c, d]) => { y.fillStyle = c; y.fill(new Path2D(d)); });
+    y.translate(230.02, 878.51); y.fillStyle = '#fff'; y.font = '500 85.71px Inter, system-ui, sans-serif'; y.textAlign = 'left'; y.textBaseline = 'alphabetic';
+    MARK.line.forEach(([t, x, ls]) => { if ('letterSpacing' in y) y.letterSpacing = ls * 85.71 + 'px'; y.fillText(t, x, 0); });
+    y.restore(); };
+  let shots = {}, size = 'post';
+  const say = t => { ksNote.textContent = t; };
+  const shoot = k => {
+    const S = SIZES[k], c = snapKiosk(S.W, S.H, S.share, S.cy), y = c.getContext('2d'), M = S.M, mid = S.W / 2;
+    const shade = (a, b, stops) => { const g = y.createLinearGradient(0, a, 0, b); stops.forEach(([at, o]) => g.addColorStop(at, 'rgba(3,4,6,' + o + ')')); y.fillStyle = g; y.fillRect(0, Math.min(a, b), S.W, Math.abs(b - a)); };
+    shade(S.line - 260, S.H, [[0, 0], [.3, .86], [.5, .97], [1, 1]]); shade(S.top + 190, 0, [[0, 0], [1, .6]]);
+    stamp(y, M, S.top, 236);
+    y.textBaseline = 'alphabetic'; y.textAlign = 'center'; y.fillStyle = '#fff';
+    /* letter-spaced text, centred on x without the space after its last letter */
+    const type = (t, x, at, font, ls) => { y.font = font + 'px Inter, system-ui, sans-serif'; if ('letterSpacing' in y) y.letterSpacing = ls + 'px'; y.fillText(t, x + ls / 2, at); };
+    const wide = (t, font, ls) => { y.font = font + 'px Inter, system-ui, sans-serif'; if ('letterSpacing' in y) y.letterSpacing = ls + 'px'; return y.measureText(t).width - ls; };
+    const own = (nameOf() || 'Pizzeria').toUpperCase(), most = S.W - M * 2 - 236 - 56;
+    const f = Math.min(S.own, S.own * most / wide(own, '800 ' + S.own, 0)), l = S.own / 2, w = Math.max(wide(own, '800 ' + f, 0), wide('MY PIZZA KIOSK', '500 ' + l, l * .16)), x = S.W - M - w / 2;
+    type('MY PIZZA KIOSK', x, S.top + l * .8, '500 ' + l, l * .16); type(own, x, S.top + l * 3.1, '800 ' + f, 0);
+    type(SAYS[0], mid, S.line, '600 ' + S.big, 0); type(SAYS[1], mid, S.line + S.big * 1.17, '600 ' + S.big, 0);
+    type('DESIGN YOURS AT POWEREDBYPFX.COM', mid, S.foot, '500 ' + S.small, S.small * .17);
+    return new Promise(res => c.toBlob(b => res({ file: new File([b], 'my-pizza-kiosk-' + k + '.jpg', { type: 'image/jpeg' }), url: URL.createObjectURL(b) }), 'image/jpeg', .93));
+  };
+  const drop = () => { Object.keys(shots).forEach(k => URL.revokeObjectURL(shots[k].url)); shots = {}; };
+  const TIP = { phone: 'Pick a size, then share it to any app.', desk: 'Pick a size, save your picture, then post it wherever you like.' };
+  let viaPhone = false;
+  const pickSize = k => { size = k; ks.querySelectorAll('[data-size]').forEach(b => press(b, b.dataset.size === k)); if (shots[k]) pic.src = shots[k].url; };
+  const track = how => { if (window.dataLayer) window.dataLayer.push({ event: 'kiosk_share', share_method: how, share_size: size }); };
+  const download = () => { const a = document.createElement('a'); a.href = shots[size].url; a.download = shots[size].file.name; document.body.appendChild(a); a.click(); a.remove(); };
+  $('.bp-share').addEventListener('click', async e => {
+    const b = e.currentTarget; if (b.disabled) return; b.disabled = true; said.textContent = '';
+    try {
+      if (document.fonts && document.fonts.load) await Promise.all([500, 600, 800].map(w => document.fonts.load(w + ' 40px Inter'))).catch(() => {});
+      drop(); shots.post = await shoot('post'); shots.story = await shoot('story');
+      viaPhone = matchMedia('(pointer: coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [shots.post.file] });
+      k$('.ks-go').textContent = viaPhone ? 'Share' : 'Save image'; k$('.ks-more').hidden = !viaPhone; ksTip.textContent = viaPhone ? TIP.phone : TIP.desk; say('');
+      ks.querySelectorAll('[data-size]').forEach(b => { b.querySelector('img').src = shots[b.dataset.size].url; });
+      pickSize(size); ks.showModal();
+    } catch (err) { said.textContent = 'We couldn\u2019t make your picture. Please try again.'; }
+    b.disabled = false;
+  });
+  ks.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => pickSize(b.dataset.size)));
+  const keep = () => { download(); track('save'); say('Saved. Look for it in your downloads.'); };
+  k$('.ks-go').addEventListener('click', () => { if (!viaPhone) { keep(); return; } track('phone'); navigator.share({ files: [shots[size].file] }).catch(err => { if (err && err.name !== 'AbortError') say('Your phone couldn\u2019t open its share menu. Save the image and post it from there.'); }); });
+  k$('.ks-save').addEventListener('click', keep);
+  k$('.ks-copy').addEventListener('click', () => { navigator.clipboard.writeText(CAPTION).then(() => say('Caption copied.'), () => say(CAPTION)); });
+  k$('.ks-close').addEventListener('click', () => ks.close());
+  ks.addEventListener('click', e => { if (e.target === ks) ks.close(); });
+  ks.addEventListener('keydown', e => e.stopPropagation());     /* Esc closes this window, not the panel behind it */
+  ks.addEventListener('close', () => { ks.querySelectorAll('img').forEach(i => i.removeAttribute('src')); drop(); });
+
+  const restore = () => {
+    let d = kept; if (!d) { try { d = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {} }
+    if (!d) return;
+    asIs = false; input.value = d.name || ''; tag.value = d.tag || ''; if (d.color) colour(d.color);
+    if (d.color && !sw.some(o => o.dataset.brand === d.color)) any.value = d.color;
+    adds.forEach(b => { if ((d.adds || []).indexOf(b.dataset.add) >= 0) extra(b, true); });
+    if (d.wrap) putWrap(d.wrap, true); if (d.logo) putLogo(d.logo, true);
+    setTag(!!d.noTag); setFace(d.face || 'clean'); if (d.same) setSame(true);
+  };
+
+  const clear = () => { said.textContent = ''; input.value = tag.value = ''; noLogo(); noWrap(); setTag(true); setFace('clean'); colour(''); adds.forEach(b => extra(b, false)); };
+  $('.bp-reset').addEventListener('click', () => { kept = null; try { sessionStorage.removeItem(KEY); } catch (e) {} clear(); });
+
+  const shut = $('.bp-close');
+  const panel = $('#brandPanel'), mini = $('.bp-min');
+  const tuck = on => { panel.classList.toggle('min', on); mini.setAttribute('aria-expanded', String(!on)); mini.setAttribute('aria-label', on ? 'Show the settings' : 'Minimize'); };
+  mini.addEventListener('click', () => tuck(!panel.classList.contains('min')));
+  const open = on => { tuck(false); if (on && asIs) { asIs = false; apply(); } WORLD.kioskOpen = on; box.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); (on ? shut : btn).focus({ preventScroll: true }); };
+  WORLD.shutBrush = () => open(false);
+  btn.addEventListener('click', () => open(!WORLD.kioskOpen));
+  /* Cancel: back to the design last saved, or to the kiosk as it comes */
+  const cancel = () => { asIs = true; clear(); restore(); open(false); };
+  shut.addEventListener('click', cancel);
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && WORLD.kioskOpen) cancel(); });
+  if (document.fonts && document.fonts.load) document.fonts.load('800 60px Inter');
+  document.body.appendChild(box);
+  box.hidden = false;
+  restore(); WORLD.brushName = () => { if (input.value) apply(); };   /* (again in start(): the later kiosks' screens aren't built yet) */
 }
 
 let FRAME = 0;
@@ -7128,14 +8067,62 @@ function render() {
   }
 }
 
+/* a picture of the hero kiosk for sharing: the same scene from the hero's own spot, whatever
+   the visitor's screen, framed on the kiosk (its width a share of the picture's, its middle
+   at cy). Drawn and copied in one go, then everything is put back before the page repaints */
+function snapKiosk(W, H, share, cy) {
+  const K = WORLD.kiosk, rise = WORLD.kioskRise, f0 = fadeIn, kx = K.position.x, rx = rise && rise.position.x;
+  const was = { p: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov, v: camera.view && camera.view.enabled ? Object.assign({}, camera.view) : null };
+  const out = cvs(W, H);
+  try {
+    renderer.setPixelRatio(1); renderer.setSize(W, H, false); sizePost();
+    if (POST.scene && POST.scene.samples !== 4) { POST.scene.samples = 4; POST.scene.dispose(); }
+    K.position.x = KIOSK.x; if (rise) rise.position.x = KIOSK.x;
+    if (WANT_SHADOW && WORLD.key) WORLD.key.shadow.needsUpdate = true;
+    const c = PATH[0];
+    camera.clearViewOffset(); camera.fov = c.fov; camera.aspect = W / H;
+    aimLevel(camera, new THREE.Vector3(...c.p), new THREE.Vector3(...c.t));
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); K.updateMatrixWorld(true);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const v = new THREE.Vector3();
+    K.traverseVisible(o => {
+      if (!o.isMesh || !o.geometry || (o.material && o.material.transparent)) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const b = o.geometry.boundingBox; if (b.max.y - b.min.y < .3) return;
+      for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(o.matrixWorld).project(camera);
+        const X = (v.x + 1) * .5 * W, Y = (1 - v.y) * .5 * H; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+    });
+    const z = share * W / (x1 - x0);
+    camera.setViewOffset(W, H, (x0 + x1) / 2 - W / 2 / z, (y0 + y1) / 2 - cy * H / z, W / z, H / z);
+    camera.updateMatrixWorld(true); CARDS.forEach(C => { C.dirty = true; }); fadeIn = 1;
+    render();
+    out.getContext('2d').drawImage(renderer.domElement, 0, 0);
+  } finally {
+    fadeIn = f0; resize(); K.position.x = kx; if (rise) rise.position.x = rx;
+    camera.position.copy(was.p); camera.quaternion.copy(was.q); camera.fov = was.fov; camera.shiftY = 0; camera.clearViewOffset();
+    if (was.v) camera.setViewOffset(was.v.fullWidth, was.v.fullHeight, was.v.offsetX, was.v.offsetY, was.v.width, was.v.height);
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); render();
+  }
+  return out;
+}
+
+/* at rest (nothing scrolled, no pointer moving, nothing opening) every other frame is
+   skipped: the picture barely changes, and the device stays cool for when it does */
+const REST = { on: false, skip: false, y: -1, since: 0 };
+function restCheck(now) {
+  const busy = clock < 3 || scrollY !== REST.y || RIG.intro < 1 || Math.abs(RIG.prog - RIG.smooth) > .0008 ||
+    Math.abs(RIG.tmx - RIG.mx) + Math.abs(RIG.tmy - RIG.my) > .004 || !!(WORLD.snow && WORLD.snow.visible);
+  REST.y = scrollY; if (busy) REST.since = now;
+  REST.on = now - REST.since > 700;
+}
 function frame(now) {
   if (!running) return;
+  if (REST.on && scrollY === REST.y && (REST.skip = !REST.skip)) { queue(); return; }
   const raw = (now - tPrev) / 1000 || 0;
   const dt = Math.min(raw, .05);              /* animation never jumps … */
   tPrev = now; clock += dt;
   fadeIn = INTRO.t0 ? sat((now - INTRO.t0) / 700) : 1;
 
-  if (!PERF.locked && clock > 2.2) {
+  if (!PERF.locked && clock > 2.2 && !REST.on) {
     PERF.acc += raw; PERF.n++;      /* … but the governor reads the truth */
     if (PERF.n >= 40 || PERF.acc > .9) {
       const avg = PERF.acc / PERF.n; PERF.acc = 0; PERF.n = 0;
@@ -7160,6 +8147,7 @@ function frame(now) {
   updateWorld(dt);
   updateCerts();
   render();
+  restCheck(now);
   queue();
 }
 const TIMER = qs('driver', 'raf') === 'timer';
@@ -7241,6 +8229,7 @@ function afterIntro(go) {
   if (v.paused) v.play().catch(once);
 }
 function start() {
+  if (WORLD.brushName) WORLD.brushName();
   addEventListener('resize', () => { resize(); }, { passive: true });
   addEventListener('orientationchange', () => setTimeout(resize, 250));
   document.addEventListener('visibilitychange', () => {
@@ -7263,7 +8252,7 @@ function start() {
     INTRO.t0 = REDUCE ? performance.now() - 4000 : performance.now();
     setTimeout(() => {
       document.body.classList.remove('is-locked');
-      $('#hero').querySelectorAll('[data-rv], .mask-line').forEach((e, i) =>
+      [...$('#hero').querySelectorAll('[data-rv], .mask-line')].forEach((e, i) =>
         setTimeout(() => e.classList.add('rv-in'), REDUCE ? 0 : 120 + i * 95));
       /* arriving from another page on a link like /#faq: the page was
          scroll-locked while the scene loaded, so take the reader there now */
@@ -7273,6 +8262,7 @@ function start() {
         scrollTo({ top: target.getBoundingClientRect().top + scrollY - navH, behavior: 'auto' });
       }
     }, REDUCE ? 0 : 340);
+    setTimeout(warmUp, 1600);
   });
   running = true; tPrev = performance.now();
   if (shot !== null) INTRO.t0 = 0;
