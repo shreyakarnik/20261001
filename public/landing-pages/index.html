@@ -1090,8 +1090,9 @@ body.flat-scene #vignette{ opacity:0 !important; transition:opacity .6s; }
 .certs{ position:fixed; left:var(--certs-x, auto); right:auto; bottom:144px; z-index:44; width:84px; transform:translateX(-50%);   /* centred under the search button (--certs-x, set by script) */
   opacity:0; visibility:hidden; pointer-events:none; transition:opacity .45s, visibility 0s .45s; }
 .certs.on{ opacity:1; visibility:visible; transition:opacity .45s, visibility 0s; }
-/* the cookie banner takes the same corner: the seal waits until it has been answered */
-body:has(.pfx-cookie.on) .certs{ opacity:0; visibility:hidden; }
+/* the cookie banner takes the same corner: the seal waits until it has been answered.
+   Upright phones have it at the bottom, clear of the seals, so nothing waits there */
+@media not all and (max-width:820px) and (min-height:560px){ body:has(.pfx-cookie.on) .certs{ opacity:0; visibility:hidden; } }
 .certs .seal20{ width:100%; height:auto; display:block; margin-bottom:26px; filter:drop-shadow(0 2px 10px rgba(0,0,0,.45)); }
 .certs img{ width:100%; height:auto; display:block; filter:drop-shadow(0 2px 10px rgba(0,0,0,.45)); }
 @media (max-width:820px){
@@ -1304,7 +1305,8 @@ body[data-layout-hero="b"] .hero-side .v{ color:rgba(238,243,247,.55); }
   opacity:0; visibility:hidden; transition:opacity .45s, visibility 0s .45s; }
 .brand-try.on, .brand-try.open{ opacity:1; visibility:visible; transition:opacity .45s, visibility 0s; }
 .brand-try[hidden]{ display:none; }
-body:has(.pfx-cookie.on) .brand-try:not(.open){ opacity:0; visibility:hidden; }
+@media not all and (max-width:820px) and (min-height:560px){ body:has(.pfx-cookie.on) .brand-try:not(.open){ opacity:0; visibility:hidden; } }
+body:has(.brand-try.open) .pfx-cookie{ opacity:0; visibility:hidden; }   /* the panel opens where the banner is: it comes back when the panel closes */
 body:has(.brand-try.wrapped) .certs:not(.solo){ opacity:0; visibility:hidden; }
 @media (min-width:821px){ .certs.solo{ bottom:54px; } }   /* no button under them on the later kiosks */
 .brand-btn{ position:absolute; inset:0; padding:0; display:grid; place-items:center; border:0; border-radius:50% !important;   /* the site squares every button */
@@ -1316,7 +1318,7 @@ body:has(.brand-try.wrapped) .certs:not(.solo){ opacity:0; visibility:hidden; }
 /* lifted off the kiosk: a dark shadow below, and a soft light around it, since dark alone is lost on this background */
 .brand-try .brand-btn{ box-shadow:0 10px 24px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.4), 0 0 0 5px rgba(255,255,255,.16), 0 0 30px rgba(255,255,255,.28); }
 /* a jiggle when the button first shows, and one more 5 s on (script starts it, once a visit to the page) */
-.brand-try.jig .brand-btn{ animation:brandJig 5s 1s 2 both; }
+.brand-try.jig .brand-btn{ animation:brandJig 5s .2s 2 both; }
 @keyframes brandJig{ 0%, 18%, 100%{ transform:none; } 2%{ transform:scale(1.07) rotate(-5deg); } 5%{ transform:scale(1.07) rotate(5deg); } 8%{ transform:scale(1.07) rotate(-4deg); } 11%{ transform:scale(1.05) rotate(3deg); } 14%{ transform:scale(1.02) rotate(-1.5deg); } }
 /* the panel, with the "Let's Talk" form's card and fields: it takes the place of the hero's
    copy, on the left, so the kiosk it restyles stays in full view */
@@ -7545,7 +7547,7 @@ function updateCerts() {
      kiosk): the hero, the indoor kiosk's hold, and the ATM once the turn is done */
   const sm = RIG.smooth;
   const onKiosk = sm < .5 || (sm > 1.9 && sm < 2.12) || (sm > 2.45 && sm < 3.42);
-  const on = onKiosk && RIG.intro > .9 && !certsCovered();
+  const on = onKiosk && RIG.intro > .3 && !certsCovered();
   const first = sm < .5;                        /* the outdoor kiosk, the one that can be restyled */
   if (on) CERTS.classList.toggle('solo', !first);
   CERTS.classList.toggle('on', on);
@@ -8010,8 +8012,8 @@ function wireBrand() {
   const open = on => { tuck(false); if (on && asIs) { asIs = false; apply(); } WORLD.kioskOpen = on; box.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); (on ? shut : btn).focus({ preventScroll: true }); };
   WORLD.shutBrush = () => open(false);
   btn.addEventListener('click', () => open(!WORLD.kioskOpen));
-  /* the jiggle waits until the button can be seen (it is hidden behind the cookie notice), and ends at the first tap */
-  const jig = setInterval(() => { if (document.hidden || !box.classList.contains('on') || getComputedStyle(box).visibility !== 'visible') return; clearInterval(jig); box.classList.add('jig'); }, 300);
+  /* the jiggle waits until the button can be seen (on computers it is hidden behind the cookie notice), and ends at the first tap */
+  const jig = setInterval(() => { if (document.hidden || !box.classList.contains('on') || getComputedStyle(box).visibility !== 'visible') return; clearInterval(jig); box.classList.add('jig'); }, 60);
   btn.addEventListener('animationend', () => box.classList.remove('jig'));
   btn.addEventListener('click', () => { clearInterval(jig); box.classList.remove('jig'); });
   /* Cancel: back to the design last saved, or to the kiosk as it comes */
