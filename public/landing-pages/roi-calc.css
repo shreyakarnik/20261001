@@ -84,9 +84,9 @@
   -webkit-mask-image:linear-gradient(#000, transparent); mask-image:linear-gradient(#000, transparent); }
 .is-locked .roi-more > *{ filter:blur(3px); }
 .is-locked .calc-left, .is-locked .calc-right{ padding-bottom:0; }
-.roi-gate{ padding:34px 36px 30px; border-top:1px solid rgba(255,255,255,.16); background:#0d0e10; }
+.roi-gate{ position:relative; padding:40px 36px 34px; border-top:3px solid #c00022; background:#2a060d; }
 .roi-gate[hidden]{ display:none; }
-.roi-gate-head h3{ margin:0; font-size:26px; line-height:1.25; font-weight:500; color:#fff; }
+.roi-gate-head h3{ margin:0; font-size:32px; line-height:1.25; font-weight:500; color:#fff; }
 .roi-gate-head p{ margin:8px 0 0; font-size:15px; line-height:1.6; color:#e4e8e5; }
 .roi-gate-row{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px 28px; align-items:end; margin-top:24px; }
 .roi-gate .gate-form .btn-primary{ width:auto; justify-self:start; min-height:44px; margin:0; white-space:nowrap; }
@@ -96,7 +96,7 @@
 .roi-gate .gate-consent{ margin:18px 0 0; }
 @media (max-width:900px){
   .roi-gate{ padding:28px 20px 26px; }
-  .roi-gate-head h3{ font-size:22px; }
+  .roi-gate-head h3{ font-size:25px; }
   .roi-gate-row{ grid-template-columns:1fr; gap:18px; }
   .roi-gate-wide{ grid-column:auto; }
   .roi-gate .gate-form .btn-primary{ width:100%; justify-self:stretch; }
@@ -107,3 +107,31 @@
   .roi-gate .gate-form .form-group textarea{ --h:69px; }   /* two lines, so the examples show in full */
   .roi-gate .gate-form .form-group textarea::placeholder{ font-size:15px; }
 }
+
+/* the same form as a pop-up, after a short preview */
+.roi-pop-x{ display:none; }
+.roi-pop{ width:min(720px, calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 32px); margin:auto; padding:0; overflow-y:auto; overscroll-behavior:contain;
+  border:1px solid rgba(255,255,255,.18); border-radius:0; background:#14070a; color:#fff; box-shadow:0 30px 90px rgba(0,0,0,.7); }
+.roi-pop:focus{ outline:0; }
+.roi-pop::backdrop{ background:rgba(0,0,0,.72); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+.roi-pop[open]{ animation:roi-pop .35s cubic-bezier(.2,.7,.2,1); }
+@keyframes roi-pop{ from{ opacity:0; transform:translateY(22px); } }
+@media (prefers-reduced-motion:reduce){ .roi-pop[open]{ animation:none; } }
+.roi-pop .roi-gate{ background:none; }
+.roi-pop .roi-gate-head{ padding-right:36px; }
+.roi-pop .roi-pop-x{ display:grid; place-items:center; position:absolute; top:12px; right:12px; width:44px; height:44px; padding:0; border:0; background:none; color:#fff; font:400 18px/1 'Inter', system-ui, sans-serif; cursor:pointer; }
+.roi-pop .roi-pop-x:focus-visible{ outline:2px solid #fff; outline-offset:-4px; }
+.roi-pop .roi-gate .gate-form .btn-primary{ width:100%; grid-column:1 / -1; }
+@media (min-width:601px){ .roi-pop .roi-gate-row{ grid-template-columns:repeat(2, minmax(0, 1fr)); } .roi-pop .roi-gate-wide{ grid-column:1 / -1; } }
+@media (max-width:600px){
+  .roi-pop .roi-gate{ padding:26px 20px 20px; }
+  .roi-pop .roi-gate-row{ gap:12px; margin-top:16px; }
+  .roi-pop .roi-gate-head h3{ font-size:23px; }
+  .roi-pop .gate-consent{ font-size:11.5px; margin-top:12px; }
+}
+
+/* settings that open with the form: greyed out, with a small padlock */
+.calc-box{ scroll-margin-top:100px; }
+.is-locked .roi-lock{ opacity:.42; filter:grayscale(1); user-select:none; -webkit-user-select:none; }
+.is-locked .ig.roi-lock > label::after{ content:""; display:inline-block; width:12px; height:12px; margin-left:8px; vertical-align:-1px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Crect x='4' y='11' width='16' height='10'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat; }

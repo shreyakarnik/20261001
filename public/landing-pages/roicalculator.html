@@ -200,7 +200,7 @@ footer{
 <link rel="stylesheet" href="pfx-nav.css?v=11">
 <link rel="stylesheet" href="pfx-theme.css?v=51">
 <link rel="stylesheet" href="pfx-site.css?v=25">
-<link rel="stylesheet" href="roi-calc.css?v=6">
+<link rel="stylesheet" href="roi-calc.css?v=7">
 </head>
 <body>
 
@@ -227,7 +227,7 @@ footer{
 <section class="calc-section">
   <div class="calc-inner">
     <h1>ROI Calculator</h1>
-    <p class="sub">Adjust the numbers below to model your expected returns from a PFX kiosk.</p>
+    <p class="sub">Change how many pizzas you sell a day and see what a PFX kiosk could return.</p>
 
     <div class="calc-box is-locked" id="calcBox">
       <div class="calc-header">
@@ -236,7 +236,7 @@ footer{
             <h3>Licensee ROI calculator</h3>
             <p>Illustrative estimates only — not a guarantee of earnings. Actual results vary by location, foot traffic, and operating conditions.</p>
           </div>
-          <div style="display:flex;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;flex-shrink:0;align-self:center;">
+          <div class="roi-lock" inert style="display:flex;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;flex-shrink:0;align-self:center;">
             <button id="btn-usd" onclick="setCurrency('usd')" style="padding:9px 18px;background:var(--red);color:white;font-family:inherit;font-size:12px;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;">🇺🇸 USD</button>
             <button id="btn-cad" onclick="setCurrency('cad')" style="padding:9px 18px;background:white;color:#20242c;font-family:inherit;font-size:12px;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;">🇨🇦 CAD</button>
           </div>
@@ -245,7 +245,7 @@ footer{
       <div class="calc-cols">
         <div class="calc-left">
           <div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--hint);margin-bottom:14px;">Select unit type</div>
-          <div class="model-btns">
+          <div class="model-btns roi-lock" inert>
             <button id="mbtn-atm" class="mbtn on" onclick="setModel('atm',this)">ATM Style<span class="mprice">$86,078</span></button>
             <button id="mbtn-indoor" class="mbtn" onclick="setModel('indoor',this)">Indoor Kiosk<span class="mprice">$98,216</span></button>
             <button id="mbtn-outdoor" class="mbtn" onclick="setModel('outdoor',this)">Outdoor Kiosk<span class="mprice">$109,617</span></button>
@@ -253,7 +253,7 @@ footer{
 
           <div class="sec-div">Revenue inputs</div>
 
-          <div class="ig">
+          <div class="ig roi-lock" inert>
             <label>Number of units</label>
             <div class="sr">
               <input type="range" id="inp-units" min="1" max="20" step="1" value="1" oninput="calc()">
@@ -267,7 +267,7 @@ footer{
               <span class="sv" id="out-pizzas">20</span>
             </div>
           </div>
-          <div class="ig">
+          <div class="ig roi-lock" inert>
             <label>Average sell price per pizza</label>
             <div class="sr">
               <input type="range" id="inp-price" min="5" max="30" step="0.5" value="12.5" oninput="calc()">
@@ -277,7 +277,7 @@ footer{
 
           <div class="sec-div">Cost inputs</div>
 
-          <div class="ig">
+          <div class="ig roi-lock" inert>
             <label>Avg pizza cost (COGS)</label>
             <div class="pf"><span class="px cur-sym">$</span><input type="number" id="inp-cogs" value="3.50" min="0" step="0.10" oninput="calc()"></div>
             <div class="hint-t">Pizza ingredients only — box &amp; disk cost added automatically</div>
@@ -374,10 +374,12 @@ footer{
         </div>
       </div>
 
+      <div class="roi-gate-slot" id="roiGateSlot">
       <div class="roi-gate" id="roiGate">
+        <button type="button" class="roi-pop-x" id="roiPopClose" aria-label="Close">X</button>
         <div class="roi-gate-head">
-          <h3>See How Your Kiosk Performs With Your Own Costs</h3>
-          <p>Add rent, card fees, utilities and maintenance, and find out where every dollar goes. Only three quick answers needed.</p>
+          <h3 id="roiGateTitle">See How Your Kiosk Performs With Your Own Costs</h3>
+          <p>Pick your kiosk, set your own price, and add rent, fees and maintenance to see where every dollar goes. Only three quick answers needed.</p>
         </div>
         <form class="gate-form" id="gateForm" novalidate>
           <div class="roi-gate-row">
@@ -410,6 +412,7 @@ footer{
           <p class="gate-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>
         </form>
       </div>
+      </div>
     </div>
 
     <div class="disc">
@@ -426,6 +429,9 @@ footer{
   </section>
 </div>
 </div>
+
+<!-- the same form, brought to the front after a short preview (script below) -->
+<dialog class="roi-pop" id="roiPop" tabindex="-1" aria-labelledby="roiGateTitle"></dialog>
 
 <footer>
   <div class="footer-inner">
@@ -571,10 +577,13 @@ calc();
   /* =========================================================
      ROI CALCULATOR: OPEN PREVIEW + SHORT FORM
      -------------------------------------------------------
-     Anyone can use the first part: unit type, units, pizzas per
-     day, price and pizza cost, with the main results. The rest
-     (.roi-more: fees, rent, utilities, maintenance, lifespan and
-     the breakdown) opens once the form is sent.
+     Anyone can change the pizzas sold per day and see the main
+     results. The other settings (.roi-lock, greyed out) and the
+     rest of the calculator (.roi-more, faded) open once the form is
+     sent. A tap on any of them brings the form up.
+     After a short try (15 seconds, or two changes) the form pops up,
+     once per visit to the page. Closing it goes back to the preview,
+     and the form stays under the calculator.
      Nothing is remembered: the form is asked for on every visit.
      The hidden "website" field is the bot check.
      It posts to the same HubSpot form as every "Let's Talk!" form
@@ -593,14 +602,67 @@ calc();
       errorBox.classList.toggle('show', !!text);
       if (field) field.focus();
     }
+    /* ---- the pop-up: the form itself moves into the dialog and back, so nothing typed is lost */
+    var gate = document.getElementById('roiGate'), slot = document.getElementById('roiGateSlot'), pop = document.getElementById('roiPop');
+    var SECONDS = 15, CHANGES = 2;
+    var changes = 0, wait;
+    function busy(){   // not on top of something else, and not when the form is already in front of them
+      var r = gate.getBoundingClientRect(), a = document.activeElement;
+      return document.hidden || form.contains(a)
+        || (r.top < innerHeight * .55 && r.bottom > innerHeight * .3)
+        || document.documentElement.classList.contains('pfx-nav-open')
+        || !!document.querySelector('.tm-overlay.open, .tm-overlay.show')
+        || (innerWidth <= 820 && !!document.querySelector('.pfx-cookie'));
+    }
+    function due(delay){
+      if (wait) return;
+      wait = setTimeout(function tryNow(){
+        if (gate.hidden) return;
+        if (busy()) { wait = setTimeout(tryNow, 1500); return; }
+        openPop();
+      }, delay);
+    }
+    function openPop(){
+      clearTimeout(timer); clearTimeout(wait); wait = wait || 1;   // comes up by itself once at most
+      if (!pop.showModal) return gate.scrollIntoView({ block: 'center' });
+      if (pop.open || gate.hidden) return;
+      slot.style.minHeight = slot.offsetHeight + 'px';   // the page behind doesn't jump
+      pop.appendChild(gate);
+      document.documentElement.style.overflow = 'hidden';
+      pop.showModal();
+      if (innerWidth > 820) f.fullname.focus(); else pop.focus();   // no keyboard springing up on phones
+    }
+    function putBack(){
+      if (gate.parentNode === slot) return;
+      slot.appendChild(gate);
+      slot.style.minHeight = '';
+      document.documentElement.style.overflow = '';
+    }
+    function closePop(){ if (pop.open) pop.close(); putBack(); }
+    var timer = setTimeout(function(){ due(0); }, SECONDS * 1000);
+    function changed(){ if (++changes === CHANGES) due(1200); }   // a moment to see the result first
+    document.querySelector('.calc-left').addEventListener('change', changed);
+    // locked settings are inert, so the click lands on the box around them: go by where it was
+    document.getElementById('calcBox').addEventListener('click', function(e){
+      if (gate.hidden || gate.contains(e.target)) return;
+      var hit = [].some.call(document.querySelectorAll('.roi-lock, .roi-more'), function(el){
+        var r = el.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      });
+      if (hit) openPop();
+    });
+    document.getElementById('roiPopClose').addEventListener('click', closePop);
+    pop.addEventListener('close', putBack);   // Escape
+    pop.addEventListener('mousedown', function(e){ var r = pop.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePop(); });   // the dimmed page around it
+
     function unlock(){
+      closePop();
       document.getElementById('calcBox').classList.remove('is-locked');
-      document.querySelectorAll('.roi-more').forEach(function(el){ el.inert = false; });
+      document.querySelectorAll('.roi-lock, .roi-more').forEach(function(el){ el.inert = false; });
       document.getElementById('roiGate').hidden = true;
-      // bring the first newly opened input into view
-      var first = document.getElementById('inp-cc');
-      first.focus({ preventScroll: true });
-      first.closest('.ig').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      // back to the top of the calculator, where the opened settings start
+      document.querySelector('.mbtn.on').focus({ preventScroll: true });
+      document.getElementById('calcBox').scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
 
     // a text area only so the examples can wrap on phones: Enter sends the form, as in any other field
