@@ -260,8 +260,8 @@
       <p class="kiosk-note" data-kiosk-note hidden></p>
       <p class="consent-text">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>
       <div class="checkbox-row">
-        <input type="checkbox" id="consent-comms" name="consent_comms" value="1" required>
-        <label for="consent-comms">I agree to receive marketing and promotional text messages from Powered by PFX.*</label>
+        <input type="checkbox" id="consent-comms" name="consent_comms" value="1">
+        <label for="consent-comms">I agree to receive marketing and promotional text messages from Powered by PFX. (optional)</label>
       </div>
 
 
@@ -389,7 +389,7 @@
      ========================================================= */
   var HUBSPOT_PORTAL_ID = "14495142";
   var HUBSPOT_FORM_GUID  = "8eea1b28-f409-476f-95c0-48d769f516ae";   /* https://8moiu.share.hsforms.com/2juobKPQJR2-VwEjXafUWrg */
-  var HUBSPOT_SUBSCRIPTION_ID = 11922088;   /* the form's required consent box */
+  var HUBSPOT_SUBSCRIPTION_ID = 11922088;   /* the form's consent box, optional here */
 
   function submitToHubspot(event){
     event.preventDefault();
@@ -435,7 +435,7 @@
       legalConsentOptions: { consent: {
         consentToProcess: true,
         text: "PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.",
-        communications: [{ value: !!data.get('consent_comms'), subscriptionTypeId: HUBSPOT_SUBSCRIPTION_ID, text: "I agree to receive marketing and promotional text messages from Powered by PFX." }]
+        communications: data.get('consent_comms') ? [{ value: true, subscriptionTypeId: HUBSPOT_SUBSCRIPTION_ID, text: "I agree to receive marketing and promotional text messages from Powered by PFX." }] : []
       } }
     };
 

@@ -18,7 +18,7 @@
 (function(){
   var TALK_HUBSPOT_PORTAL_ID = "14495142";
   var TALK_HUBSPOT_FORM_GUID = "8eea1b28-f409-476f-95c0-48d769f516ae";   /* https://8moiu.share.hsforms.com/2juobKPQJR2-VwEjXafUWrg */
-  /* the HubSpot form's required consent box ("other communications" subscription) */
+  /* the HubSpot form's consent box, optional here ("other communications" subscription) */
   var TALK_HUBSPOT_SUBSCRIPTION_ID = 11922088;
 
   // `id` keeps the checkbox/label pairs unique when the form appears twice on a page.
@@ -80,7 +80,7 @@
     + '        </div>'
     + '        <p class="kiosk-note" data-kiosk-note hidden></p>'
     + '        <p class="tm-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>'
-    + '        <div class="tm-checkbox-row"><input type="checkbox" id="' + id + 'Consent" name="consent_comms" value="1" required><label for="' + id + 'Consent">I agree to receive marketing and promotional text messages from Powered by PFX.*</label></div>'
+    + '        <div class="tm-checkbox-row"><input type="checkbox" id="' + id + 'Consent" name="consent_comms" value="1"><label for="' + id + 'Consent">I agree to receive marketing and promotional text messages from Powered by PFX. (optional)</label></div>'
     + '        <div class="tm-actions">'
     + '          <button type="submit" class="tm-submit">Submit Inquiry</button>'
     + '          <button type="button" class="tm-add-more">Add More Information +</button>'
@@ -185,7 +185,7 @@
         legalConsentOptions: { consent: {
           consentToProcess: true,
           text: "PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.",
-          communications: [{ value: !!data.get('consent_comms'), subscriptionTypeId: TALK_HUBSPOT_SUBSCRIPTION_ID, text: "I agree to receive marketing and promotional text messages from Powered by PFX." }]
+          communications: data.get('consent_comms') ? [{ value: true, subscriptionTypeId: TALK_HUBSPOT_SUBSCRIPTION_ID, text: "I agree to receive marketing and promotional text messages from Powered by PFX." }] : []
         } }
       };
       var endpoint = "https://api.hsforms.com/submissions/v3/integration/submit/"

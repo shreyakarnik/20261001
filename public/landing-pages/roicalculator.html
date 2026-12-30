@@ -158,34 +158,7 @@ footer{
 
 .disc{font-size:12px;color:var(--hint);line-height:1.7;border-top:1px solid var(--border);padding-top:22px;margin-top:28px;font-weight:400;max-width:1160px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0;}
 
-/* GATE — lead-capture modal shown over a dimmed, non-interactive calculator until the form is submitted */
-.gate-overlay{
-  position:fixed; inset:0; z-index:500;
-  background:rgba(0,0,0,0.62);
-  display:flex; align-items:center; justify-content:center;
-  padding:40px 20px; overflow-y:auto;
-}
-body.gate-locked{overflow:hidden;}
-.gate-modal{
-  position:relative;
-  background:var(--white); border:1px solid var(--border2); border-radius:12px; width:100%; max-width:640px;
-  padding:36px; box-shadow:0 24px 70px rgba(0,0,0,0.5); margin:auto;
-}
-.gate-skip{
-  position:absolute; top:16px; right:16px;
-  font-size:12.5px; font-weight:400; color:var(--hint);
-  background:none; border:none; cursor:pointer; padding:6px 8px; border-radius:12px;
-  text-decoration:none;
-}
-.gate-skip:hover{color:var(--black); background:var(--off2);}
-.gate-head{text-align:center;margin-bottom:28px;}
-.gate-head .eyebrow{color:var(--red);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;}
-.gate-head h1{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-0.5px;margin-bottom:5px;}
-.gate-head .sub{font-size:15px;color:var(--hint);font-weight:400;line-height:1.7;}
-.gate-form .form-section-title{font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);border-bottom:1px solid var(--border);padding-bottom:9px;margin:24px 0 18px;}
-.gate-form .form-section-title:first-child{margin-top:0;}
-.gate-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
-.gate-form .form-row.single{grid-template-columns:1fr;}
+/* the short form that opens the rest of the calculator (layout in roi-calc.css) */
 .gate-form .form-group{display:flex;flex-direction:column;gap:6px;}
 .gate-form .form-group label{font-size:12.5px;font-weight:400;color:var(--muted);}
 .gate-form input[type="text"], .gate-form input[type="tel"], .gate-form input[type="email"], .gate-form select{
@@ -195,8 +168,6 @@ body.gate-locked{overflow:hidden;}
 .gate-form input:focus, .gate-form select:focus{outline:2px solid var(--red);outline-offset:1px;}
 .hp-field{position:absolute;left:-9999px;top:-9999px;} /* honeypot — never visible to real visitors */
 .gate-consent{font-size:12.5px;line-height:1.6;color:rgba(223,231,224,.82);margin:18px 0 10px;}
-.gate-check{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.5;color:#fff;margin:0 0 18px;cursor:pointer;}
-.gate-check input{width:16px;height:16px;margin-top:2px;flex:0 0 auto;accent-color:var(--red);cursor:pointer;}
 .gate-error{
   display:none;background:var(--red-light);border:1px solid var(--red-border);color:#c00022;
   font-size:13px;border-radius:12px;padding:10px 12px;margin-bottom:14px;
@@ -224,15 +195,12 @@ body.gate-locked{overflow:hidden;}
   .calc-cols{grid-template-columns:1fr;}
   .calc-left{border-right:none;border-bottom:1px solid var(--border2);}
   .calc-header,.calc-left,.calc-right{padding:24px;}
-  .gate-overlay{padding:16px;}
-  .gate-modal{padding:22px;}
-  .gate-form .form-row{grid-template-columns:1fr;}
 }
 </style>
 <link rel="stylesheet" href="pfx-nav.css?v=11">
 <link rel="stylesheet" href="pfx-theme.css?v=51">
 <link rel="stylesheet" href="pfx-site.css?v=25">
-<link rel="stylesheet" href="roi-calc.css?v=5">
+<link rel="stylesheet" href="roi-calc.css?v=6">
 </head>
 <body>
 
@@ -255,71 +223,13 @@ body.gate-locked{overflow:hidden;}
   </div>
 </header>
 
-<div class="gate-overlay" id="gateOverlay">
-  <div class="gate-modal">
-    <a href="/" class="gate-skip" aria-label="Skip and return to the homepage">Skip →</a>
-    <div class="gate-head">
-      <div class="eyebrow">ROI Calculator</div>
-      <h1>See Your Projected Earnings</h1>
-      <p class="sub">Enter your details below to unlock the interactive PFX licensee ROI calculator.</p>
-    </div>
-
-    <div class="gate-error" id="gateError"></div>
-
-    <form class="gate-form" id="gateForm" onsubmit="return submitGateForm(event);">
-      <div class="form-section-title">Your Information</div>
-      <div class="form-row">
-        <div class="form-group"><label>First Name*</label><input type="text" name="firstname" required></div>
-        <div class="form-group"><label>Last Name*</label><input type="text" name="lastname" required></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Phone*</label><input type="tel" name="phone" required></div>
-        <div class="form-group"><label>Email*</label><input type="email" name="email" required></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Country*</label>
-          <select name="country" required>
-            <option value=""></option>
-            <option>Canada</option>
-            <option>United States</option>
-            <option>Mexico/Costa Rica</option>
-            <option>Outside of North America</option>
-          </select>
-        </div>
-        <div class="form-group"><label>State/Province*</label><input type="text" name="province" autocomplete="address-level1" required></div>
-      </div>
-
-      <div class="form-row single">
-        <div class="form-group"><label>Company Name</label><input type="text" name="company"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Location</label><input type="text" name="location"></div>
-        <div class="form-group"><label>Postal Code</label><input type="text" name="pincode" autocomplete="postal-code"></div>
-      </div>
-
-      <!-- Honeypot: invisible to real visitors, but simple bots often fill every field they see -->
-      <div class="hp-field" aria-hidden="true">
-        <label for="website">Leave this field blank</label>
-        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-      </div>
-
-      <p class="kiosk-note" data-kiosk-note hidden></p>
-      <p class="gate-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>
-      <label class="gate-check"><input type="checkbox" name="consent_comms" value="1" required> I agree to receive marketing and promotional text messages from Powered by PFX.*</label>
-
-      <button type="submit" class="btn-primary" id="gateSubmitBtn">Unlock Calculator</button>
-    </form>
-  </div>
-</div>
-
-<div id="calcContent" aria-hidden="true">
+<div id="calcContent">
 <section class="calc-section">
   <div class="calc-inner">
     <h1>ROI Calculator</h1>
     <p class="sub">Adjust the numbers below to model your expected returns from a PFX kiosk.</p>
 
-    <div class="calc-box">
+    <div class="calc-box is-locked" id="calcBox">
       <div class="calc-header">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;">
           <div>
@@ -373,6 +283,8 @@ body.gate-locked{overflow:hidden;}
             <div class="hint-t">Pizza ingredients only — box &amp; disk cost added automatically</div>
           </div>
 
+          <!-- opens with the form below; until then a faded glimpse (roi-calc.css, .is-locked) -->
+          <div class="roi-more" inert>
           <div class="ig">
             <label>Payment processing fee</label>
             <div class="sr">
@@ -412,6 +324,7 @@ body.gate-locked{overflow:hidden;}
             </div>
             <div class="hint-t">PFX machines are built for long-term operation</div>
           </div>
+          </div>
         </div>
 
         <div class="calc-right">
@@ -442,6 +355,7 @@ body.gate-locked{overflow:hidden;}
             </div>
           </div>
 
+          <div class="roi-more" inert>
           <div class="bbar-wrap">
             <div class="bbar-top"><span>Revenue breakdown</span><span id="out-bleg">—</span></div>
             <div class="bbar"><div class="bbar-fill" id="bbar" style="width:50%"></div></div>
@@ -456,7 +370,45 @@ body.gate-locked{overflow:hidden;}
             <div class="pr"><span class="p-l" id="pl-maint-l">— Maintenance (off)</span><span class="p-v" id="pl-maint">$0</span></div>
             <div class="pr"><span class="p-l">Net earnings / month</span><span class="p-v" id="pl-net">—</span></div>
           </div>
+          </div>
         </div>
+      </div>
+
+      <div class="roi-gate" id="roiGate">
+        <div class="roi-gate-head">
+          <h3>See How Your Kiosk Performs With Your Own Costs</h3>
+          <p>Add rent, card fees, utilities and maintenance, and find out where every dollar goes. Only three quick answers needed.</p>
+        </div>
+        <form class="gate-form" id="gateForm" novalidate>
+          <div class="roi-gate-row">
+            <div class="form-group"><label for="gateName">Name</label><input type="text" id="gateName" name="fullname" autocomplete="name" maxlength="100"></div>
+            <div class="form-group"><label for="gatePhone">Phone</label><input type="tel" id="gatePhone" name="phone" autocomplete="tel" maxlength="30"></div>
+            <div class="form-group"><label for="gateEmail">Email*</label><input type="email" id="gateEmail" name="email" autocomplete="email" required></div>
+            <div class="form-group">
+              <label for="gateCountry">Country*</label>
+              <select id="gateCountry" name="country" required>
+                <option value=""></option>
+                <option>Canada</option>
+                <option>United States</option>
+                <option>Mexico/Costa Rica</option>
+                <option>Outside of North America</option>
+              </select>
+            </div>
+            <div class="form-group roi-gate-wide">
+              <label for="gateBusiness">Business Type*</label>
+              <textarea id="gateBusiness" name="business" rows="1" maxlength="100" placeholder="Pizzeria Owner, Restaurant Owner, Entrepreneur" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="gateSubmitBtn">See My Full Numbers</button>
+          </div>
+          <!-- Honeypot: invisible to real visitors, but simple bots often fill every field they see -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Leave this field blank</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="gate-error" id="gateError" role="alert"></div>
+          <p class="kiosk-note" data-kiosk-note hidden></p>
+          <p class="gate-consent">PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.</p>
+        </form>
       </div>
     </div>
 
@@ -617,116 +569,93 @@ calc();
 
 <script>
   /* =========================================================
-     ROI CALCULATOR GATE — lead-capture modal (no CAPTCHA)
+     ROI CALCULATOR: OPEN PREVIEW + SHORT FORM
      -------------------------------------------------------
-     1. The reCAPTCHA has been removed; the hidden honeypot field
-        is the only bot check left.
-     2. In HubSpot, create a form matching the fields below
-        (or reuse an existing one) and replace GATE_PORTAL_ID /
-        GATE_FORM_GUID below with your portal ID + form GUID,
-        same as the Let's Talk form on / / contact.html.
-     3. Note: the honeypot stops simple bots that fill every field,
-        but not a determined one. Server-side verification (e.g. via
-        Supabase) can be added later if spam becomes a problem.
-     4. Nothing is remembered: the form is asked for on every visit,
-        even from someone who has filled it in before.
-     5. The calculator is always rendered on the page — while the
-        gate is up, a dark overlay dims it and the lead form floats
-        on top as a modal card, so visitors can see the calculator
-        in the background but can't interact with it (the overlay
-        blocks clicks, and the page can't be scrolled) until they
-        submit the form.
+     Anyone can use the first part: unit type, units, pizzas per
+     day, price and pizza cost, with the main results. The rest
+     (.roi-more: fees, rent, utilities, maintenance, lifespan and
+     the breakdown) opens once the form is sent.
+     Nothing is remembered: the form is asked for on every visit.
+     The hidden "website" field is the bot check.
+     It posts to the same HubSpot form as every "Let's Talk!" form
+     (talk-modal.js, /contact), so in HubSpot that form must not
+     require a name, a phone number or the text message box.
+     The business type goes in the comments, with the kiosk.
      ========================================================= */
-  /* the same HubSpot form as every "Let's Talk!" form (talk-modal.js, /contact) */
-  var GATE_HUBSPOT_PORTAL_ID = "14495142";
-  var GATE_HUBSPOT_FORM_GUID = "8eea1b28-f409-476f-95c0-48d769f516ae";   /* https://8moiu.share.hsforms.com/2juobKPQJR2-VwEjXafUWrg */
-  var GATE_HUBSPOT_SUBSCRIPTION_ID = 11922088;   /* the form's required consent box */
+  (function(){
+    var PORTAL = "14495142";
+    var FORM = "8eea1b28-f409-476f-95c0-48d769f516ae";   /* https://8moiu.share.hsforms.com/2juobKPQJR2-VwEjXafUWrg */
+    var form = document.getElementById('gateForm'), f = form.elements;
+    var errorBox = document.getElementById('gateError'), btn = document.getElementById('gateSubmitBtn');
 
-  /* the form is asked for on every visit, even after it's been filled in once */
-  document.addEventListener('DOMContentLoaded', function(){
-    document.body.classList.add('gate-locked');
-  });
-
-  function unlockCalculator(){
-    document.getElementById('gateOverlay').style.display = 'none';
-    document.body.classList.remove('gate-locked');
-    document.getElementById('calcContent').setAttribute('aria-hidden', 'false');
-  }
-
-  function submitGateForm(event){
-    event.preventDefault();
-    var form = document.getElementById('gateForm');
-    var errorBox = document.getElementById('gateError');
-    var submitBtn = document.getElementById('gateSubmitBtn');
-    errorBox.classList.remove('show');
-
-    // Honeypot: real visitors never fill this field. If it's filled, quietly stop.
-    if (document.getElementById('website').value.trim() !== '') {
-      return false;
+    function say(text, field){
+      errorBox.textContent = text;
+      errorBox.classList.toggle('show', !!text);
+      if (field) field.focus();
+    }
+    function unlock(){
+      document.getElementById('calcBox').classList.remove('is-locked');
+      document.querySelectorAll('.roi-more').forEach(function(el){ el.inert = false; });
+      document.getElementById('roiGate').hidden = true;
+      // bring the first newly opened input into view
+      var first = document.getElementById('inp-cc');
+      first.focus({ preventScroll: true });
+      first.closest('.ig').scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
 
-    var data = new FormData(form);
-    var fieldMap = {
-      firstname: "firstname",
-      lastname: "lastname",
-      phone: "phone",
-      email: "email",
-      country: "country",
-      province: "state",
-      company: "company",
-      location: "city",
-      pincode: "postal___zip_code"
-    };
-    var fields = [];
-    Object.keys(fieldMap).forEach(function(localName){
-      var val = data.get(localName);
-      if (val !== null && val !== "") {
-        fields.push({ name: fieldMap[localName], value: val });
-      }
+    // a text area only so the examples can wrap on phones: Enter sends the form, as in any other field
+    f.business.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
     });
 
-    var kiosk = window.PFXKiosk ? window.PFXKiosk.add('') : '';   // which kiosk they were looking at
-    if (kiosk) fields.push({ name: 'additional_comments__optional__', value: kiosk });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      say('');
+      var email = f.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', f.email);
+      if (!f.country.value) return say('Please choose your country.', f.country);
+      var business = f.business.value.trim().replace(/\s+/g, ' ');
+      if (!business) return say('Please enter your business type.', f.business);
+      var phone = f.phone.value.trim(), name = f.fullname.value.trim().split(/\s+/);
+      if (phone && phone.replace(/\D/g, '').length < 7) return say('Please check your phone number, or leave it blank.', f.phone);
+      if (f.website.value.trim()) return;   // filled in by a bot, not a person
 
-    var payload = {
-      fields: fields,
-      context: { hutk: (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1], pageUri: window.location.href, pageName: document.title },   /* hutk: ties the lead to their visits */
-      legalConsentOptions: { consent: {
-        consentToProcess: true,
-        text: "PizzaForno is committed to protecting and respecting your privacy. You may unsubscribe from these communications at any time. By submitting, you allow PizzaForno to store and process the information above to respond to you.",
-        communications: [{ value: !!data.get('consent_comms'), subscriptionTypeId: GATE_HUBSPOT_SUBSCRIPTION_ID, text: "I agree to receive marketing and promotional text messages from Powered by PFX." }]
-      } }
-    };
-    var endpoint = "https://api.hsforms.com/submissions/v3/integration/submit/"
-      + GATE_HUBSPOT_PORTAL_ID + "/" + GATE_HUBSPOT_FORM_GUID;
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting...';
-
-    fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    })
-    .then(function(res){
-      if (res.ok) {
-        unlockCalculator();
-      } else {
-        errorBox.textContent = 'Something went wrong submitting the form. Please try again.';
-        errorBox.classList.add('show');
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Unlock Calculator';
-      }
-    })
-    .catch(function(){
-      errorBox.textContent = 'Something went wrong submitting the form. Please try again.';
-      errorBox.classList.add('show');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Unlock Calculator';
+      var notes = 'Business type: ' + business + ' (ROI calculator)';
+      if (window.PFXKiosk) notes = window.PFXKiosk.add(notes);   // which kiosk they were looking at
+      var fields = [
+        { name: 'email', value: email },
+        { name: 'country', value: f.country.value },
+        { name: 'additional_comments__optional__', value: notes }
+      ];
+      // one Name box here, two in HubSpot: the first word, then the rest
+      if (name[0]) fields.push({ name: 'firstname', value: name[0] });
+      if (name[1]) fields.push({ name: 'lastname', value: name.slice(1).join(' ') });
+      if (phone) fields.push({ name: 'phone', value: phone });
+      btn.disabled = true; btn.textContent = 'Opening...';
+      fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + PORTAL + '/' + FORM, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields: fields,
+          context: { hutk: (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1], pageUri: location.href, pageName: document.title },   /* hutk: ties the lead to their visits */
+          legalConsentOptions: { consent: {
+            consentToProcess: true,
+            text: form.querySelector('.gate-consent').textContent,
+            communications: []
+          } }
+        })
+      }).then(function(res){
+        if (res.ok) return unlock();
+        return res.json().catch(function(){ return {}; }).then(function(body){
+          var types = (body.errors || []).map(function(x){ return x.errorType; }).join(' ');
+          throw new Error(/EMAIL/.test(types) ? 'Please check your email address.' : /NUMBER|PHONE/.test(types) ? 'Please check your phone number, or leave it blank.' : '');
+        });
+      }).catch(function(err){
+        say(/^Please/.test(err.message) ? err.message : 'Something went wrong sending the form. Please try again.');
+        btn.disabled = false; btn.textContent = 'See My Full Numbers';
+      });
     });
-
-    return false;
-  }
+  })();
 </script>
 
 <script src="roi-calc.js?v=1"></script>
